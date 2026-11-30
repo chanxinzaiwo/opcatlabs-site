@@ -42,7 +42,7 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce),(max-width:860px){.grain{animation:none}}
 #flash{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,214,150,.35),rgba(247,147,26,.1) 35%,transparent 70%);mix-blend-mode:screen}
 #flash.go{animation:flash 1.1s ease-out}
-@keyframes flash{0%{opacity:0}15%{opacity:.5}100%{opacity:0}}
+@keyframes flash{0%{opacity:0}15%{opacity:.22}100%{opacity:0}}
 
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:28px;padding:calc(16px + env(safe-area-inset-top,0px)) var(--pad) 16px;transition:background .5s,border-color .5s,padding .5s;border-bottom:1px solid transparent}
@@ -108,7 +108,7 @@ main{position:relative;z-index:3}
 @media (prefers-reduced-motion:reduce){.ch,.fd{opacity:1!important;transform:none!important;filter:none!important;animation:none!important;transition:none!important}}
 
 /* hero */
-#hero{justify-content:flex-end;padding-bottom:max(12vh,90px)}
+#hero{justify-content:center;padding-top:max(16vh,110px);padding-bottom:max(10vh,80px)}
 .live{display:inline-flex;align-items:center;gap:10px;font:400 12px var(--mono);letter-spacing:.2em;color:var(--paper);border:1px solid rgba(247,147,26,.35);background:rgba(247,147,26,.07);border-radius:999px;padding:7px 14px 7px 12px;text-transform:uppercase;text-decoration:none;margin-bottom:28px}
 .live::after{content:"→";color:var(--btc);margin-left:2px;transition:transform .25s}
 .live:hover{border-color:rgba(247,147,26,.7);background:rgba(247,147,26,.14)}.live:hover::after{transform:translateX(3px)}
@@ -133,7 +133,7 @@ main{position:relative;z-index:3}
 @media (max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:900px){.g3{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.g3,.g4{grid-template-columns:1fr}}
-.card{position:relative;display:block;text-decoration:none;color:inherit;padding:26px 24px 24px;border-radius:16px;background:linear-gradient(180deg,rgba(14,10,6,.58),rgba(6,4,3,.46));border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(10px);overflow:hidden;transition:border-color .35s,transform .35s,box-shadow .35s}
+.card{position:relative;display:block;text-decoration:none;color:inherit;padding:26px 24px 24px;border-radius:16px;background:linear-gradient(180deg,rgba(12,8,5,.72),rgba(5,4,3,.62));border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden;transition:border-color .35s,transform .35s,box-shadow .35s}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(247,147,26,.16),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
 .card:hover{border-color:rgba(247,147,26,.5);transform:translateY(-3px);box-shadow:0 20px 60px -24px rgba(247,147,26,.5)}
 .card:hover::before{opacity:1}
@@ -182,7 +182,10 @@ footer{position:relative;z-index:3;border-top:1px solid var(--line);background:l
 .fgrid p{font-size:14px;line-height:1.7;color:var(--mute);margin:18px 0 0;max-width:24em}
 .fbot{max-width:1240px;margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 12px var(--mono);letter-spacing:.12em;color:var(--dim)}
 @media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
-@media (max-width:860px){.sec{padding-top:max(12vh,96px)}.right{margin-left:0}#how .wrap{padding-top:16vh}}
+@media (max-width:860px){.sec{padding-top:max(12vh,96px)}.right{margin-left:0}#how .wrap{padding-top:16vh}#origin .wrap{padding-top:14vh}}
+#layer .grid{margin-top:clamp(120px,20vh,220px)}
+@media (max-width:860px){#hero{justify-content:flex-end;padding-bottom:max(10vh,70px)}}
+#start .s{max-width:28em}
 
 @media (max-width:860px){.card{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,rgba(14,10,6,.8),rgba(6,4,3,.72))}}
 body.nogl #gl{display:none}
@@ -218,7 +221,7 @@ body.nogl #gl{display:none}
 </div>
 
 <main>
-  <section class="sec" id="hero" data-shape="btc" data-vo=".2,.04" data-vom="0,.2" data-cam="0,0,215">
+  <section class="sec" id="hero" data-shape="btc" data-vo=".2,.02" data-vom="0,.2" data-cam="0,0,188">
     <div class="wrap"><div class="left backdrop">
       <a class="live fd" style="--d:200ms" href="https://mempool.opcatlabs.io"><i></i><span data-t="live">Mainnet is live · Explorer</span></a>
       <p class="k fd" style="--d:350ms">Bitcoin · 2009 → ∞</p>
@@ -229,7 +232,7 @@ body.nogl #gl{display:none}
     <div class="scrollcue" data-t="scroll">SCROLL</div>
   </section>
 
-  <section class="sec" id="origin" data-shape="cat" data-vo="-.3,0" data-vom="0,.27" data-zm="2.1" data-cam="0,0,172">
+  <section class="sec" id="origin" data-shape="cat" data-vo="-.3,0" data-vom="0,.33" data-zm="2.1" data-cam="0,0,192">
     <div class="wrap"><div class="right backdrop">
       <p class="k fd" style="--d:150ms" data-t="oK">2010 · Disabled</p>
       <h2 class="h sp" data-t="oH">Satoshi closed a door.</h2>
@@ -240,7 +243,7 @@ body.nogl #gl{display:none}
     </div></div>
   </section>
 
-  <section class="sec" id="layer" data-shape="knot" data-vo="0,0" data-vom="0,0" data-cam="0,0,190">
+  <section class="sec" id="layer" data-shape="knot" data-vo="0,.2" data-vom="0,.28" data-cam="0,0,205">
     <div class="wrap">
       <div class="ctr backdrop" style="max-width:900px">
         <p class="k fd" style="--d:150ms" data-t="lK">OP_CAT Layer</p>
@@ -250,7 +253,7 @@ body.nogl #gl{display:none}
     </div>
   </section>
 
-  <section class="sec" id="ecosystem" data-shape="orbit" data-vo="0,0" data-vom="0,0" data-cam="0,30,200">
+  <section class="sec" id="ecosystem" data-shape="orbit" data-vo=".2,.17" data-vom="0,.26" data-cam="0,55,235">
     <div class="wrap">
       <div class="left backdrop">
         <p class="k fd" style="--d:150ms" data-t="eK">Ecosystem</p>
@@ -262,7 +265,7 @@ body.nogl #gl{display:none}
     </div>
   </section>
 
-  <section class="sec" id="how" data-shape="steps" data-vo=".27,.16" data-vom="0,.31" data-zm="2.3" data-cam="0,0,205">
+  <section class="sec" id="how" data-shape="steps" data-vo=".19,.16" data-vom="0,.36" data-zm="2.5" data-cam="0,0,220">
     <div class="wrap">
       <div class="left backdrop">
         <p class="k fd" style="--d:150ms" data-t="hK">Get started</p>
@@ -286,7 +289,7 @@ body.nogl #gl{display:none}
     </div></div>
   </section>
 
-  <section class="sec" id="start" data-shape="end" data-vo="0,0" data-vom="0,0" data-cam="0,0,200">
+  <section class="sec" id="start" data-shape="end" data-vo="0,0" data-vom="0,0" data-zm="1.7" data-cam="0,0,215">
     <div class="wrap ctr backdrop" style="max-width:860px">
       <p class="k fd" style="--d:150ms" data-t="cK">Don’t trust · Verify</p>
       <h2 class="h sp" data-t="cH">Start building<br>on Bitcoin.</h2>
@@ -359,11 +362,11 @@ const ZH={
   nEco:'生态',nHow:'如何开始',nDocs:'文档 ↗',nIntro:'万链归一 ↗',docs:'阅读文档 →',tryApps:'体验生态应用 ↓',startS:'开始上手',sndL:'钢琴音效',explorer:'区块浏览器 ↗',startUp:'三步上手 ↑',newbie:'第一次用？先在电脑 Chrome 装上 Catena 钱包，再转入 BTC。',newbieL:'看三步上手 ↓',official:'官方',live:'主网已上线 · 区块浏览器',scroll:'向下滚动',
   heroH:'比特币，<br>从此<span class="o">可编程。</span>',
   heroS:'<b>比特币矿工守护的执行层。</b>原生支持智能合约、代币与 AI 智能体，全程用 BTC 付手续费。',
-  oK:'2010 · 尘封',oH:'中本聪，关上了一扇门。',
+  oK:'2010 · 尘封',oH:'中本聪，<br>关上了一扇门。',
   oS:'门后是一个叫 <b>OP_CAT</b> 的比特币指令，它只做一件事：<b>把两段数据拼在一起。</b>它等了十几年。OP_CAT Layer 在自己的链上把它重新启用。',
   film:'体验完整演示：《万链归一》↗',oM:'OP_CAT · 0x7e · 代码提交 4bd188c · 2010.08.15',
   lK:'OP_CAT Layer',lH:'拼接，<br>就能拼出<span class="o">一切。</span>',
-  eK:'生态',eH:'主网上，现在就能用。',eS:'钱包、跨链桥、交易所、发币平台、NFT、游戏、聊天，更多正在路上。',
+  eK:'生态',eH:'主网上，<br>现在就能用。',eS:'钱包、跨链桥、交易所、发币平台、NFT、游戏、聊天，更多正在路上。',
   hK:'如何开始',hH:'三步，<br>上手 OP_CAT Layer。',
   tK:'我们相信',tH:'万链归一',tS:'当比特币能验证任何证明，<b>每一条链，最终都在比特币上结算。</b>',
   m0:'机器和机器之间，用比特币付钱。',m1:'每一个证明，都由比特币验证。',m2:'每一条链，都向比特币结算。',m3:'比特币，是新的引力中心。',
@@ -454,15 +457,16 @@ function startGL(){
     const t=text==='₿'?'B':text;let fs=430;do{fs-=10;g.font=font.replace('@',fs)}while((g.measureText(t).width>1300||fs*1.18>520)&&fs>30);g.fillText(t,700,270);
     if(text==='₿'){const mm=g.measureText('B'),mw=mm.width,top=270-mm.actualBoundingBoxAscent,bot=270+mm.actualBoundingBoxDescent,bw=mw*.09,bh=mw*.2;[-.14,.1].forEach(dx=>{g.fillRect(700+mw*dx-bw/2,top-bh+4,bw,bh);g.fillRect(700+mw*dx-bw/2,bot-4,bw,bh)})}
     const d=g.getImageData(0,0,1400,560).data,pts=[];for(let y=0;y<560;y+=2)for(let x=0;x<1400;x+=2)if(d[(y*1400+x)*4+3]>128)pts.push([x,y]);const sc=w/1400;return pts.map(([x,y])=>[(x-700)*sc,-(y-270)*sc])}
-  const fromGlyph=(S,pts,i0,i1,ox,oy,colF,depth)=>{for(let i=i0;i<i1;i++){const q=pts[(R()*pts.length)|0];put(S,i,q[0]+ox+(R()-.5)*.6,q[1]+oy+(R()-.5)*.6,(R()-.5)*(depth||3),colF(q,i))}};
+  const fromGlyph=(S,pts,i0,i1,ox,oy,colF,depth)=>{for(let i=i0;i<i1;i++){const q=pts[(R()*pts.length)|0];put(S,i,q[0]+ox+(R()-.5)*.4,q[1]+oy+(R()-.5)*.4,(R()-.5)*(depth||3),colF(q,i))}};
   const dust=(S,i0,i1,r,col,b)=>{for(let i=i0;i<i1;i++){const a=R()*TAU,u=Math.acos(2*R()-1),rr=r*(.4+R()*.6);put(S,i,rr*Math.sin(u)*Math.cos(a),rr*Math.cos(u)*.6,rr*Math.sin(u)*Math.sin(a),col,b*(.3+R()*.7))}};
   const cubeEdge=(cx,cy,cz,s)=>{const e=(R()*12)|0,t=R()*2-1,h=s/2,a=[-h,h];let x,y,z;if(e<4){x=t*h;y=a[e&1];z=a[e>>1]}else if(e<8){y=t*h;x=a[e&1];z=a[(e-4)>>1]}else{z=t*h;x=a[e&1];y=a[(e-8)>>1]}return[cx+x,cy+y,cz+z]};
   const SH={},B={};
-  B.btc=()=>{const S=mk(),pts=glyph('₿','700 @px "Space Grotesk",Arial,sans-serif',230),n=N*.74|0;fromGlyph(S,pts,0,n,0,0,q=>mixc(C.paper,C.btc,Math.min(1,.25+(q[1]+30)/70)),6);
-      for(let i=n;i<N;i++){const a=R()*TAU,r=62+R()*58;put(S,i,Math.cos(a)*r,(R()-.5)*8,Math.sin(a)*r*.35,R()<.3?C.ice:C.btc,.25+R()*.4)}SH.btc=S};
-  B.cat=()=>{const S=mk(),gp=glyph('OP_CAT','700 @px "JetBrains Mono",monospace',120),n=N*.8|0;fromGlyph(S,gp,0,n,0,6,q=>mixc(C.paper,C.btc,.35+(q[0]+60)/185),3);dust(S,n,N,110,C.ember,.35);SH.cat=S};
+  B.btc=()=>{const S=mk(),pts=glyph('₿','700 @px "Space Grotesk",Arial,sans-serif',230),n=N*.7|0;fromGlyph(S,pts,0,n,0,0,q=>mixc(C.paper,C.btc,Math.min(1,.25+(q[1]+30)/70)),12);
+      const tx=.34,tz=-.38,cx=Math.cos(tx),sx=Math.sin(tx),cz=Math.cos(tz),sz=Math.sin(tz);
+      for(let i=n;i<N;i++){const a=R()*TAU,r=70+Math.pow(R(),.8)*55;let x=Math.cos(a)*r,y=(R()-.5)*5,z=Math.sin(a)*r;const y1=y*cx-z*sx,z1=y*sx+z*cx;const x2=x*cz-y1*sz,y2=x*sz+y1*cz;put(S,i,x2,y2,z1,R()<.42?C.ice:C.btc,.25+R()*.4)}SH.btc=S};
+  B.cat=()=>{const S=mk(),gp=glyph('OP_CAT','700 @px "JetBrains Mono",monospace',120),n=N*.88|0;fromGlyph(S,gp,0,n,0,6,q=>mixc(C.paper,C.btc,.35+(q[0]+60)/185),3);dust(S,n,N,110,C.ember,.35);SH.cat=S};
   B.knot=()=>{const S=mk(),pal=[C.btc,C.ice,C.violet,C.mint,C.ember,C.paper];for(let i=0;i<N;i++){const t=R()*TAU,p=3,q=5,rr=46+15*Math.cos(q*t);const cx=rr*Math.cos(p*t),cy=rr*Math.sin(p*t),cz=12*Math.sin(q*t)*2.2;
-      const tube=(i%6===0?7:3.2)*Math.sqrt(R()),a=R()*TAU,k=(t/TAU*6)|0;put(S,i,cx+Math.cos(a)*tube,cy+Math.sin(a)*tube,cz+(R()-.5)*tube*2,pal[k%6],i%6===0?.3:.85)}SH.knot=S};
+      const tube=(i%6===0?4.2:2.1)*Math.sqrt(R()),a=R()*TAU,k=(t/TAU*6)|0;put(S,i,cx+Math.cos(a)*tube,cy+Math.sin(a)*tube,cz+(R()-.5)*tube*2,pal[k%6],i%6===0?.3:.85)}SH.knot=S};
     /* eight apps orbiting one core: every app settles on Bitcoin */
   B.orbit=()=>{const S=mk(),K=8,RR=88,tilt=.32,pos=[];for(let k=0;k<K;k++){const a=k/K*TAU;const x=Math.cos(a)*RR,z=Math.sin(a)*RR;pos.push([x,z*Math.sin(tilt),z*Math.cos(tilt)])}
       const pal=[C.ember,C.ice,C.btc,C.mint,C.violet,C.paper,[.94,.6,.65],[.47,.67,1]];
@@ -473,18 +477,18 @@ function startGL(){
         else if(t<.86){const a=R()*TAU;put(S,i,Math.cos(a)*RR+(R()-.5)*1.2,Math.sin(a)*RR*Math.sin(tilt),Math.sin(a)*RR*Math.cos(tilt),C.btc,.28)}
         else{const a=R()*TAU,r=110+R()*70;put(S,i,Math.cos(a)*r,(R()-.5)*10,Math.sin(a)*r,R()<.5?C.ice:C.ember,.18+R()*.25)}}SH.orbit=S};
     /* three blocks joined into a chain */
-  B.steps=()=>{const S=mk(),s=26,X=[-62,0,62];for(let i=0;i<N;i++){const t=R();
+  B.steps=()=>{const S=mk(),s=26,X=[-54,0,54];for(let i=0;i<N;i++){const t=R();
       if(t<.62){const k=(R()*3)|0,q=cubeEdge(X[k],0,0,s);put(S,i,q[0],q[1],q[2],k===2?C.ember:C.btc,1)}
       else if(t<.75){const k=(R()*3)|0,h=s/2*.96,f=(R()*6)|0,u=(R()*2-1)*h,v=(R()*2-1)*h,p=[[h,u,v],[-h,u,v],[u,h,v],[u,-h,v],[u,v,h],[u,v,-h]][f];put(S,i,X[k]+p[0],p[1],p[2],C.deep,.9)}
-      else if(t<.85){const k=(R()*2)|0,x=X[k]+s/2+R()*(62-s);put(S,i,x,(R()-.5)*1.2,(R()-.5)*1.2,C.ember,1)}
+      else if(t<.85){const k=(R()*2)|0,x=X[k]+s/2+R()*(54-s);put(S,i,x,(R()-.5)*1.2,(R()-.5)*1.2,C.ember,1)}
       else{const k=(R()*3)|0,r=Math.pow(R(),3)*3;put(S,i,X[k]+(R()-.5)*r,(R()-.5)*r,(R()-.5)*r,C.paper,1.6)}}
       SH.steps=S};
   B.vortex=()=>{const S=mk(),arms=[C.ice,C.violet,C.mint,[.94,.6,.65],[.91,.82,.56],[.47,.67,1],C.paper,[1,.75,.47]];for(let i=0;i<N;i++){
       if(i<N*.18){const r=Math.pow(R(),1.6)*9,a=R()*TAU,u=Math.acos(2*R()-1);put(S,i,r*Math.sin(u)*Math.cos(a),r*Math.cos(u),r*Math.sin(u)*Math.sin(a),C.ember,1.5);continue}
       const k=i%8,t=Math.pow(R(),.7),r=9+t*95,a=k/8*TAU+Math.log(r/9)*2.1,col=mixc(C.btc,arms[k],Math.min(1,t*1.6));
       put(S,i,Math.cos(a)*r+(R()-.5)*r*.07,(R()-.5)*(3+r*.05),Math.sin(a)*r+(R()-.5)*r*.07,col,.55+t*.6)}SH.vortex=S};
-  B.end=()=>{const S=mk();for(let i=0;i<N;i++){if(i<N*.3){const r=Math.pow(R(),3)*3.4,a=R()*TAU,u=Math.acos(2*R()-1);put(S,i,r*Math.sin(u)*Math.cos(a),r*Math.cos(u),r*Math.sin(u)*Math.sin(a),C.ember,1.6)}
-      else if(i<N*.8){const a=R()*TAU,r=64+R()*3;put(S,i,Math.cos(a)*r,Math.sin(a)*r,(R()-.5)*2,mixc(C.btc,C.ember,R()),.7)}
+  B.end=()=>{const S=mk(),ta=.42,ca=Math.cos(ta),sa=Math.sin(ta);for(let i=0;i<N;i++){if(i<N*.3){const a=R()*TAU,r=84+R()*4,x=Math.cos(a)*r,y=Math.sin(a)*r*.32,z=(R()-.5)*3;put(S,i,x*ca-y*sa,x*sa+y*ca,z+Math.sin(a)*r*.3,R()<.5?C.ice:C.ember,.55)}
+      else if(i<N*.8){const a=R()*TAU,r=74+R()*3;put(S,i,Math.cos(a)*r,Math.sin(a)*r,(R()-.5)*2,mixc(C.btc,C.ember,R()),.7)}
       else{const a=R()*TAU,r=78+Math.pow(R(),.5)*90;put(S,i,Math.cos(a)*r,Math.sin(a)*r,(R()-.5)*6,mixc(C.btc,C.ice,R()*.5),.12+R()*.18)}}SH.end=S};
   const need=n=>{if(!SH[n]&&B[n])B[n]();return SH[n]};
   /* build the rest a little later, one per idle slot, so the first screen is never blocked */
@@ -514,10 +518,10 @@ function startGL(){
   /* nebula glows that take on each section's mood */
   const neb=[];{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(.35,'rgba(255,255,255,.28)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);const tex=new THREE.CanvasTexture(c);
     scene.add(camera);[[-620,260,-1100,2600],[660,-300,-1200,2900],[80,60,-1500,3600]].forEach(([x,y,z,sz])=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false}));sp.position.set(x,y,z);sp.scale.set(sz,sz,1);sp.renderOrder=-1;camera.add(sp);neb.push({sp,c:new THREE.Color(0,0,0),t:new THREE.Color(0,0,0)})})}
-  const MOOD={btc:[[.22,.1,.02],[.12,.05,.01],[.05,.03,.02]],cat:[[.22,.12,.04],[.05,.12,.16],[.04,.03,.02]],knot:[[.12,.08,.22],[.05,.18,.16],[.08,.04,.02]],orbit:[[.06,.14,.2],[.28,.13,.03],[.04,.04,.06]],steps:[[.3,.14,.03],[.06,.1,.14],[.05,.03,.02]],vortex:[[.2,.08,.22],[.06,.16,.22],[.1,.05,.02]],end:[[.2,.1,.02],[.14,.06,.02],[.05,.03,.02]]};
+  const MOOD={btc:[[.08,.04,.01],[.18,.09,.02],[.05,.03,.02]],cat:[[.12,.06,.02],[.06,.18,.26],[.04,.03,.02]],knot:[[.12,.08,.22],[.05,.18,.16],[.08,.04,.02]],orbit:[[.06,.16,.28],[.24,.11,.03],[.04,.04,.08]],steps:[[.3,.14,.03],[.06,.1,.14],[.05,.03,.02]],vortex:[[.2,.08,.22],[.06,.16,.22],[.1,.05,.02]],end:[[.2,.1,.02],[.14,.06,.02],[.05,.03,.02]]};
   let composer=null,bloom=null,after=null,film=null,hole=null;
   if(THREE.EffectComposer&&THREE.UnrealBloomPass){composer=new THREE.EffectComposer(renderer);composer.addPass(new THREE.RenderPass(scene,camera));
-    if(THREE.AfterimagePass&&!RM){after=new THREE.AfterimagePass(.55);composer.addPass(after)}
+    if(THREE.AfterimagePass&&!RM){after=new THREE.AfterimagePass(.45);composer.addPass(after)}
     /* a small black hole follows a fast-moving pointer and bends the light around it */
     if(THREE.ShaderPass&&!MOBILE){hole=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null},uC:{value:new THREE.Vector2(.5,.5)},uA:{value:innerWidth/innerHeight},uS:{value:0},uT:{value:0},uR:{value:.03}},
       vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -551,7 +555,7 @@ function startGL(){
   const SPIN={btc:.0,cat:0,knot:.12,orbit:.07,steps:0,vortex:.1,end:0};
   const mouse={x:0,y:0,push:0,lx:null,ly:null};
   addEventListener('pointermove',e=>{const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;if(mouse.lx!=null&&e.pointerType==='mouse'){const sp=Math.hypot(e.clientX-mouse.lx,e.clientY-mouse.ly);mouse.push=Math.min(1.4,mouse.push+sp/260)}mouse.lx=e.clientX;mouse.ly=e.clientY;mouse.x=nx;mouse.y=ny},{passive:true});
-  let lastSY=scrollY,sv=0,lastW=innerWidth;
+  let lastSY=scrollY,sv=0,lastW=innerWidth,par=0,tpar=0;
   addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(composer)composer.setSize(innerWidth,innerHeight);if(bloom&&(MOBILE||qual<2))bloom.setSize(innerWidth/2,innerHeight/2);mat.uniforms.uAspect.value=innerWidth/innerHeight;if(innerWidth!==lastW&&secs[cur]){lastW=innerWidth;go(secs[cur],false,true)}});
   let last=performance.now(),fpsN=0,fpsAcc=0,qual=2;
   function frame(now){requestAnimationFrame(frame);if(document.hidden)return;const raw=now-last,dt=Math.min(.05,raw/1000);last=now;const t=now/1000;
@@ -561,18 +565,19 @@ function startGL(){
     if(hole){const u=hole.uniforms;u.uS.value+=((RM?0:Math.min(1,mouse.push*1.2))-u.uS.value)*.12;u.uC.value.set(mouse.x+.5,.5-mouse.y);u.uA.value=innerWidth/innerHeight;u.uT.value=t}
     mat.uniforms.uT.value=Math.min(1,(now-morphT0)/morphDur);
     pts.rotation.y+=dt*(SPIN[shape]||0)*(RM?.2:1)+(RM?0:sv*.0006);
-    if(shape==='vortex')pts.rotation.x+=(-1.0-pts.rotation.x)*.03;else if(shape==='orbit')pts.rotation.x+=(.12-pts.rotation.x)*.03;else pts.rotation.x+=(0-pts.rotation.x)*.03;
-    if(!SPIN[shape])pts.rotation.y+=(Math.round(pts.rotation.y/TAU)*TAU+Math.sin(t*.3)*.18-pts.rotation.y)*.03;
+    const TX={vortex:-1.0,orbit:.12,knot:.25,steps:.38}[shape]||0;pts.rotation.x+=(TX-pts.rotation.x)*.03;
+    if(!SPIN[shape])pts.rotation.y+=(Math.round(pts.rotation.y/TAU)*TAU+(shape==='steps'?-.35:0)+Math.sin(t*.3)*(shape==='steps'?.12:.18)-pts.rotation.y)*.03;
     if(shape==='btc')pts.rotation.z=Math.sin(t*.4)*.05;else pts.rotation.z*=.95;
+    {const sc=secs[cur];if(sc){const r=sc.getBoundingClientRect(),span=Math.max(1,r.height-innerHeight*.5);tpar=Math.max(-.5,Math.min(.5,-r.top/span-.5))}}par+=(tpar-par)*.06;
     camPos.lerp(tgt,.045);const mp=Math.min(1,(now-morphT0)/morphDur),punch=RM?0:Math.sin(mp*Math.PI);
-    camera.position.set(camPos.x+mouse.x*14+Math.sin(t*.21)*6,camPos.y-mouse.y*10+Math.cos(t*.17)*4,camPos.z+Math.sin(t*.13)*8+punch*40);
-    camera.fov=50+punch*12;vo[0]+=(tvo[0]-vo[0])*.05;vo[1]+=(tvo[1]-vo[1])*.05;
-    if(Math.abs(vo[0])>.002||Math.abs(vo[1])>.002)camera.setViewOffset(innerWidth,innerHeight,-vo[0]*innerWidth,vo[1]*innerHeight,innerWidth,innerHeight);else camera.clearViewOffset();
+    camera.position.set(camPos.x+mouse.x*14+Math.sin(t*.21)*6,camPos.y-mouse.y*10+Math.cos(t*.17)*4+par*14,camPos.z+Math.sin(t*.13)*8+punch*20);
+    camera.fov=50+punch*5;vo[0]+=(tvo[0]-vo[0])*.05;vo[1]+=(tvo[1]-vo[1])*.05;
+    const vy=vo[1]+(narrow()&&shape==='steps'?Math.max(0,par)*.9:0);if(Math.abs(vo[0])>.002||Math.abs(vy)>.002)camera.setViewOffset(innerWidth,innerHeight,-vo[0]*innerWidth,vy*innerHeight,innerWidth,innerHeight);else camera.clearViewOffset();
     camera.updateProjectionMatrix();camera.lookAt(look);
     stars.rotation.y=t*.003+scrollY*.00005;
     const M=MOOD[shape]||MOOD.btc;neb.forEach((n,i)=>{n.t.setRGB(M[i][0]*.55,M[i][1]*.55,M[i][2]*.55);n.c.lerp(n.t,.025);n.sp.material.color.copy(n.c)});
     mat.uniforms.uFocus.value+=(camPos.length()-mat.uniforms.uFocus.value)*.08;
-    if(film)film.uniforms.uAmt.value=.009+punch*.04+Math.abs(sv)*.0008;
+    if(film)film.uniforms.uAmt.value=.004+punch*.018+Math.abs(sv)*.0006;
     if(bloom)bloom.strength=1.1+Math.sin(t*.6)*.08;
     if(composer)composer.render();else renderer.render(scene,camera)}
   requestAnimationFrame(frame);
