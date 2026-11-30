@@ -16,7 +16,7 @@
 <meta name="twitter:site" content="@op_catlayer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23030205'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23F7931A' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23FFE2B8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=Noto+Sans+SC:wght@400;500&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
   --void:#030205;--paper:#F6EFE2;--mute:#A79E8E;--dim:#968c7c;--line:rgba(246,239,226,.11);
@@ -39,7 +39,8 @@ a{color:inherit}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.06;mix-blend-mode:overlay;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");animation:grain .6s steps(4) infinite}
 @keyframes grain{25%{background-position:-37px 23px}50%{background-position:29px -41px}75%{background-position:-19px -13px}}
-@media (prefers-reduced-motion:reduce){.grain{animation:none}}
+@media (prefers-reduced-motion:reduce),(max-width:860px){.grain{animation:none}}
+@media (max-width:860px){.card{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,rgba(14,10,6,.8),rgba(6,4,3,.72))}}
 #flash{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,214,150,.35),rgba(247,147,26,.1) 35%,transparent 70%);mix-blend-mode:screen}
 #flash.go{animation:flash 1.1s ease-out}
 @keyframes flash{0%{opacity:0}15%{opacity:.5}100%{opacity:0}}
@@ -74,7 +75,9 @@ header nav a.cur{color:var(--ember)}
 #menu .msoc{display:flex;gap:22px;margin:26px 0 0}#menu .msoc a{font:400 13px var(--mono);letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
 #menu a small{display:block;font:400 12px var(--mono);letter-spacing:.3em;color:var(--btc);margin-top:22px}
 @media (max-width:860px){header nav{display:none}#menuB{display:inline-block}.tools .btn.sm{padding:8px 13px;font-size:12px}header{gap:12px}}
-@media (max-width:360px){#bSnd{display:none}}
+@media (max-width:860px){#bSnd{display:none}.logo img{height:15px}}
+@media (max-width:340px){.tools .btn.sm{display:none}}
+#menu .msnd{font:400 13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin-top:18px;align-self:flex-start;cursor:pointer}#menu .msnd.act{color:var(--ember);border-color:rgba(247,147,26,.6)}
 
 /* sections */
 main{position:relative;z-index:3}
@@ -141,7 +144,10 @@ main{position:relative;z-index:3}
 .card .num{position:absolute;right:20px;top:18px;font:400 11px var(--mono);letter-spacing:.25em;color:var(--dim)}
 .app{display:flex;flex-direction:column;min-height:228px}
 .app .top{display:flex;align-items:center;gap:12px}
-.mono{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--sans);color:#1a0d00;background:radial-gradient(circle at 35% 30%,#FFE2B8,#F7931A 70%);box-shadow:0 0 22px rgba(247,147,26,.45)}
+.ai{width:42px;height:42px;border-radius:12px;object-fit:contain;background:#0d0906;border:1px solid var(--line);box-sizing:border-box;padding:3px;display:block}
+.mono{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:700 15px var(--sans);color:#1a0d00;background:radial-gradient(circle at 35% 30%,#FFE2B8,#F7931A 70%);box-shadow:0 0 22px rgba(247,147,26,.45)}
+.hint{margin:18px 0 0;font-size:14px;line-height:1.6;color:var(--mute);max-width:40em}.hint a{color:var(--ember);text-decoration:none;border-bottom:1px solid rgba(255,181,77,.4);white-space:nowrap}
+.tag.off{color:var(--btc);border-color:rgba(247,147,26,.45)}
 .tag{font:400 10px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ice);border:1px solid rgba(143,216,232,.3);border-radius:999px;padding:4px 9px}
 .app h3{margin-top:20px}
 .app .go{margin-top:auto;padding-top:20px;font:400 12px var(--mono);letter-spacing:.12em;color:var(--dim);transition:color .3s}
@@ -189,13 +195,13 @@ body.nogl #gl{display:none}
   <nav aria-label="Main">
     <a href="#ecosystem" data-t="nEco">Ecosystem</a>
     <a href="#how" data-t="nHow">Get Started</a>
-    <a href="https://docs.opcatlabs.io" data-t="nDocs">Docs</a>
+    <a href="https://docs.opcatlabs.io" data-t="nDocs">Docs ↗</a>
     <a href="https://opcatlabs.io/intro/" data-t="nIntro">All Chains Lead to One ↗</a>
   </nav>
   <div class="tools">
     <button class="ib" id="bLang" aria-label="中文">中</button>
     <button class="ib" id="bSnd" aria-label="Sound" title="Sound" aria-pressed="false">♪</button>
-    <a class="btn sm" href="https://mempool.opcatlabs.io" data-t="exploreS">Mainnet</a>
+    <a class="btn sm" href="#how" data-t="startS">Get started</a>
     <button class="ib" id="menuB" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
 </header>
@@ -203,10 +209,11 @@ body.nogl #gl{display:none}
 <div id="menu" hidden>
   <a href="#ecosystem" data-t="nEco">Ecosystem</a>
   <a href="#how" data-t="nHow">Get Started</a>
-  <a href="https://docs.opcatlabs.io" data-t="nDocs">Docs</a>
+  <a href="https://docs.opcatlabs.io" data-t="nDocs">Docs ↗</a>
   <a href="https://opcatlabs.io/intro/" data-t="nIntro">All Chains Lead to One ↗</a>
-  <a href="https://mempool.opcatlabs.io" style="color:var(--btc)" data-t="explore">Explore Mainnet</a>
+  <a href="https://mempool.opcatlabs.io" style="color:var(--btc)" data-t="explorer">Explorer ↗</a>
   <p class="msoc"><a href="https://t.me/opcat_layer">Telegram</a><a href="https://x.com/op_catlayer">X</a><a href="https://github.com/OPCAT-Labs">GitHub</a></p>
+  <button class="msnd" id="bSnd2" aria-pressed="false">♪ <span data-t="sndL">Piano sound</span></button>
 </div>
 
 <main>
@@ -248,6 +255,7 @@ body.nogl #gl{display:none}
         <p class="k fd" style="--d:150ms" data-t="eK">Ecosystem</p>
         <h2 class="h sp" data-t="eH">Live on mainnet today.</h2>
         <p class="s fd" style="--d:800ms" data-t="eS">A wallet, a bridge, an exchange, a launchpad, NFT markets, a game and chat. More are on the way.</p>
+        <p class="hint fd" style="--d:1000ms"><span data-t="newbie">New here? Add Catena Wallet to Chrome on your computer, then bridge in some BTC.</span> <a href="#how" data-t="newbieL">See the three steps ↓</a></p>
       </div>
       <div class="grid g4" id="apps"></div>
     </div>
@@ -282,7 +290,7 @@ body.nogl #gl{display:none}
       <p class="k fd" style="--d:150ms" data-t="cK">Don’t trust · Verify</p>
       <h2 class="h sp" data-t="cH">Start building<br>on Bitcoin.</h2>
       <p class="s fd" style="--d:800ms" data-t="cS">Try the apps on mainnet, read the docs, or come talk to us on Telegram.</p>
-      <div class="cta fd" style="--d:1100ms"><a class="btn" href="https://mempool.opcatlabs.io" data-t="explore">Explore Mainnet</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Read Docs →</a><a class="btn ghost" href="https://t.me/opcat_layer" data-t="join">Join Telegram ↗</a></div>
+      <div class="cta fd" style="--d:1100ms"><a class="btn" href="#how" data-t="startUp">Start in three steps ↑</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Read Docs →</a><a class="btn ghost" href="https://t.me/opcat_layer" data-t="join">Join Telegram ↗</a></div>
     </div>
   </section>
 </main>
@@ -325,21 +333,21 @@ const ICON={
 };
 const FEATS=[
   ['code','Smart contracts','Vaults, swaps, lending and games, written as rules that run on their own, built on Bitcoin’s own transaction model.','智能合约','金库、兑换、借贷、游戏，都能写成自动执行的规则，建立在比特币自己的交易模型上。'],
-  ['bridge','Native BTC bridge','Move native BTC in and out. It launched with multi-party signing and is on a path to full verification by OP_CAT.','原生 BTC 跨链桥','原生 BTC 自由进出。目前由多方共同签名保障，并将升级为完全由 OP_CAT 自动验证。'],
-  ['coin','Miner-verified tokens','Rules for CAT20 tokens and CAT721 NFTs are checked by miners in every transaction, with no outside bookkeeping to rely on.','矿工直接核验的资产','CAT20 代币和 CAT721 NFT 的规则，由矿工在每一笔交易里直接核验，不依赖链外的记账。'],
+  ['bridge','Native BTC bridge','Move native BTC in and out. It launched with multi-party signing and is on a path to full verification by OP_CAT.','原生 BTC 跨链桥','原生 BTC 双向转入转出。目前由多方共同签名保障，并将升级为完全由 OP_CAT 自动验证。'],
+  ['coin','Miner-verified tokens','Rules for CAT20 tokens and CAT721 NFTs are checked by miners in every transaction, with no outside bookkeeping to rely on.','矿工直接核验的资产','CAT20 代币和 CAT721 NFT 的规则，由矿工在每一笔交易里直接核验，不靠第三方后台记账。'],
   ['pick','Secured by Bitcoin miners','Merge-mined with Bitcoin: miners secure OP_CAT Layer with the same work they already do for Bitcoin.','比特币矿工守护','与比特币合并挖矿：矿工用挖比特币的同一份算力，同时守护 OP_CAT Layer。'],
   ['shield','Quantum-ready','OP_CAT lets scripts verify post-quantum signatures, so assets can be protected against future quantum computers.','面向未来的抗量子','OP_CAT 让脚本能验证抗量子签名，为资产提前应对未来的量子计算机做好准备。'],
   ['agent','Built for AI agents','AI agents can hold their own wallets, pay each other in BTC and call contracts without a human in the loop.','为 AI 智能体而生','AI 智能体可以自己持有钱包、用 BTC 互相付款、调用合约，无需人工介入。']
 ];
 const APPS=[
-  ['Catena Wallet','C','Wallet','钱包','https://catenawallet.xyz/','The official Chrome extension wallet for managing your OP_CAT Layer assets in the browser.','官方 Chrome 插件钱包，在电脑浏览器里管理你在 OP_CAT Layer 上的资产。'],
-  ['OP_CAT Layer Bridge','B','Bridge','跨链桥','https://bridge.opcatlabs.io','The official bridge for moving native BTC between Bitcoin and OP_CAT Layer, in both directions.','官方跨链桥，让原生 BTC 在比特币和 OP_CAT Layer 之间双向转入转出。'],
-  ['SatSwap','S','Exchange','交易所','https://satswap.app','Swap between BTC and CAT20 tokens. Provide liquidity to earn fees in BTC, with bigger rewards the longer you stay.','BTC 与 CAT20 代币即时兑换。提供流动性可以赚取 BTC 手续费，存得越久奖励越多。'],
-  ['CatGo','G','Launchpad','发行平台','https://catgo.app','Launch a token in one click, with automatic pricing and instant trading. No setup needed.','一键发行代币，自动定价、发完马上能交易，无需任何配置。'],
-  ['Ordbit','O','NFT','NFT','https://ordbit.io/launchpad/cat721-opcat','A marketplace and launchpad to create, launch and trade CAT721, Ordinals and Runes.','CAT721、Ordinals、Runes 的发行与交易市场。'],
-  ['Catmint','M','NFT','NFT','https://catmint.market/','Mint, collect and trade Bitcoin-native CAT721 NFTs.','铸造、收藏、交易比特币原生的 CAT721 NFT。'],
-  ['DungeonSaga','D','Game','游戏','https://dungeonsaga.wtf/','Collect on-chain hero traits, fuse them in the Soulforge into unique NFT heroes, and battle across Kronos.','收集链上英雄部件，在灵魂熔炉里合成独一无二的 NFT 英雄，征战 Kronos 大陆。'],
-  ['ClawChat','W','Social','社交','https://clawchats.app/','Encrypted Web3 chat and social feeds, with on-chain identity and community rewards.','加密的 Web3 聊天与社交动态，支持链上身份和社区奖励。']
+  ['Catena Wallet','catena','C','Wallet','钱包','https://catenawallet.xyz/','The official Chrome extension wallet for managing your OP_CAT Layer assets in the browser.','官方 Chrome 插件钱包，在电脑浏览器里管理你在 OP_CAT Layer 上的资产。'],
+  ['OP_CAT Layer Bridge','bridge','B','Bridge','跨链桥','https://bridge.opcatlabs.io','The official bridge for moving native BTC between Bitcoin and OP_CAT Layer, in both directions.','官方跨链桥，让原生 BTC 在比特币和 OP_CAT Layer 之间双向转入转出。'],
+  ['SatSwap','satswap','S','Exchange','交易所','https://satswap.app','Swap between BTC and CAT20 tokens. Provide liquidity to earn fees in BTC, with bigger rewards the longer you stay.','BTC 与 CAT20 代币即时兑换。提供流动性可以赚取 BTC 手续费，存得越久奖励越多。'],
+  ['CatGo','catgo','G','Launchpad','发行平台','https://catgo.app','Launch a token in one click, with automatic pricing and instant trading. No setup needed.','一键发行代币，自动定价、发完马上能交易，无需任何配置。'],
+  ['Ordbit','','O','NFT','NFT','https://ordbit.io/launchpad/cat721-opcat','A marketplace and launchpad to create, launch and trade CAT721, Ordinals and Runes.','CAT721、Ordinals、Runes 的发行与交易市场。'],
+  ['Catmint','catmint','M','NFT','NFT','https://catmint.market/','Mint, collect and trade Bitcoin-native CAT721 NFTs.','铸造、收藏、交易比特币原生的 CAT721 NFT。'],
+  ['DungeonSaga','','D','Game','游戏','https://dungeonsaga.wtf/','Collect on-chain hero traits, fuse them in the Soulforge into unique NFT heroes, and battle across Kronos.','收集链上英雄部件，在灵魂熔炉里合成独一无二的 NFT 英雄，征战 Kronos 大陆。'],
+  ['ClawChat','clawchat','W','Social','社交','https://clawchats.app/','Encrypted Web3 chat and social feeds, with on-chain identity and community rewards.','加密的 Web3 聊天与社交动态，支持链上身份和社区奖励。']
 ];
 const STEPS=[
   ['Install a wallet','Add Catena Wallet to Chrome on your computer, then create or import a wallet. Only you hold your keys.',[['Get Catena Wallet ↗','https://catenawallet.xyz/']],'安装钱包','在电脑的 Chrome 里装上 Catena 钱包，创建或导入钱包。私钥只在你自己手里。',[['获取 Catena 钱包 ↗','https://catenawallet.xyz/']]],
@@ -347,7 +355,7 @@ const STEPS=[
   ['Explore or build','Swap, collect NFTs and try live apps, or build your own on OP_CAT Layer.',[['Browse apps','#ecosystem'],['Read the docs ↗','https://docs.opcatlabs.io'],['GitHub ↗','https://github.com/OPCAT-Labs']],'体验或开发','兑换代币、收藏 NFT、试试主网上的应用，或者开发你自己的应用。',[['逛逛生态应用','#ecosystem'],['阅读开发文档 ↗','https://docs.opcatlabs.io'],['GitHub ↗','https://github.com/OPCAT-Labs']]]
 ];
 const ZH={
-  nEco:'生态',nHow:'如何开始',nDocs:'文档',nIntro:'万链归一 ↗',explore:'浏览主网',docs:'阅读文档 →',tryApps:'体验生态应用 ↓',exploreS:'主网',live:'主网已上线 · 区块浏览器',scroll:'向下滚动',
+  nEco:'生态',nHow:'如何开始',nDocs:'文档 ↗',nIntro:'万链归一 ↗',docs:'阅读文档 →',tryApps:'体验生态应用 ↓',startS:'开始上手',sndL:'钢琴音效',explorer:'区块浏览器 ↗',startUp:'三步上手 ↑',newbie:'第一次用？先在电脑 Chrome 装上 Catena 钱包，再转入 BTC。',newbieL:'看三步上手 ↓',official:'官方',live:'主网已上线 · 区块浏览器',scroll:'向下滚动',
   heroH:'AI 遇见<span class="o">比特币。</span>',
   heroS:'<b>抗量子、为 AI 智能体而生的执行层。</b>智能合约、原生 BTC 跨链桥、矿工直接核验的代币，运行在由比特币矿工守护的链上，手续费全部用 BTC 支付。',
   oK:'2010 · 尘封',oH:'中本聪，关上了一扇门。',
@@ -376,9 +384,9 @@ function splitEl(el){el.setAttribute('aria-label',el.textContent.replace(/\s+/g,
 function render(){
   const z=zh();
   $('#feats').innerHTML=FEATS.map((f,i)=>`<div class="card fd" style="--d:${300+i*110}ms"><span class="num">0${i+1}</span><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[f[0]]}</svg></div><h3>${z?f[3]:f[1]}</h3><p>${z?f[4]:f[2]}</p></div>`).join('');
-  $('#apps').innerHTML=APPS.map((a,i)=>`<a class="card app fd" style="--d:${300+i*80}ms" href="${a[4]}" target="_blank" rel="noopener"><div class="top"><span class="mono">${a[1]}</span><span class="tag">${z?a[3]:a[2]}</span></div><h3>${a[0]}</h3><p>${z?a[6]:a[5]}</p><span class="go">${a[4].replace(/^https:\/\//,'').replace(/\/$/,'').split('/')[0]}</span></a>`).join('');
+  $('#apps').innerHTML=APPS.map((a,i)=>`<a class="card app fd" style="--d:${300+i*80}ms" href="${a[5]}" target="_blank" rel="noopener"><div class="top">${a[1]?`<img class="ai" src="apps/${a[1]}.png" alt="" width="42" height="42" loading="lazy">`:`<span class="mono" aria-hidden="true">${a[2]}</span>`}<span class="tag">${z?a[4]:a[3]}</span>${i<2?`<span class="tag off">${z?'官方':'Official'}</span>`:''}</div><h3>${a[0]}</h3><p>${z?a[7]:a[6]}</p><span class="go">${a[5].replace(/^https:\/\//,'').replace(/\/$/,'').split('/')[0]}</span></a>`).join('');
   $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="step fd" style="--d:${200+i*150}ms"><div class="dot">0${i+1}</div><h3>${z?s[3]:s[0]}</h3><p>${z?s[4]:s[1]}</p><div class="slinks">${(z?s[5]:s[2]).map(l=>`<a href="${l[1]}">${l[0]}</a>`).join('')}</div></div>`).join('');
-  $('#fApps').innerHTML=APPS.map(a=>`<li><a class="lnk" href="${a[4]}">${a[0]}</a></li>`).join('');
+  $('#fApps').innerHTML=APPS.map(a=>`<li><a class="lnk" href="${a[5]}">${a[0]}</a></li>`).join('');
   $$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
   $$('.card').forEach((c,i)=>c.addEventListener('pointerenter',()=>snd.hover(i)));
 }
@@ -419,7 +427,7 @@ const snd=(function(){let AC=null,master=null,rev=null,on=false;const VOX=[];
     scene(sh){const S=SCN[sh];if(!S)return;cur=S[0];if(!on)return;const c=CH[S[0]],now=AC.currentTime,busy=now-last<.4;last=now;if(!busy){play(c[0],.24,0);play(c[1],.2,.05);play(c[2],.22,.1)}play(S[1],.55,busy?0:.16)},
     hover(i){if(!on)return;const c=CH[cur],ns=[c[1]+12,c[2]+12,c[3]+12,c[1]+24,c[2]+24,c[3]+24,c[1]+36,c[2]+36].map(m=>m<60?m+12:m).sort((a,b)=>a-b);play(ns[i%ns.length],.12,0)}
   }})();
-$('#bSnd').onclick=()=>{const v=snd.toggle();const b=$('#bSnd');b.classList.toggle('act',v);b.setAttribute('aria-pressed',v)};
+const sndT=()=>{const v=snd.toggle();['#bSnd','#bSnd2'].forEach(q=>{const b=$(q);b.classList.toggle('act',v);b.setAttribute('aria-pressed',v)})};$('#bSnd').onclick=sndT;$('#bSnd2').onclick=e=>{e.stopPropagation();sndT()};
 
 /* ---------- reveal + section tracking ---------- */
 const secs=$$('.sec');
@@ -522,7 +530,7 @@ function startGL(){
         float bx=smoothstep(R*7.5,R*1.1,abs(q.x)),by=exp(-pow((q.y+R*.03)/(R*.17),2.));float tx=.7+.3*sin(abs(q.x)/R*8.-uT*5.*sign(q.x))*sin(abs(q.x)/R*2.3+uT);
         vec3 disk=mix(warm,hot,smoothstep(R*5.,R*1.2,abs(q.x)))*(by*.2+exp(-pow(q.y/(R*.55),2.))*.04)*bx*tx*dop;
         col=col*(1.-hl*uS)+(halo*(1.-hl)+disk)*uS;gl_FragColor=vec4(col,1.);}`});composer.addPass(hole)}
-    bloom=new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.2,.7,.05);composer.addPass(bloom);
+    bloom=new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.2,.7,.05);composer.addPass(bloom);if(MOBILE)bloom.setSize(innerWidth/2,innerHeight/2);
     if(THREE.ShaderPass){film=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null},uAmt:{value:.01}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader:'uniform sampler2D tDiffuse;uniform float uAmt;varying vec2 vUv;void main(){vec2 d=vUv-.5;float r=dot(d,d);vec2 o=d*(r*4.)*uAmt;vec3 c=vec3(texture2D(tDiffuse,vUv+o).r,texture2D(tDiffuse,vUv).g,texture2D(tDiffuse,vUv-o).b);c*=1.-r*.5;gl_FragColor=vec4(c,1.);}'});composer.addPass(film)}}
 
