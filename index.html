@@ -30,7 +30,7 @@
 html{scroll-behavior:smooth;background:var(--void);overflow-x:clip}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:radial-gradient(ellipse at 50% 55%,#1a0f04 0%,var(--void) 60%) fixed;color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
-html[lang=zh] body{--sans:'Noto Sans SC','PingFang SC',system-ui,sans-serif}
+html[lang^=zh] body{--sans:'Noto Sans SC','PingFang SC',system-ui,sans-serif}
 a{color:inherit}
 ::selection{background:rgba(247,147,26,.45)}
 :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:6px}
@@ -189,11 +189,19 @@ footer{position:relative;z-index:3;border-top:1px solid var(--line);background:l
 
 @media (max-width:860px){.card{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,rgba(14,10,6,.8),rgba(6,4,3,.72))}}
 body.nogl #gl{display:none}
+body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(1px 1px at 12% 22%,rgba(255,240,220,.7),transparent),radial-gradient(1px 1px at 78% 14%,rgba(255,240,220,.6),transparent),
+  radial-gradient(1.5px 1.5px at 64% 72%,rgba(143,216,232,.7),transparent),radial-gradient(1px 1px at 32% 84%,rgba(255,240,220,.5),transparent),
+  radial-gradient(1px 1px at 88% 56%,rgba(255,240,220,.6),transparent),radial-gradient(1.5px 1.5px at 46% 38%,rgba(247,147,26,.8),transparent),
+  radial-gradient(ellipse 40% 45% at 72% 42%,rgba(247,147,26,.22),transparent 70%),radial-gradient(ellipse 35% 40% at 20% 75%,rgba(120,90,220,.16),transparent 70%),
+  radial-gradient(ellipse 30% 35% at 85% 85%,rgba(143,216,232,.10),transparent 70%)}
+.skip{position:fixed;left:16px;top:-60px;z-index:30;background:var(--btc);color:#1a0d00;padding:10px 16px;border-radius:999px;font:500 14px var(--sans);text-decoration:none;transition:top .2s}.skip:focus{top:12px}
 </style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas><div class="vig"></div><div class="grain"></div><div id="flash"></div>
 
+<a class="skip" href="#origin" data-t="skip">Skip to content</a>
 <header id="hd">
   <a class="logo" href="#hero" aria-label="OP_CAT Layer"><img src="logo.svg" alt="OP_CAT Layer"></a>
   <nav aria-label="Main">
@@ -359,7 +367,7 @@ const STEPS=[
   ['Explore or build','Swap, collect NFTs and try live apps, or build your own on OP_CAT Layer.',[['Browse apps','#ecosystem'],['Read the docs ↗','https://docs.opcatlabs.io'],['GitHub ↗','https://github.com/OPCAT-Labs']],'体验或开发','兑换代币、收藏 NFT、试试主网上的应用，或者开发你自己的应用。',[['逛逛生态应用','#ecosystem'],['阅读开发文档 ↗','https://docs.opcatlabs.io'],['GitHub ↗','https://github.com/OPCAT-Labs']]]
 ];
 const ZH={
-  nEco:'生态',nHow:'如何开始',nDocs:'文档 ↗',nIntro:'万链归一 ↗',docs:'阅读文档 →',tryApps:'体验生态应用 ↓',startS:'开始上手',sndL:'钢琴音效',explorer:'区块浏览器 ↗',startUp:'三步上手 ↑',newbie:'第一次用？先在电脑 Chrome 装上 Catena 钱包，再转入 BTC。',newbieL:'看三步上手 ↓',official:'官方',live:'主网已上线 · 区块浏览器',scroll:'向下滚动',
+  nEco:'生态',nHow:'如何开始',nDocs:'文档 ↗',nIntro:'万链归一 ↗',docs:'阅读文档 →',tryApps:'体验生态应用 ↓',startS:'开始上手',skip:'跳到正文',sndL:'钢琴音效',explorer:'区块浏览器 ↗',startUp:'三步上手 ↑',newbie:'第一次用？先在电脑 Chrome 装上 Catena 钱包，再转入 BTC。',newbieL:'看三步上手 ↓',official:'官方',live:'主网已上线 · 区块浏览器',scroll:'向下滚动',
   heroH:'比特币，<br>从此<span class="o">可编程。</span>',
   heroS:'<b>比特币矿工守护的执行层。</b>原生支持智能合约、代币与 AI 智能体，全程用 BTC 付手续费。',
   oK:'2010 · 尘封',oH:'中本聪，<br>关上了一扇门。',
@@ -396,7 +404,7 @@ function render(){
 }
 function ext(){$$('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'})}
 function applyLang(){
-  document.documentElement.lang=LANG;
+  document.documentElement.lang=zh()?'zh-CN':'en';
   $$('[data-t]').forEach(e=>{const v=zh()?ZH[e.dataset.t]:EN[e.dataset.t];if(v!=null){e.innerHTML=v;if(e.classList.contains('sp'))splitEl(e)}});
   document.title=zh()?'OP_CAT Labs · 比特币，从此可编程':'OP_CAT Labs · Bitcoin, now programmable';
   const b=$('#bLang');b.textContent=zh()?'EN':'中';b.setAttribute('aria-label',zh()?'English':'中文');const sb=$('#bSnd'),sl=zh()?'钢琴音效':'Piano sound';sb.title=sl;sb.setAttribute('aria-label',sl);
@@ -407,7 +415,7 @@ applyLang();
 
 /* menu + header */
 const menu=$('#menu'),mb=$('#menuB');
-function setMenu(v){menu.hidden=!v;document.body.style.overflow=v?'hidden':'';mb.setAttribute('aria-expanded',v);mb.textContent=v?'✕':'☰'}
+function setMenu(v){if(menu.hidden===!v)return;menu.hidden=!v;document.body.style.overflow=v?'hidden':'';mb.setAttribute('aria-expanded',v);mb.textContent=v?'✕':'☰';if(v){const f=menu.querySelector('a');f&&f.focus({preventScroll:true})}else mb.focus({preventScroll:true})}
 mb.onclick=()=>setMenu(menu.hidden);menu.addEventListener('click',e=>{if(e.target.closest('a')||e.target===menu)setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 const hd=$('#hd');const onScroll=()=>hd.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -586,7 +594,9 @@ function startGL(){
 const boot=()=>{try{GL=startGL()}catch(e){document.body.classList.add('nogl')}cur=-1;track()};
 const lib=new Promise(r=>{const sc=document.createElement('script');sc.src='vendor/three-r128-bundle.js';sc.onload=r;sc.onerror=r;document.head.appendChild(sc)});
 const fonts=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('700 100px "Space Grotesk"'),document.fonts.load('700 100px "JetBrains Mono"')]),new Promise(r=>setTimeout(r,900))]).catch(()=>{}):Promise.resolve();
-Promise.all([lib,fonts]).then(boot,boot);
+/* let the words paint first, then build the universe */
+const later=()=>requestAnimationFrame(()=>setTimeout(boot,60));
+Promise.all([lib,fonts]).then(later,later);
 })();
 </script>
 </body>
