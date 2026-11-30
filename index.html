@@ -112,6 +112,9 @@ main{position:relative;z-index:3}
 .live{display:inline-flex;align-items:center;gap:10px;font:400 12px var(--mono);letter-spacing:.2em;color:var(--paper);border:1px solid rgba(247,147,26,.35);background:rgba(247,147,26,.07);border-radius:999px;padding:7px 14px 7px 12px;text-transform:uppercase;text-decoration:none;margin-bottom:28px}
 .live::after{content:"→";color:var(--btc);margin-left:2px;transition:transform .25s}
 .live:hover{border-color:rgba(247,147,26,.7);background:rgba(247,147,26,.14)}.live:hover::after{transform:translateX(3px)}
+.live .blk{font-variant-numeric:tabular-nums;text-transform:none;letter-spacing:.08em;white-space:nowrap}
+.live i.new{animation:blip 1.2s ease-out}@keyframes blip{0%{transform:scale(2.6);box-shadow:0 0 22px #7CF0A0}100%{transform:none}}
+@media (max-width:480px){.live{letter-spacing:.1em}.live .lp{display:none}}
 .live i{width:7px;height:7px;border-radius:50%;background:#7CF0A0;box-shadow:0 0 10px #7CF0A0;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
@@ -231,7 +234,7 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
 <main>
   <section class="sec" id="hero" data-shape="btc" data-vo=".2,.02" data-vom="0,.2" data-cam="0,0,188">
     <div class="wrap"><div class="left backdrop">
-      <a class="live fd" style="--d:200ms" href="https://mempool.opcatlabs.io"><i></i><span data-t="live">Mainnet is live · Explorer</span></a>
+      <a class="live fd" style="--d:200ms" href="https://mempool.opcatlabs.io"><i></i><span data-t="live">Mainnet is live · Explorer</span><span class="blk" hidden></span></a>
       <p class="k fd" style="--d:350ms">Bitcoin · 2009 → ∞</p>
       <h1 class="h sp" data-t="heroH">Bitcoin, now <span class="o">programmable.</span></h1>
       <p class="s fd" style="--d:900ms" data-t="heroS"><b>The execution layer secured by Bitcoin miners.</b> Smart contracts, native tokens and AI agents, all paying fees in BTC.</p>
@@ -410,8 +413,17 @@ function applyLang(){
   const b=$('#bLang');b.textContent=zh()?'EN':'中';b.setAttribute('aria-label',zh()?'English':'中文');const sb=$('#bSnd'),sl=zh()?'钢琴音效':'Piano sound';sb.title=sl;sb.setAttribute('aria-label',sl);
   render();ext();
 }
-$('#bLang').onclick=()=>{$$('.sec.on').forEach(s=>s.classList.add('done'));LANG=zh()?'en':'zh';try{localStorage.setItem('opcat-lang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}applyLang();dots()};
+$('#bLang').onclick=()=>{$$('.sec.on').forEach(s=>s.classList.add('done'));LANG=zh()?'en':'zh';try{localStorage.setItem('opcat-lang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}applyLang();dots();paintTip()};
 applyLang();
+
+/* live mainnet tip: newest block and how long ago it was found */
+const live=$('.live'),blk=live.querySelector('.blk'),dot=live.querySelector('i');let TIP=null;
+function paintTip(){if(!TIP)return;const sec=Math.max(0,Math.round(Date.now()/1000-TIP.t)),z=zh();
+  const ago=sec<60?(z?sec+' 秒前':sec+'s ago'):sec<3600?(z?Math.floor(sec/60)+' 分钟前':Math.floor(sec/60)+' min ago'):(z?Math.floor(sec/3600)+' 小时前':Math.floor(sec/3600)+' h ago');
+  blk.innerHTML='<span class="lp">'+(z?'主网运行中 · ':'Mainnet live · ')+'</span>'+(z?'区块 #':'Block #')+TIP.h.toLocaleString('en-US')+' · '+ago;blk.hidden=false;live.querySelector('[data-t=live]').hidden=true}
+async function pullTip(){if(document.hidden)return;try{const r=await fetch('https://mempool.opcatlabs.io/api/v1/blocks',{cache:'no-store'});if(!r.ok)return;const d=await r.json(),b=d&&d[0];
+  if(!b||!Number.isFinite(b.height)||!Number.isFinite(b.timestamp))return;if(TIP&&b.height>TIP.h){dot.classList.remove('new');void dot.offsetWidth;dot.classList.add('new')}TIP={h:b.height,t:b.timestamp};paintTip()}catch(e){}}
+pullTip();setInterval(pullTip,30000);setInterval(paintTip,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullTip()});
 
 /* menu + header */
 const menu=$('#menu'),mb=$('#menuB');
