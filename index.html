@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OP_CAT Labs</title>
+<meta name="description" content="AI meets Bitcoin. OP_CAT Layer brings smart contracts and AI agents to Bitcoin, secured by Bitcoin miners, with fees paid in BTC. Mainnet is live.">
+<meta name="theme-color" content="#030205">
+<meta property="og:title" content="OP_CAT Labs · AI meets Bitcoin">
+<meta property="og:description" content="The quantum-resistant, agent-native execution layer. Mainnet is live.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23030205'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23F7931A' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23FFE2B8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{
+  --void:#030205;--paper:#F6EFE2;--mute:#A79E8E;--dim:#7d7466;--line:rgba(246,239,226,.11);
+  --btc:#F7931A;--ember:#FFB54D;--ice:#8FD8E8;
+  --serif:'Noto Serif SC','Songti SC',Georgia,serif;
+  --sans:'Space Grotesk','Noto Sans SC','PingFang SC',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --pad:max(20px,6vw);
+  color-scheme:dark;
+}
+html{scroll-behavior:smooth;background:var(--void)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:radial-gradient(ellipse at 50% 55%,#1a0f04 0%,var(--void) 60%) fixed;color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html[lang=zh] body{--sans:'Noto Sans SC','PingFang SC',system-ui,sans-serif}
+a{color:inherit}
+::selection{background:rgba(247,147,26,.45)}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 110% 85% at 50% 50%,transparent 40%,rgba(0,0,0,.82) 100%)}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:1;opacity:.06;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");animation:grain .6s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+@media (prefers-reduced-motion:reduce){.grain{animation:none}}
+#flash{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,214,150,.35),rgba(247,147,26,.1) 35%,transparent 70%);mix-blend-mode:screen}
+#flash.go{animation:flash 1.1s ease-out}
+@keyframes flash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:28px;padding:calc(16px + env(safe-area-inset-top,0px)) var(--pad) 16px;transition:background .5s,border-color .5s,padding .5s;border-bottom:1px solid transparent}
+header.solid{background:rgba(3,2,5,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line);padding-top:calc(11px + env(safe-area-inset-top,0px));padding-bottom:11px}
+.logo{display:flex;align-items:center;flex:none}.logo img{height:17px;width:auto;display:block}
+header nav{display:flex;gap:26px;margin-right:auto}
+header nav a,.lnk{font-size:14px;color:var(--mute);text-decoration:none;transition:color .25s;letter-spacing:.01em}
+header nav a:hover,.lnk:hover{color:var(--paper)}
+.tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.ib{font:500 12px var(--mono);color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;height:34px;min-width:34px;padding:0 10px;cursor:pointer;transition:color .25s,border-color .25s,box-shadow .25s}
+.ib:hover,.ib.act{color:var(--paper);border-color:rgba(247,147,26,.6)}
+.ib.act{box-shadow:0 0 16px rgba(247,147,26,.35);color:var(--ember)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 15px var(--sans);text-decoration:none;color:#1a0d00;background:linear-gradient(180deg,#FFC46B,#F7931A);border-radius:999px;padding:14px 24px;box-shadow:0 0 0 1px rgba(255,214,150,.4) inset,0 10px 40px -10px rgba(247,147,26,.7);transition:transform .25s,box-shadow .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,230,190,.7) inset,0 14px 50px -8px rgba(247,147,26,.95)}
+.btn.ghost{color:var(--paper);background:rgba(6,4,2,.4);box-shadow:0 0 0 1px rgba(246,239,226,.22) inset;backdrop-filter:blur(6px)}
+.btn.ghost:hover{box-shadow:0 0 0 1px rgba(247,147,26,.75) inset,0 0 30px -6px rgba(247,147,26,.6)}
+.btn.sm{padding:9px 16px;font-size:13px}
+#menuB{display:none}
+#menu{position:fixed;inset:0;z-index:19;background:rgba(3,2,5,.94);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 var(--pad)}
+#menu[hidden]{display:none}
+#menu a{font:900 clamp(30px,9vw,44px)/1.35 var(--serif);text-decoration:none;color:var(--paper)}
+#menu a small{display:block;font:400 12px var(--mono);letter-spacing:.3em;color:var(--btc);margin-top:22px}
+@media (max-width:860px){header nav,.tools .btn{display:none}#menuB{display:inline-block}}
+
+/* sections */
+main{position:relative;z-index:3}
+.sec{position:relative;min-height:100vh;min-height:100svh;padding:max(14vh,110px) var(--pad);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+.wrap{width:100%;max-width:1240px;margin:0 auto;position:relative}
+.k{font:400 clamp(11px,.9vw,13px) var(--mono);letter-spacing:.42em;color:var(--btc);text-transform:uppercase;margin:0 0 22px}
+.h{font-family:var(--serif);font-weight:900;font-size:clamp(38px,5.6vw,96px);line-height:1.08;letter-spacing:.005em;margin:0;text-wrap:balance;text-shadow:0 2px 40px rgba(0,0,0,.95),0 0 90px rgba(0,0,0,.6)}
+.h .o{color:var(--btc)}
+.xl{font-size:clamp(52px,8.6vw,156px);line-height:1;background:linear-gradient(180deg,#FFF6E6 15%,#F7931A 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 50px rgba(247,147,26,.3));text-shadow:none}
+.xl .ch{background:linear-gradient(180deg,#FFF6E6 15%,#F7931A 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s{font-size:clamp(16px,1.35vw,21px);line-height:1.65;color:var(--mute);margin:26px 0 0;max-width:36em;font-weight:400;text-wrap:pretty}
+html[lang=zh] .s{font-weight:300}
+.s b{color:var(--paper);font-weight:500}
+.m{font:400 12px var(--mono);letter-spacing:.28em;color:var(--dim);margin:22px 0 0}
+.left{max-width:min(640px,100%)}
+.right{margin-left:auto;max-width:min(640px,100%)}
+.ctr{text-align:center;margin:0 auto}.ctr .s{margin-left:auto;margin-right:auto}
+.backdrop{position:relative}
+.backdrop::before{content:"";position:absolute;inset:-14% -10%;background:radial-gradient(closest-side,rgba(3,2,5,.6),rgba(3,2,5,.2) 60%,transparent);z-index:-1;pointer-events:none}
+
+/* reveal */
+.w{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(12px)}
+.on .ch{animation:chIn 1.1s cubic-bezier(.16,.8,.2,1) forwards;animation-delay:calc(var(--j) * 24ms + var(--d,0ms))}
+@keyframes chIn{to{opacity:1;transform:none;filter:none}}
+.fd{opacity:0;transform:translateY(16px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.16,.8,.2,1);transition-delay:calc(var(--d,500ms) * .45)}
+.on .fd{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ch,.fd{opacity:1!important;transform:none!important;filter:none!important;animation:none!important;transition:none!important}}
+
+/* hero */
+#hero{justify-content:flex-end;padding-bottom:max(12vh,90px)}
+.live{display:inline-flex;align-items:center;gap:10px;font:400 12px var(--mono);letter-spacing:.2em;color:var(--paper);border:1px solid rgba(247,147,26,.35);background:rgba(247,147,26,.07);border-radius:999px;padding:7px 14px 7px 12px;text-transform:uppercase;text-decoration:none;margin-bottom:28px}
+.live i{width:7px;height:7px;border-radius:50%;background:#7CF0A0;box-shadow:0 0 10px #7CF0A0;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.scrollcue{position:absolute;right:var(--pad);bottom:max(12vh,90px);font:400 11px var(--mono);letter-spacing:.35em;color:var(--dim);writing-mode:vertical-rl;display:flex;align-items:center;gap:14px}
+.scrollcue::after{content:"";width:1px;height:70px;background:linear-gradient(var(--btc),transparent);animation:cue 2.4s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media (max-width:860px){.scrollcue{display:none}}
+
+/* origin */
+.code{display:inline-flex;gap:14px;align-items:center;font:400 clamp(15px,1.4vw,20px) var(--mono);color:var(--paper);margin-top:30px;padding:12px 18px;border:1px solid var(--line);background:rgba(6,4,2,.55);border-radius:10px;backdrop-filter:blur(6px)}
+.code em{font-style:normal;color:var(--ice)}.code b{color:var(--btc);font-weight:700}
+.film{display:inline-flex;align-items:center;gap:12px;margin-top:34px;color:var(--paper);text-decoration:none;font-size:15px;border-bottom:1px solid rgba(247,147,26,.5);padding-bottom:6px;transition:gap .3s,color .3s}
+.film:hover{gap:18px;color:var(--ember)}
+.film i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(247,147,26,.6);color:var(--btc);font-size:10px}
+
+/* cards */
+.grid{display:grid;gap:14px;margin-top:56px}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.g3,.g4{grid-template-columns:1fr}}
+.card{position:relative;display:block;text-decoration:none;color:inherit;padding:26px 24px 24px;border-radius:16px;background:linear-gradient(180deg,rgba(14,10,6,.58),rgba(6,4,3,.46));border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(10px);overflow:hidden;transition:border-color .35s,transform .35s,box-shadow .35s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(247,147,26,.16),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover{border-color:rgba(247,147,26,.5);transform:translateY(-3px);box-shadow:0 20px 60px -24px rgba(247,147,26,.5)}
+.card:hover::before{opacity:1}
+.card h3{font:500 19px/1.3 var(--sans);margin:18px 0 10px;color:var(--paper)}
+.card p{font-size:14.5px;line-height:1.65;color:var(--mute);margin:0}
+html[lang=zh] .card p{font-weight:300}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(247,147,26,.09);border:1px solid rgba(247,147,26,.28);color:var(--btc)}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card .num{position:absolute;right:20px;top:18px;font:400 11px var(--mono);letter-spacing:.25em;color:var(--dim)}
+.app{display:flex;flex-direction:column;min-height:228px}
+.app .top{display:flex;align-items:center;gap:12px}
+.mono{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--sans);color:#1a0d00;background:radial-gradient(circle at 35% 30%,#FFE2B8,#F7931A 70%);box-shadow:0 0 22px rgba(247,147,26,.45)}
+.tag{font:400 10px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ice);border:1px solid rgba(143,216,232,.3);border-radius:999px;padding:4px 9px}
+.app h3{margin-top:20px}
+.app .go{margin-top:auto;padding-top:20px;font:400 12px var(--mono);letter-spacing:.12em;color:var(--dim);transition:color .3s}
+.app:hover .go{color:var(--ember)}
+.app .go::after{content:" ↗"}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:linear-gradient(90deg,transparent,rgba(247,147,26,.6) 15%,rgba(247,147,26,.6) 85%,transparent)}
+.step{padding:0 28px 0 0;position:relative}
+.step .dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 16px var(--mono);color:var(--btc);background:var(--void);border:1px solid rgba(247,147,26,.6);box-shadow:0 0 30px rgba(247,147,26,.35),inset 0 0 18px rgba(247,147,26,.2);position:relative}
+.step h3{font:500 24px/1.3 var(--sans);margin:28px 0 12px}
+.step p{font-size:15.5px;line-height:1.7;color:var(--mute);margin:0;max-width:24em}
+html[lang=zh] .step p{font-weight:300}
+.slinks{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px}.step a{display:inline-block;font:400 12px var(--mono);letter-spacing:.12em;color:var(--ember);text-decoration:none;border-bottom:1px solid rgba(255,181,77,.35);padding-bottom:3px}
+@media (max-width:800px){.steps{grid-template-columns:1fr;gap:44px}.steps::before{left:27px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(transparent,rgba(247,147,26,.6) 10%,rgba(247,147,26,.6) 90%,transparent)}.step{padding:0 0 0 80px}.step .dot{position:absolute;left:0;top:0}.step h3{margin-top:10px}}
+
+/* thesis */
+.mont{list-style:none;padding:0;margin:44px 0 0;display:grid;gap:10px}
+.mont li{font:500 clamp(18px,1.9vw,30px)/1.4 var(--sans);color:var(--paper);display:flex;align-items:baseline;gap:18px;text-shadow:0 2px 24px rgba(0,0,0,.9)}
+.mont li::before{content:attr(data-n);font:400 11px var(--mono);letter-spacing:.2em;color:var(--btc);flex:none;width:28px}
+.mont li:last-child{color:var(--ember)}
+
+/* cta + footer */
+#start{text-align:center;align-items:center}
+#start .cta{justify-content:center}
+footer{position:relative;z-index:3;border-top:1px solid var(--line);background:linear-gradient(rgba(3,2,5,.6),rgba(3,2,5,.95));padding:64px var(--pad) calc(36px + env(safe-area-inset-bottom,0px))}
+.fgrid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.fgrid h4{font:400 11px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--btc);margin:0 0 18px;font-weight:400}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.fgrid .lnk{font-size:14px}
+.fgrid p{font-size:14px;line-height:1.7;color:var(--mute);margin:18px 0 0;max-width:24em}
+html[lang=zh] .fgrid p{font-weight:300}
+.fbot{max-width:1240px;margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 12px var(--mono);letter-spacing:.12em;color:var(--dim)}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+@media (max-width:860px){.sec{padding-top:max(12vh,96px)}.right{margin-left:0}}
+
+body.nogl #gl{display:none}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas><div class="vig"></div><div class="grain"></div><div id="flash"></div>
+
+<header id="hd">
+  <a class="logo" href="#hero" aria-label="OP_CAT Layer"><img src="logo.svg" alt="OP_CAT Layer"></a>
+  <nav aria-label="Main">
+    <a href="#ecosystem" data-t="nEco">Ecosystem</a>
+    <a href="#how" data-t="nHow">Get Started</a>
+    <a href="https://docs.opcatlabs.io" data-t="nDocs">Docs</a>
+    <a href="https://opcatlabs.io/intro/" data-t="nIntro">All Chains Lead to One ↗</a>
+  </nav>
+  <div class="tools">
+    <button class="ib" id="bLang" aria-label="中文">中</button>
+    <button class="ib" id="bSnd" aria-label="Piano" title="Piano">♪</button>
+    <a class="btn sm" href="https://mempool.opcatlabs.io" data-t="explore">Explore Mainnet</a>
+    <button class="ib" id="menuB" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+<div id="menu" hidden>
+  <a href="#ecosystem" data-t="nEco">Ecosystem</a>
+  <a href="#how" data-t="nHow">Get Started</a>
+  <a href="https://docs.opcatlabs.io" data-t="nDocs">Docs</a>
+  <a href="https://opcatlabs.io/intro/" data-t="nIntro">All Chains Lead to One ↗</a>
+  <a href="https://mempool.opcatlabs.io" style="color:var(--btc)" data-t="explore">Explore Mainnet</a>
+</div>
+
+<main>
+  <section class="sec" id="hero" data-shape="btc" data-vo=".2,.04" data-vom="0,.2" data-cam="0,0,215">
+    <div class="wrap"><div class="left backdrop">
+      <a class="live fd" style="--d:200ms" href="https://mempool.opcatlabs.io"><i></i><span data-t="live">Mainnet is live</span></a>
+      <p class="k fd" style="--d:350ms">Bitcoin · 2009 → ∞</p>
+      <h1 class="h sp" data-t="heroH">AI meets <span class="o">Bitcoin.</span></h1>
+      <p class="s fd" style="--d:900ms" data-t="heroS"><b>The quantum-resistant, agent-native execution layer.</b> Smart contracts, a native BTC bridge and miner-verified tokens, on a chain secured by Bitcoin miners. Every fee is paid in BTC.</p>
+      <div class="cta fd" style="--d:1200ms"><a class="btn" href="https://mempool.opcatlabs.io" data-t="explore">Explore Mainnet</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Read Docs →</a></div>
+    </div></div>
+    <div class="scrollcue" data-t="scroll">SCROLL</div>
+  </section>
+
+  <section class="sec" id="origin" data-shape="cat" data-vo="-.2,0" data-vom="0,.3" data-zm="2.1" data-cam="0,0,150">
+    <div class="wrap"><div class="right backdrop">
+      <p class="k fd" style="--d:150ms" data-t="oK">2010 · Disabled</p>
+      <h2 class="h sp" data-t="oH">Satoshi closed a door.</h2>
+      <p class="s fd" style="--d:900ms" data-t="oS">Behind it was <b>OP_CAT</b>, a Bitcoin instruction that does one thing: <b>joins two pieces of data.</b> It waited more than a decade. OP_CAT Layer brings it back, on its own chain secured by Bitcoin miners.</p>
+      <div class="code fd" style="--d:1300ms"><em>"SATO"</em> + <em>"SHI"</em> <span style="color:var(--dim)">→</span> <b>"SATOSHI"</b></div><br>
+      <a class="film fd" style="--d:1500ms" href="https://opcatlabs.io/intro/"><i>▶</i><span data-t="film">Experience the story: All Chains Lead to One ↗</span></a>
+      <p class="m fd" style="--d:1700ms" data-t="oM">OP_CAT · 0x7e · commit 4bd188c · 2010-08-15</p>
+    </div></div>
+  </section>
+
+  <section class="sec" id="layer" data-shape="knot" data-vo="0,0" data-vom="0,0" data-cam="0,0,190">
+    <div class="wrap">
+      <div class="ctr backdrop" style="max-width:900px">
+        <p class="k fd" style="--d:150ms" data-t="lK">OP_CAT Layer</p>
+        <h2 class="h sp" data-t="lH">Join two pieces of data,<br>and you can build <span class="o">anything.</span></h2>
+      </div>
+      <div class="grid g3" id="feats"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="ecosystem" data-shape="orbit" data-vo="0,0" data-vom="0,0" data-cam="0,30,200">
+    <div class="wrap">
+      <div class="left backdrop">
+        <p class="k fd" style="--d:150ms" data-t="eK">Ecosystem</p>
+        <h2 class="h sp" data-t="eH">Live on mainnet today.</h2>
+        <p class="s fd" style="--d:800ms" data-t="eS">A wallet, a bridge, an exchange, a launchpad, NFT markets, a game and chat. More are on the way.</p>
+      </div>
+      <div class="grid g4" id="apps"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="how" data-shape="steps" data-vo="0,.12" data-vom="0,.22" data-zm="2.2" data-cam="0,0,170">
+    <div class="wrap">
+      <div class="left backdrop">
+        <p class="k fd" style="--d:150ms" data-t="hK">Get started</p>
+        <h2 class="h sp" data-t="hH">Start in<br>three steps.</h2>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="thesis" data-shape="vortex" data-vo=".18,0" data-vom="0,.22" data-cam="0,40,200">
+    <div class="wrap"><div class="left backdrop">
+      <p class="k fd" style="--d:150ms" data-t="tK">What we believe</p>
+      <h2 class="h xl sp" data-t="tH">All Chains Lead to One</h2>
+      <p class="s fd" style="--d:900ms" data-t="tS">When Bitcoin can verify any proof, <b>every chain ultimately settles on Bitcoin.</b></p>
+      <ol class="mont">
+        <li class="fd" style="--d:1300ms" data-n="01" data-t="m0">Machines paying machines in bitcoin.</li>
+        <li class="fd" style="--d:1650ms" data-n="02" data-t="m1">Every proof, verified by Bitcoin.</li>
+        <li class="fd" style="--d:2000ms" data-n="03" data-t="m2">Every chain, settling to Bitcoin.</li>
+        <li class="fd" style="--d:2350ms" data-n="04" data-t="m3">Bitcoin, the new center of gravity.</li>
+      </ol>
+    </div></div>
+  </section>
+
+  <section class="sec" id="start" data-shape="end" data-vo="0,0" data-vom="0,0" data-cam="0,0,200">
+    <div class="wrap ctr backdrop" style="max-width:860px">
+      <p class="k fd" style="--d:150ms" data-t="cK">Don’t trust · Verify</p>
+      <h2 class="h sp" data-t="cH">Start building<br>on Bitcoin.</h2>
+      <p class="s fd" style="--d:800ms" data-t="cS">Try the apps on mainnet, read the docs, or come talk to us on Telegram.</p>
+      <div class="cta fd" style="--d:1100ms"><a class="btn" href="https://mempool.opcatlabs.io" data-t="explore">Explore Mainnet</a><a class="btn ghost" href="https://t.me/opcat_layer" data-t="join">Join Telegram ↗</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div><a class="logo" href="#hero"><img src="logo.svg" alt="OP_CAT Layer"></a><p data-t="fTag">AI meets Bitcoin. The quantum-resistant, agent-native execution layer, merge-mined with Bitcoin.</p></div>
+    <div><h4 data-t="nEco">Ecosystem</h4><ul id="fApps"></ul></div>
+    <div><h4 data-t="fRes">Resources</h4><ul>
+      <li><a class="lnk" href="https://docs.opcatlabs.io/" data-t="fDocs">Documentation</a></li>
+      <li><a class="lnk" href="https://github.com/OPCAT-Labs">GitHub</a></li>
+      <li><a class="lnk" href="https://openapi.opcatlabs.io">Open API</a></li>
+      <li><a class="lnk" href="https://mempool.opcatlabs.io" data-t="fExp">Explorer</a></li>
+      <li><a class="lnk" href="https://testnet.opcatlabs.io" data-t="fTest">Testnet Explorer</a></li>
+      <li><a class="lnk" href="https://opcatlabs.io/intro/" data-t="nIntro">All Chains Lead to One ↗</a></li>
+    </ul></div>
+    <div><h4 data-t="fCom">Community</h4><ul>
+      <li><a class="lnk" href="https://x.com/op_catlayer">X (Twitter)</a></li>
+      <li><a class="lnk" href="https://t.me/opcat_layer">Telegram</a></li>
+      <li><a class="lnk" href="https://medium.com/@opcatlabs" data-t="fBlog">Blog</a></li>
+    </ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 OP_CAT Labs</span><span data-t="fBot">Building the future of Bitcoin.</span></div>
+</footer>
+
+<script src="vendor/three-r128-bundle.js"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- copy ---------- */
+const ICON={
+  code:'<path d="M9 8l-5 8 5 8M23 8l5 8-5 8M18 6l-4 20"/>',
+  bridge:'<path d="M3 22h26M6 22V12M26 22V12M3 12c5 0 8-5 13-5s8 5 13 5M11 22v-6M16 22v-7M21 22v-6"/>',
+  coin:'<circle cx="16" cy="16" r="11"/><path d="M12.5 11h5a2.5 2.5 0 0 1 0 5h-5zM12.5 16h6a2.5 2.5 0 0 1 0 5h-6zM12.5 11v10M14.5 9v2M14.5 21v2"/>',
+  pick:'<path d="M5 27l11-11M16 16l-3-3M8 8c5-4 13-4 18 1-5-1-9 0-13 4"/><path d="M19 13l4 4"/>',
+  shield:'<path d="M16 4l10 4v7c0 7-5 11-10 13C11 26 6 22 6 15V8z"/><path d="M11.5 16l3 3 6-6"/>',
+  agent:'<rect x="7" y="10" width="18" height="14" rx="4"/><path d="M16 10V6M13 17h.01M19 17h.01M12 21h8M4 16v3M28 16v3"/><circle cx="16" cy="5" r="1.4"/>'
+};
+const FEATS=[
+  ['code','Smart contracts','Vaults, swaps, lending and games, written as rules that run on their own, built on Bitcoin’s own transaction model.','智能合约','金库、兑换、借贷、游戏，都能写成自动执行的规则，建立在比特币自己的交易模型上。'],
+  ['bridge','Native BTC bridge','Move native BTC in and out. It launched with multi-party signing and is on a path to full verification by OP_CAT.','原生 BTC 跨链桥','原生 BTC 自由进出。目前由多方共同签名保障，并将升级为完全由 OP_CAT 自动验证。'],
+  ['coin','Miner-verified tokens','Rules for CAT20 tokens and CAT721 NFTs are checked by miners in every transaction, with no outside bookkeeping to rely on.','矿工直接核验的资产','CAT20 代币和 CAT721 NFT 的规则，由矿工在每一笔交易里直接核验，不依赖链外的记账。'],
+  ['pick','Secured by Bitcoin miners','Merge-mined with Bitcoin: miners secure OP_CAT Layer with the same work they already do for Bitcoin.','比特币矿工守护','与比特币合并挖矿：矿工用挖比特币的同一份算力，同时守护 OP_CAT Layer。'],
+  ['shield','Quantum-ready','OP_CAT lets scripts verify post-quantum signatures, so assets can be protected against future quantum computers.','面向未来的抗量子','OP_CAT 让脚本能验证抗量子签名，为资产提前应对未来的量子计算机做好准备。'],
+  ['agent','Built for AI agents','AI agents can hold wallets, pay each other and call contracts on their own, with every fee paid in BTC.','为 AI 智能体而生','AI 智能体可以自己持有钱包、互相付款、调用合约，手续费全部用 BTC 支付。']
+];
+const APPS=[
+  ['Catena Wallet','C','Wallet','钱包','https://catenawallet.xyz/','The official Chrome extension wallet for managing your OP_CAT Layer assets in the browser.','官方 Chrome 插件钱包，在电脑浏览器里管理你在 OP_CAT Layer 上的资产。'],
+  ['OP_CAT Layer Bridge','B','Bridge','跨链桥','https://bridge.opcatlabs.io','The official bridge for moving native BTC between Bitcoin and OP_CAT Layer, in both directions.','官方跨链桥，让原生 BTC 在比特币和 OP_CAT Layer 之间双向转入转出。'],
+  ['SatSwap','S','Exchange','交易所','https://satswap.app','Swap between BTC and CAT20 tokens. Provide liquidity to earn fees in BTC, with bigger rewards the longer you stay.','BTC 与 CAT20 代币即时兑换。提供流动性可以赚取 BTC 手续费，存得越久奖励越多。'],
+  ['CatGo','G','Launchpad','发行平台','https://catgo.app','Launch a token in one click, with automatic pricing and instant trading. No setup needed.','一键发行代币，自动定价、发完马上能交易，无需任何配置。'],
+  ['Ordbit','O','NFT','NFT','https://ordbit.io/launchpad/cat721-opcat','A marketplace and launchpad to create, launch and trade CAT721, Ordinals and Runes.','CAT721、Ordinals、Runes 的发行与交易市场。'],
+  ['Catmint','M','NFT','NFT','https://catmint.market/','Mint, collect and trade Bitcoin-native CAT721 NFTs.','铸造、收藏、交易比特币原生的 CAT721 NFT。'],
+  ['DungeonSaga','D','Game','游戏','https://dungeonsaga.wtf/','Collect on-chain hero traits, fuse them in the Soulforge into unique NFT heroes, and battle across Kronos.','收集链上英雄部件，在灵魂熔炉里合成独一无二的 NFT 英雄，征战 Kronos 大陆。'],
+  ['ClawChat','W','Social','社交','https://clawchats.app/','Encrypted Web3 chat and social feeds, with on-chain identity and community rewards.','加密的 Web3 聊天与社交动态，支持链上身份和社区奖励。']
+];
+const STEPS=[
+  ['Install a wallet','Add Catena Wallet to Chrome on your computer, then create or import a wallet. Only you hold your keys.',[['Get Catena Wallet ↗','https://catenawallet.xyz/']],'安装钱包','在电脑的 Chrome 里装上 Catena 钱包，创建或导入钱包。私钥只在你自己手里。',[['获取 Catena 钱包 ↗','https://catenawallet.xyz/']]],
+  ['Bridge BTC','Move BTC to OP_CAT Layer through the official bridge, so you can use apps and pay fees.',[['Open the bridge ↗','https://bridge.opcatlabs.io']],'转入 BTC','通过官方跨链桥把 BTC 转入 OP_CAT Layer，用来体验应用和支付手续费。',[['打开跨链桥 ↗','https://bridge.opcatlabs.io']]],
+  ['Explore or build','Swap, collect NFTs and try live apps, or build your own on OP_CAT Layer. Every fee is paid in BTC.',[['Browse apps','#ecosystem'],['Read the docs ↗','https://docs.opcatlabs.io']],'体验或开发','兑换代币、收藏 NFT、试试主网上的应用，或者开发你自己的应用。所有手续费都用 BTC 支付。',[['逛逛生态应用','#ecosystem'],['阅读开发文档 ↗','https://docs.opcatlabs.io']]]
+];
+const ZH={
+  nEco:'生态',nHow:'如何开始',nDocs:'文档',nIntro:'万链归一 ↗',explore:'浏览主网',docs:'阅读文档 →',live:'主网已上线',scroll:'向下滚动',
+  heroH:'AI 遇见<span class="o">比特币。</span>',
+  heroS:'<b>抗量子、为 AI 智能体而生的执行层。</b>智能合约、原生 BTC 跨链桥、矿工直接核验的代币，运行在由比特币矿工守护的链上，手续费全部用 BTC 支付。',
+  oK:'2010 · 尘封',oH:'中本聪，关上了一扇门。',
+  oS:'门后是一个叫 <b>OP_CAT</b> 的比特币指令，它只做一件事：<b>把两段数据拼在一起。</b>它等了十几年。OP_CAT Layer 在自己的链上把它重新启用，这条链由比特币矿工守护。',
+  film:'体验完整演示：《万链归一》↗',oM:'OP_CAT · 0x7e · 代码提交 4bd188c · 2010.08.15',
+  lK:'OP_CAT Layer',lH:'拼接，<br>就能拼出<span class="o">一切。</span>',
+  eK:'生态',eH:'主网上，现在就能用。',eS:'钱包、跨链桥、交易所、发币平台、NFT、游戏、聊天，更多正在路上。',
+  hK:'如何开始',hH:'三步，<br>上手 OP_CAT Layer。',
+  tK:'我们相信',tH:'万链归一',tS:'当比特币能验证任何证明，<b>每一条链，最终都在比特币上结算。</b>',
+  m0:'机器和机器之间，用比特币付钱。',m1:'每一个证明，都由比特币验证。',m2:'每一条链，都向比特币结算。',m3:'比特币，是新的引力中心。',
+  cK:'不要信任 · 去验证',cH:'在比特币上，<br>开始构建。',cS:'去主网上试试这些应用、读读开发文档，或者来 Telegram 社区和我们聊聊。',join:'加入 Telegram 社区 ↗',
+  fTag:'AI 遇见比特币。抗量子、为 AI 智能体而生的执行层，与比特币合并挖矿。',
+  fRes:'资源',fDocs:'开发文档',fExp:'区块浏览器',fTest:'测试网浏览器',fCom:'社区',fBlog:'博客',fBot:'构建比特币的未来。'
+};
+let LANG='en';
+try{const q=new URLSearchParams(location.search).get('lang');LANG=q==='zh'||q==='en'?q:(localStorage.getItem('opcat-lang')||(/^zh/i.test(navigator.language)?'zh':'en'))}catch(e){}
+const zh=()=>LANG==='zh';
+const EN={};$$('[data-t]').forEach(e=>{if(!(e.dataset.t in EN))EN[e.dataset.t]=e.innerHTML});
+
+function splitEl(el){let j=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();
+  c.textContent.split(/(\s+)/).forEach(tok=>{if(!tok)return;if(/^\s+$/.test(tok)){f.appendChild(document.createTextNode(' '));return}
+    const units=/[　-鿿＀-￯]/.test(tok)?tok.match(/[　-鿿＀-￯][，。、：；！？”」]*|[^　-鿿＀-￯]+/g):[tok];
+    units.forEach(u=>{const w=document.createElement('span');w.className='w';[...u].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--j',j++);s.textContent=ch;w.appendChild(s)});f.appendChild(w)})});
+  c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el)}
+
+function render(){
+  const z=zh();
+  $('#feats').innerHTML=FEATS.map((f,i)=>`<div class="card fd" style="--d:${300+i*110}ms"><span class="num">0${i+1}</span><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[f[0]]}</svg></div><h3>${z?f[3]:f[1]}</h3><p>${z?f[4]:f[2]}</p></div>`).join('');
+  $('#apps').innerHTML=APPS.map((a,i)=>`<a class="card app fd" style="--d:${300+i*80}ms" href="${a[4]}" target="_blank" rel="noopener"><div class="top"><span class="mono">${a[1]}</span><span class="tag">${z?a[3]:a[2]}</span></div><h3>${a[0]}</h3><p>${z?a[6]:a[5]}</p><span class="go">${a[4].replace(/^https:\/\//,'').replace(/\/$/,'').split('/')[0]}</span></a>`).join('');
+  $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="step fd" style="--d:${200+i*150}ms"><div class="dot">0${i+1}</div><h3>${z?s[3]:s[0]}</h3><p>${z?s[4]:s[1]}</p><div class="slinks">${(z?s[5]:s[2]).map(l=>`<a href="${l[1]}">${l[0]}</a>`).join('')}</div></div>`).join('');
+  $('#fApps').innerHTML=APPS.map(a=>`<li><a class="lnk" href="${a[4]}">${a[0]}</a></li>`).join('');
+  $$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+  $$('.card').forEach((c,i)=>c.addEventListener('pointerenter',()=>snd.hover(i)));
+}
+function ext(){$$('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'})}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  $$('[data-t]').forEach(e=>{const v=zh()?ZH[e.dataset.t]:EN[e.dataset.t];if(v!=null){e.innerHTML=v;if(e.classList.contains('sp'))splitEl(e)}});
+  document.title=zh()?'OP_CAT Labs · AI 遇见比特币':'OP_CAT Labs · AI meets Bitcoin';
+  const b=$('#bLang');b.textContent=zh()?'EN':'中';b.setAttribute('aria-label',zh()?'English':'中文');
+  render();ext();
+}
+$('#bLang').onclick=()=>{LANG=zh()?'en':'zh';try{localStorage.setItem('opcat-lang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}applyLang()};
+applyLang();
+
+/* menu + header */
+const menu=$('#menu'),mb=$('#menuB');
+function setMenu(v){menu.hidden=!v;document.body.style.overflow=v?'hidden':'';mb.setAttribute('aria-expanded',v);mb.textContent=v?'✕':'☰'}
+mb.onclick=()=>setMenu(menu.hidden);menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+const hd=$('#hd');const onScroll=()=>hd.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- sound: a quiet felt piano, off until asked ---------- */
+const snd=(function(){let AC=null,master=null,rev=null,on=false;const VOX=[];
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  const CH={Am:[45,57,64,72],F:[41,53,60,69],C:[48,55,64,67],G:[43,55,62,71],Em:[40,52,59,67],Dm:[38,50,57,65]};
+  const SCN={btc:['Am',76],cat:['F',72],knot:['C',76],orbit:['G',74],steps:['Em',71],vortex:['F',81],end:['C',79]};let cur='Am',last=-9;
+  function init(){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;const comp=AC.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=3;master.connect(comp);comp.connect(AC.destination);
+    const len=AC.sampleRate*2.6|0,ir=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/len,3.4)}
+    rev=AC.createConvolver();rev.buffer=ir;const wet=AC.createGain();wet.gain.value=.3;rev.connect(wet);wet.connect(master)}
+  function key(m,v,t){const f0=hz(m),out=AC.createGain(),osc=[];const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(9000,f0*(2.2+3.5*v)+350);lp.Q.value=.2;out.connect(lp);lp.connect(master);lp.connect(rev);
+    const dec=Math.max(1.6,5-Math.log2(f0/220)*1.1);
+    [[1,1],[2,.38],[3,.16],[4,.08],[5,.04]].forEach(([n,a])=>{const o=AC.createOscillator();osc.push(o);o.type='sine';o.frequency.value=f0*n*Math.sqrt(1+.0003*n*n);o.detune.value=(Math.random()-.5)*3;const g=AC.createGain(),pk=.11*v*a,d=dec/Math.pow(n,.7);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.012);g.gain.exponentialRampToValueAtTime(pk*.4,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)});
+    const now=AC.currentTime;for(let k=VOX.length-1;k>=0;k--)if(VOX[k].end<now)VOX.splice(k,1);VOX.push({out,osc,end:t+dec});while(VOX.length>24){const o=VOX.shift();try{o.out.gain.setTargetAtTime(0,now,.03);o.osc.forEach(x=>x.stop(now+.2))}catch(e){}}}
+  const play=(m,v,w)=>{if(on&&AC)key(m,v,AC.currentTime+(w||0))};
+  return{
+    toggle(){try{if(!AC)init();AC.resume();on=!on;const t=AC.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(on?.95:0,t+.6);if(on){const c=CH[cur];play(c[0],.24,.1);play(c[1],.2,.16);play(c[2],.22,.22);play(SCN.btc[1],.5,.4)}}catch(e){on=false}return on},
+    scene(sh){const S=SCN[sh];if(!S)return;cur=S[0];if(!on)return;const c=CH[S[0]],now=AC.currentTime,busy=now-last<.4;last=now;if(!busy){play(c[0],.24,0);play(c[1],.2,.05);play(c[2],.22,.1)}play(S[1],.55,busy?0:.16)},
+    hover(i){if(!on)return;const c=CH[cur],ns=[c[1]+12,c[2]+12,c[3]+12,c[1]+24,c[2]+24,c[3]+24,c[1]+36,c[2]+36].map(m=>m<60?m+12:m).sort((a,b)=>a-b);play(ns[i%ns.length],.12,0)}
+  }})();
+$('#bSnd').onclick=()=>{const v=snd.toggle();$('#bSnd').classList.toggle('act',v)};
+
+/* ---------- reveal + section tracking ---------- */
+const secs=$$('.sec');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:0,rootMargin:'0px 0px -12% 0px'});
+secs.forEach(s=>io.observe(s));secs[0].classList.add('on');
+let cur=-1;
+function track(){const mid=innerHeight*.5;let best=0;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=mid)best=i});if(best!==cur){const first=cur<0;cur=best;GL&&GL.go(secs[cur],first);if(!first)snd.scene(secs[cur].dataset.shape)}}
+addEventListener('scroll',track,{passive:true});
+
+/* ---------- particle universe ---------- */
+let GL=null;
+function startGL(){
+  if(!window.THREE)throw 0;
+  const MOBILE=Math.min(innerWidth,innerHeight)<700,N=MOBILE?24000:56000,R=Math.random,TAU=Math.PI*2;
+  const C={btc:[.97,.58,.10],ember:[1,.71,.30],paper:[.97,.94,.88],ice:[.56,.85,.91],violet:[.6,.5,1],mint:[.56,.88,.69],deep:[.35,.18,.05]};
+  const mk=()=>({p:new Float32Array(N*3),c:new Float32Array(N*3)});
+  const put=(S,i,x,y,z,c,b)=>{S.p[i*3]=x;S.p[i*3+1]=y;S.p[i*3+2]=z;const k=b==null?1:b;S.c[i*3]=c[0]*k;S.c[i*3+1]=c[1]*k;S.c[i*3+2]=c[2]*k};
+  const mixc=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  function glyph(text,font,w){const cv=document.createElement('canvas');cv.width=1400;cv.height=560;const g=cv.getContext('2d');g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+    const t=text==='₿'?'B':text;let fs=430;do{fs-=10;g.font=font.replace('@',fs)}while((g.measureText(t).width>1300||fs*1.18>520)&&fs>30);g.fillText(t,700,270);
+    if(text==='₿'){const mm=g.measureText('B'),mw=mm.width,top=270-mm.actualBoundingBoxAscent,bot=270+mm.actualBoundingBoxDescent,bw=mw*.09,bh=mw*.2;[-.14,.1].forEach(dx=>{g.fillRect(700+mw*dx-bw/2,top-bh+4,bw,bh);g.fillRect(700+mw*dx-bw/2,bot-4,bw,bh)})}
+    const d=g.getImageData(0,0,1400,560).data,pts=[];for(let y=0;y<560;y+=2)for(let x=0;x<1400;x+=2)if(d[(y*1400+x)*4+3]>128)pts.push([x,y]);const sc=w/1400;return pts.map(([x,y])=>[(x-700)*sc,-(y-270)*sc])}
+  const fromGlyph=(S,pts,i0,i1,ox,oy,colF,depth)=>{for(let i=i0;i<i1;i++){const q=pts[(R()*pts.length)|0];put(S,i,q[0]+ox+(R()-.5)*.6,q[1]+oy+(R()-.5)*.6,(R()-.5)*(depth||3),colF(q,i))}};
+  const dust=(S,i0,i1,r,col,b)=>{for(let i=i0;i<i1;i++){const a=R()*TAU,u=Math.acos(2*R()-1),rr=r*(.4+R()*.6);put(S,i,rr*Math.sin(u)*Math.cos(a),rr*Math.cos(u)*.6,rr*Math.sin(u)*Math.sin(a),col,b*(.3+R()*.7))}};
+  const cubeEdge=(cx,cy,cz,s)=>{const e=(R()*12)|0,t=R()*2-1,h=s/2,a=[-h,h];let x,y,z;if(e<4){x=t*h;y=a[e&1];z=a[e>>1]}else if(e<8){y=t*h;x=a[e&1];z=a[(e-4)>>1]}else{z=t*h;x=a[e&1];y=a[(e-8)>>1]}return[cx+x,cy+y,cz+z]};
+  const SH={},B={};
+  B.btc=()=>{const S=mk(),pts=glyph('₿','700 @px "Space Grotesk",Arial,sans-serif',230),n=N*.74|0;fromGlyph(S,pts,0,n,0,0,q=>mixc(C.paper,C.btc,Math.min(1,.25+(q[1]+30)/70)),6);
+      for(let i=n;i<N;i++){const a=R()*TAU,r=62+R()*58;put(S,i,Math.cos(a)*r,(R()-.5)*8,Math.sin(a)*r*.35,R()<.3?C.ice:C.btc,.25+R()*.4)}SH.btc=S};
+  B.cat=()=>{const S=mk(),gp=glyph('OP_CAT','700 @px "JetBrains Mono",monospace',120),n=N*.8|0;fromGlyph(S,gp,0,n,0,6,q=>mixc(C.paper,C.btc,.35+(q[0]+60)/185),3);dust(S,n,N,110,C.ember,.35);SH.cat=S};
+  B.knot=()=>{const S=mk(),pal=[C.btc,C.ice,C.violet,C.mint,C.ember,C.paper];for(let i=0;i<N;i++){const t=R()*TAU,p=3,q=5,rr=46+15*Math.cos(q*t);const cx=rr*Math.cos(p*t),cy=rr*Math.sin(p*t),cz=12*Math.sin(q*t)*2.2;
+      const tube=(i%6===0?7:3.2)*Math.sqrt(R()),a=R()*TAU,k=(t/TAU*6)|0;put(S,i,cx+Math.cos(a)*tube,cy+Math.sin(a)*tube,cz+(R()-.5)*tube*2,pal[k%6],i%6===0?.3:.85)}SH.knot=S};
+    /* eight apps orbiting one core: every app settles on Bitcoin */
+  B.orbit=()=>{const S=mk(),K=8,RR=88,tilt=.32,pos=[];for(let k=0;k<K;k++){const a=k/K*TAU;const x=Math.cos(a)*RR,z=Math.sin(a)*RR;pos.push([x,z*Math.sin(tilt),z*Math.cos(tilt)])}
+      const pal=[C.ember,C.ice,C.btc,C.mint,C.violet,C.paper,[.94,.6,.65],[.47,.67,1]];
+      for(let i=0;i<N;i++){const t=R();
+        if(t<.2){const r=Math.pow(R(),2)*16,a=R()*TAU,u=Math.acos(2*R()-1);put(S,i,r*Math.sin(u)*Math.cos(a),r*Math.cos(u),r*Math.sin(u)*Math.sin(a),mixc(C.ember,C.paper,R()*.4),1.3)}
+        else if(t<.5){const k=(R()*K)|0,P=pos[k],r=Math.pow(R(),1.8)*7,a=R()*TAU,u=Math.acos(2*R()-1);put(S,i,P[0]+r*Math.sin(u)*Math.cos(a),P[1]+r*Math.cos(u),P[2]+r*Math.sin(u)*Math.sin(a),pal[k],1.15)}
+        else if(t<.72){const k=(R()*K)|0,P=pos[k],u=R();const lift=Math.sin(u*Math.PI)*10;put(S,i,P[0]*u,P[1]*u+lift,P[2]*u,mixc(C.btc,pal[k],u),.55)}
+        else if(t<.86){const a=R()*TAU;put(S,i,Math.cos(a)*RR+(R()-.5)*1.2,Math.sin(a)*RR*Math.sin(tilt),Math.sin(a)*RR*Math.cos(tilt),C.btc,.28)}
+        else{const a=R()*TAU,r=110+R()*70;put(S,i,Math.cos(a)*r,(R()-.5)*10,Math.sin(a)*r,R()<.5?C.ice:C.ember,.18+R()*.25)}}SH.orbit=S};
+    /* three blocks joined into a chain */
+  B.steps=()=>{const S=mk(),s=26,X=[-62,0,62];for(let i=0;i<N;i++){const t=R();
+      if(t<.62){const k=(R()*3)|0,q=cubeEdge(X[k],0,0,s);put(S,i,q[0],q[1],q[2],k===2?C.ember:C.btc,1)}
+      else if(t<.75){const k=(R()*3)|0,h=s/2*.96,f=(R()*6)|0,u=(R()*2-1)*h,v=(R()*2-1)*h,p=[[h,u,v],[-h,u,v],[u,h,v],[u,-h,v],[u,v,h],[u,v,-h]][f];put(S,i,X[k]+p[0],p[1],p[2],C.deep,.9)}
+      else if(t<.85){const k=(R()*2)|0,x=X[k]+s/2+R()*(62-s);put(S,i,x,(R()-.5)*1.2,(R()-.5)*1.2,C.ember,1)}
+      else{const k=(R()*3)|0,r=Math.pow(R(),3)*3;put(S,i,X[k]+(R()-.5)*r,(R()-.5)*r,(R()-.5)*r,C.paper,1.6)}}
+      SH.steps=S};
+  B.vortex=()=>{const S=mk(),arms=[C.ice,C.violet,C.mint,[.94,.6,.65],[.91,.82,.56],[.47,.67,1],C.paper,[1,.75,.47]];for(let i=0;i<N;i++){
+      if(i<N*.18){const r=Math.pow(R(),1.6)*9,a=R()*TAU,u=Math.acos(2*R()-1);put(S,i,r*Math.sin(u)*Math.cos(a),r*Math.cos(u),r*Math.sin(u)*Math.sin(a),C.ember,1.5);continue}
+      const k=i%8,t=Math.pow(R(),.7),r=9+t*95,a=k/8*TAU+Math.log(r/9)*2.1,col=mixc(C.btc,arms[k],Math.min(1,t*1.6));
+      put(S,i,Math.cos(a)*r+(R()-.5)*r*.07,(R()-.5)*(3+r*.05),Math.sin(a)*r+(R()-.5)*r*.07,col,.55+t*.6)}SH.vortex=S};
+  B.end=()=>{const S=mk();for(let i=0;i<N;i++){if(i<N*.3){const r=Math.pow(R(),3)*3.4,a=R()*TAU,u=Math.acos(2*R()-1);put(S,i,r*Math.sin(u)*Math.cos(a),r*Math.cos(u),r*Math.sin(u)*Math.sin(a),C.ember,1.6)}
+      else if(i<N*.8){const a=R()*TAU,r=64+R()*3;put(S,i,Math.cos(a)*r,Math.sin(a)*r,(R()-.5)*2,mixc(C.btc,C.ember,R()),.7)}
+      else{const a=R()*TAU,r=78+Math.pow(R(),.5)*90;put(S,i,Math.cos(a)*r,Math.sin(a)*r,(R()-.5)*6,mixc(C.btc,C.ice,R()*.5),.12+R()*.18)}}SH.end=S};
+  const need=n=>{if(!SH[n]&&B[n])B[n]();return SH[n]};
+  /* build the rest a little later, one per idle slot, so the first screen is never blocked */
+  const idle=window.requestIdleCallback||(f=>setTimeout(f,120));setTimeout(()=>{const q=Object.keys(B);(function nx(){const n=q.shift();if(!n)return;need(n);idle(nx)})()},1800);
+  const renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:false,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(MOBILE?1.5:2,devicePixelRatio||1));renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0x030205,1);
+  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();document.body.classList.add('nogl')});
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,5000);camera.position.set(0,0,600);
+  const geo=new THREE.BufferGeometry(),rnd=new Float32Array(N);for(let i=0;i<N;i++)rnd[i]=R();
+  geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));['aFrom','aTo','cFrom','cTo'].forEach(k=>geo.setAttribute(k,new THREE.BufferAttribute(new Float32Array(N*3),3)));geo.setAttribute('aR',new THREE.BufferAttribute(rnd,1));
+  const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    uniforms:{uMouse:{value:new THREE.Vector2(9,9)},uAspect:{value:innerWidth/innerHeight},uPush:{value:0},uFocus:{value:200},uT:{value:1},uTime:{value:0},uSize:{value:MOBILE?2.2:1.7},uPix:{value:renderer.getPixelRatio()},uSwirl:{value:14},uTwist:{value:1.6},uGlow:{value:1.55}},
+    vertexShader:`attribute vec3 aFrom;attribute vec3 aTo;attribute vec3 cFrom;attribute vec3 cTo;attribute float aR;
+      uniform float uT,uTime,uSize,uPix,uSwirl,uTwist,uFocus,uAspect,uPush;uniform vec2 uMouse;varying vec3 vC;varying float vA;
+      float e(float x){return x<.5?4.*x*x*x:1.-pow(-2.*x+2.,3.)/2.;}
+      void main(){float t=clamp((uT-aR*.4)/.6,0.,1.);float k=e(t);vec3 p=mix(aFrom,aTo,k);float mid=sin(k*3.14159);
+        vec3 n=vec3(sin(aR*91.7+uTime*.9+p.y*.05),cos(aR*57.3+uTime*.7+p.z*.05),sin(aR*33.1-uTime*.8+p.x*.05));
+        float ang=mid*uTwist*(.5+aR);float cs=cos(ang),sn=sin(ang);p.xz=mat2(cs,-sn,sn,cs)*p.xz;p*=1.+mid*.22;p+=n*mid*uSwirl;
+        p+=vec3(sin(uTime*.7+aR*40.),cos(uTime*.6+aR*30.),sin(uTime*.5+aR*20.))*.35;
+        vC=mix(cFrom,cTo,k)*(1.+mid*.6)*(.9+.1*sin(uTime*(1.2+aR*3.)+aR*91.));
+        vec4 mv=modelViewMatrix*vec4(p,1.);float coc=clamp(abs(-mv.z-uFocus)/uFocus,0.,1.6);gl_PointSize=uSize*uPix*(.55+aR*.9)*140./max(1.,-mv.z)*(1.+coc*2.6);vA=1./(1.+coc*coc*7.);gl_Position=projectionMatrix*mv;
+        vec2 nd=gl_Position.xy/gl_Position.w;vec2 df=(nd-uMouse)*vec2(uAspect,1.);float dd=length(df);float pf=smoothstep(.34,0.,dd)*uPush;gl_Position.xy-=normalize(df+vec2(1e-4))/vec2(uAspect,1.)*pf*min(dd,.34)*.55*gl_Position.w;vC*=1.-pf*.55;}`,
+    fragmentShader:`varying vec3 vC;varying float vA;uniform float uGlow;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.0,d);a*=a;gl_FragColor=vec4(vC*a*vA*uGlow,a*vA);}`});
+  const pts=new THREE.Points(geo,mat);pts.frustumCulled=false;scene.add(pts);
+  {const n=2500,p=new Float32Array(n*3);for(let i=0;i<n;i++){const a=R()*TAU,u=Math.acos(2*R()-1),r=900+R()*1600;p[i*3]=r*Math.sin(u)*Math.cos(a);p[i*3+1]=r*Math.cos(u);p[i*3+2]=r*Math.sin(u)*Math.sin(a)}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));var stars=new THREE.Points(g,new THREE.PointsMaterial({color:0xcfc6b5,size:1.3,sizeAttenuation:false,transparent:true,opacity:.5,depthWrite:false}));scene.add(stars)}
+  /* nebula glows that take on each section's mood */
+  const neb=[];{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(.35,'rgba(255,255,255,.28)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);const tex=new THREE.CanvasTexture(c);
+    scene.add(camera);[[-620,260,-1100,2600],[660,-300,-1200,2900],[80,60,-1500,3600]].forEach(([x,y,z,sz])=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false}));sp.position.set(x,y,z);sp.scale.set(sz,sz,1);sp.renderOrder=-1;camera.add(sp);neb.push({sp,c:new THREE.Color(0,0,0),t:new THREE.Color(0,0,0)})})}
+  const MOOD={btc:[[.22,.1,.02],[.12,.05,.01],[.05,.03,.02]],cat:[[.22,.12,.04],[.05,.12,.16],[.04,.03,.02]],knot:[[.12,.08,.22],[.05,.18,.16],[.08,.04,.02]],orbit:[[.06,.14,.2],[.28,.13,.03],[.04,.04,.06]],steps:[[.3,.14,.03],[.06,.1,.14],[.05,.03,.02]],vortex:[[.2,.08,.22],[.06,.16,.22],[.1,.05,.02]],end:[[.2,.1,.02],[.14,.06,.02],[.05,.03,.02]]};
+  let composer=null,bloom=null,after=null,film=null,hole=null;
+  if(THREE.EffectComposer&&THREE.UnrealBloomPass){composer=new THREE.EffectComposer(renderer);composer.addPass(new THREE.RenderPass(scene,camera));
+    if(THREE.AfterimagePass&&!RM){after=new THREE.AfterimagePass(.55);composer.addPass(after)}
+    /* a small black hole follows a fast-moving pointer and bends the light around it */
+    if(THREE.ShaderPass&&!MOBILE){hole=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null},uC:{value:new THREE.Vector2(.5,.5)},uA:{value:innerWidth/innerHeight},uS:{value:0},uT:{value:0},uR:{value:.03}},
+      vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 uC;uniform float uA,uS,uT,uR;varying vec2 vUv;
+      void main(){if(uS<.002){gl_FragColor=texture2D(tDiffuse,vUv);return;}
+        float R=uR;vec2 d=vUv-uC;d.x*=uA;float r=length(d);vec2 dir=d/max(r,1e-5);float tE=R*1.75;vec2 sd=d-dir*(tE*tE/max(r,R*.6))*smoothstep(R*16.,R*3.,r);
+        vec3 col=texture2D(tDiffuse,mix(vUv,uC+vec2(sd.x/uA,sd.y),uS)).rgb;vec2 q=vec2(d.x*.993+d.y*.12,d.y*.993-d.x*.12);
+        float rs=length(vec2(q.x,q.y*1.05))*(1.+.12*max(0.,q.x/max(r,1e-5)));float hl=smoothstep(R*1.02,R*.94,rs);vec3 hot=vec3(1.,.74,.42),warm=vec3(.9,.42,.1);
+        float top=exp(-pow((length(q-vec2(0.,R*.14))-R*1.34)/(R*.17),2.))*smoothstep(-R*.1,R*.7,q.y);float photon=exp(-pow((rs-R*1.04)/(R*.05),2.))*(.3+.7*abs(q.y)/max(r,1e-5));
+        float dop=1.+.55*clamp(-q.x/(R*2.),-1.,1.);vec3 halo=(mix(warm,hot,.55)*top*.16+vec3(1.,.93,.8)*photon*.18)*dop;
+        float bx=smoothstep(R*7.5,R*1.1,abs(q.x)),by=exp(-pow((q.y+R*.03)/(R*.17),2.));float tx=.7+.3*sin(abs(q.x)/R*8.-uT*5.*sign(q.x))*sin(abs(q.x)/R*2.3+uT);
+        vec3 disk=mix(warm,hot,smoothstep(R*5.,R*1.2,abs(q.x)))*(by*.2+exp(-pow(q.y/(R*.55),2.))*.04)*bx*tx*dop;
+        col=col*(1.-hl*uS)+(halo*(1.-hl)+disk)*uS;gl_FragColor=vec4(col,1.);}`});composer.addPass(hole)}
+    bloom=new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.2,.7,.05);composer.addPass(bloom);
+    if(THREE.ShaderPass){film=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null},uAmt:{value:.01}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader:'uniform sampler2D tDiffuse;uniform float uAmt;varying vec2 vUv;void main(){vec2 d=vUv-.5;float r=dot(d,d);vec2 o=d*(r*4.)*uAmt;vec3 c=vec3(texture2D(tDiffuse,vUv+o).r,texture2D(tDiffuse,vUv).g,texture2D(tDiffuse,vUv-o).b);c*=1.-r*.5;gl_FragColor=vec4(c,1.);}'});composer.addPass(film)}}
+
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  function snapshot(){const F=geo.attributes.aFrom.array,T=geo.attributes.aTo.array,cF=geo.attributes.cFrom.array,cT=geo.attributes.cTo.array,u=mat.uniforms.uT.value;
+    for(let i=0;i<N;i++){const k=ease(Math.min(1,Math.max(0,(u-rnd[i]*.4)/.6)));for(let j=0;j<3;j++){const q=i*3+j;F[q]+=(T[q]-F[q])*k;cF[q]+=(cT[q]-cF[q])*k}}}
+  let morphT0=0,morphDur=2400,shape='btc';
+  function morphTo(name,first){const S=need(name);if(!S)return;snapshot();geo.attributes.aTo.array.set(S.p);geo.attributes.cTo.array.set(S.c);['aFrom','aTo','cFrom','cTo'].forEach(k=>geo.attributes[k].needsUpdate=true);
+    morphDur=RM?1:(first?3600:2400);morphT0=performance.now();shape=name;mat.uniforms.uSwirl.value=first?40:14;mat.uniforms.uTwist.value=(R()<.5?-1:1)*(1.2+R()*1.2)}
+  /* start as a scattered cloud, then gather into the first shape */
+  {const F=geo.attributes.aFrom.array,cF=geo.attributes.cFrom.array;for(let i=0;i<N;i++){const a=R()*TAU,u=Math.acos(2*R()-1),r=200+R()*400;F[i*3]=r*Math.sin(u)*Math.cos(a);F[i*3+1]=r*Math.cos(u);F[i*3+2]=r*Math.sin(u)*Math.sin(a);cF[i*3]=.2;cF[i*3+1]=.12;cF[i*3+2]=.05}
+    geo.attributes.aTo.array.set(F);geo.attributes.cTo.array.set(cF);mat.uniforms.uT.value=1}
+  const camPos=new THREE.Vector3(0,0,600),tgt=new THREE.Vector3(0,0,215),look=new THREE.Vector3();let vo=[0,0],tvo=[0,0];
+  const narrow=()=>innerWidth<860;
+  function go(sec,first){const sh=sec.dataset.shape;if(sh!==shape||first)morphTo(sh,first);const c=(sec.dataset.cam||'0,0,200').split(',').map(Number);const port=innerWidth/innerHeight<.8;tgt.set(c[0],c[1],c[2]*(narrow()?(port?parseFloat(sec.dataset.zm||1.35):1.35):1));
+    tvo=(narrow()?sec.dataset.vom:sec.dataset.vo||'0,0').split(',').map(Number);if(!first){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;if(!RM)f.classList.add('go')}}
+  const SPIN={btc:.0,cat:0,knot:.12,orbit:.07,steps:0,vortex:.1,end:.05};
+  const mouse={x:0,y:0,push:0,lx:null,ly:null};
+  addEventListener('pointermove',e=>{const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;if(mouse.lx!=null&&e.pointerType==='mouse'){const sp=Math.hypot(e.clientX-mouse.lx,e.clientY-mouse.ly);mouse.push=Math.min(1.4,mouse.push+sp/260)}mouse.lx=e.clientX;mouse.ly=e.clientY;mouse.x=nx;mouse.y=ny},{passive:true});
+  let lastSY=scrollY,sv=0;
+  addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(composer)composer.setSize(innerWidth,innerHeight);mat.uniforms.uAspect.value=innerWidth/innerHeight;if(secs[cur])go(secs[cur],false)});
+  let last=performance.now(),fpsN=0,fpsAcc=0,qual=2;
+  function frame(now){requestAnimationFrame(frame);if(document.hidden)return;const raw=now-last,dt=Math.min(.05,raw/1000);last=now;const t=now/1000;
+    if(now>5000&&qual>0&&raw<250){fpsAcc+=raw;if(++fpsN>=90){const avg=fpsAcc/fpsN;fpsN=0;fpsAcc=0;if(avg>40){qual--;if(qual===1){if(after)after.enabled=false;renderer.setPixelRatio(1);mat.uniforms.uPix.value=1;renderer.setSize(innerWidth,innerHeight);if(composer)composer.setSize(innerWidth,innerHeight)}else if(bloom)bloom.setSize(innerWidth/2,innerHeight/2)}}}
+    const dy=scrollY-lastSY;lastSY=scrollY;sv+=(Math.max(-60,Math.min(60,dy))-sv)*.1;
+    mat.uniforms.uTime.value=t;mouse.push*=.96;mat.uniforms.uPush.value+=((RM?0:Math.min(1,mouse.push))-mat.uniforms.uPush.value)*.08;mat.uniforms.uMouse.value.set(mouse.x*2,-mouse.y*2);
+    if(hole){const u=hole.uniforms;u.uS.value+=((RM?0:Math.min(1,mouse.push*1.2))-u.uS.value)*.12;u.uC.value.set(mouse.x+.5,.5-mouse.y);u.uA.value=innerWidth/innerHeight;u.uT.value=t}
+    mat.uniforms.uT.value=Math.min(1,(now-morphT0)/morphDur);
+    pts.rotation.y+=dt*(SPIN[shape]||0)*(RM?.2:1)+(RM?0:sv*.0006);
+    if(shape==='vortex')pts.rotation.x+=(-1.0-pts.rotation.x)*.03;else if(shape==='orbit')pts.rotation.x+=(.12-pts.rotation.x)*.03;else pts.rotation.x+=(0-pts.rotation.x)*.03;
+    if(!SPIN[shape])pts.rotation.y+=(Math.round(pts.rotation.y/TAU)*TAU+Math.sin(t*.3)*.18-pts.rotation.y)*.03;
+    if(shape==='btc')pts.rotation.z=Math.sin(t*.4)*.05;else pts.rotation.z*=.95;
+    camPos.lerp(tgt,.045);const mp=Math.min(1,(now-morphT0)/morphDur),punch=RM?0:Math.sin(mp*Math.PI);
+    camera.position.set(camPos.x+mouse.x*14+Math.sin(t*.21)*6,camPos.y-mouse.y*10+Math.cos(t*.17)*4,camPos.z+Math.sin(t*.13)*8+punch*40);
+    camera.fov=50+punch*12;vo[0]+=(tvo[0]-vo[0])*.05;vo[1]+=(tvo[1]-vo[1])*.05;
+    if(Math.abs(vo[0])>.002||Math.abs(vo[1])>.002)camera.setViewOffset(innerWidth,innerHeight,-vo[0]*innerWidth,vo[1]*innerHeight,innerWidth,innerHeight);else camera.clearViewOffset();
+    camera.updateProjectionMatrix();camera.lookAt(look);
+    stars.rotation.y=t*.003+scrollY*.00005;
+    const M=MOOD[shape]||MOOD.btc;neb.forEach((n,i)=>{n.t.setRGB(M[i][0]*.55,M[i][1]*.55,M[i][2]*.55);n.c.lerp(n.t,.025);n.sp.material.color.copy(n.c)});
+    mat.uniforms.uFocus.value+=(camPos.length()-mat.uniforms.uFocus.value)*.08;
+    if(film)film.uniforms.uAmt.value=.009+punch*.04+Math.abs(sv)*.0008;
+    if(bloom)bloom.strength=1.1+Math.sin(t*.6)*.08;
+    if(composer)composer.render();else renderer.render(scene,camera)}
+  requestAnimationFrame(frame);
+  return{go}
+}
+const boot=()=>{try{GL=startGL()}catch(e){document.body.classList.add('nogl')}track()};
+if(document.fonts&&document.fonts.load){Promise.race([Promise.all([document.fonts.load('700 100px "Space Grotesk"'),document.fonts.load('700 100px "JetBrains Mono"')]),new Promise(r=>setTimeout(r,900))]).then(boot,boot)}else boot();
+})();
+</script>
+</body>
+</html>
