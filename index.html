@@ -15,8 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@op_catlayer">
 <meta property="og:image:alt" content="Bitcoin, now programmable. OP_CAT Labs">
-<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN">
-<link rel="alternate" hreflang="en" href="https://chanxinzaiwo.github.io/opcatlabs-site/?lang=en"><link rel="alternate" hreflang="zh-CN" href="https://chanxinzaiwo.github.io/opcatlabs-site/?lang=zh"><link rel="alternate" hreflang="x-default" href="https://chanxinzaiwo.github.io/opcatlabs-site/">
+<meta property="og:locale" content="en_US">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"OP_CAT Labs","url":"https://chanxinzaiwo.github.io/opcatlabs-site/","logo":"https://chanxinzaiwo.github.io/opcatlabs-site/apple-touch-icon.png","sameAs":["https://x.com/op_catlayer","https://t.me/opcat_layer","https://github.com/OPCAT-Labs","https://medium.com/@opcatlabs"]},{"@type":"WebSite","name":"OP_CAT Labs","url":"https://chanxinzaiwo.github.io/opcatlabs-site/","inLanguage":["en","zh-CN"]}]}</script>
@@ -121,6 +120,7 @@ main{position:relative;z-index:3}
 .live .blk{font-variant-numeric:tabular-nums;text-transform:none;letter-spacing:.08em;white-space:nowrap}
 .live i.new{animation:blip 1.2s ease-out}@keyframes blip{0%{transform:scale(2.6);box-shadow:0 0 22px #7CF0A0}100%{transform:none}}
 @media (max-width:480px){.live{letter-spacing:.1em}.live .lp{display:none}}
+.live.stale i{background:var(--dim);box-shadow:none;animation:none}
 .live i{width:7px;height:7px;border-radius:50%;background:#7CF0A0;box-shadow:0 0 10px #7CF0A0;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
@@ -228,10 +228,11 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
 </header>
 <nav id="dots" aria-label="Sections"></nav>
 <div id="menu" hidden>
+  <a href="#how" style="color:var(--btc)" data-t="startS">Get started</a>
   <a href="#ecosystem" data-t="nEco">Ecosystem</a>
   <a href="https://docs.opcatlabs.io" data-t="nDocs">Docs ↗</a>
   <a href="https://opcatlabs.io/intro/" data-t="nIntro">All Chains Lead to One ↗</a>
-  <a href="https://mempool.opcatlabs.io" style="color:var(--btc)" data-t="explorer">Explorer ↗</a>
+  <a href="https://mempool.opcatlabs.io" data-t="explorer">Explorer ↗</a>
   <p class="msoc"><a href="https://t.me/opcat_layer">Telegram</a><a href="https://x.com/op_catlayer">X</a><a href="https://github.com/OPCAT-Labs">GitHub</a></p>
   <button class="msnd" id="bSnd2" aria-pressed="false">♪ <span data-t="sndL">Piano sound</span></button>
 </div>
@@ -353,7 +354,7 @@ const FEATS=[
   ['bridge','Native BTC bridge','Move native BTC in and out. Secured today by multi-party signing, with a path to full verification by OP_CAT.','原生 BTC 跨链桥','原生 BTC 双向转入转出。目前由多方共同签名保障，之后将升级为完全由 OP_CAT 自动验证。'],
   ['coin','Miner-verified assets','Rules for CAT20 tokens and CAT721 NFTs are checked by miners in every transaction, with no outside bookkeeping to rely on.','矿工直接核验的资产','CAT20 代币和 CAT721 NFT 的规则，由矿工在每一笔交易里直接核验，不靠第三方后台记账。'],
   ['pick','Secured by Bitcoin miners','Merge-mined with Bitcoin: miners secure OP_CAT Layer with the same work they already do for Bitcoin.','比特币矿工守护','与比特币合并挖矿：矿工用挖比特币的同一份算力，同时守护 OP_CAT Layer。'],
-  ['shield','Quantum-ready','OP_CAT lets scripts verify post-quantum signatures, so assets can be protected against future quantum computers.','为量子时代做好准备','OP_CAT 让脚本能验证抗量子签名，为资产提前应对未来的量子计算机做好准备。'],
+  ['shield','Quantum-ready','OP_CAT lets scripts verify post-quantum signatures, so assets can be protected against future quantum computers.','面向未来的抗量子','OP_CAT 让脚本能验证抗量子签名，为资产提前应对未来的量子计算机做好准备。'],
   ['agent','Built for AI agents','AI agents can hold their own wallets, pay each other in BTC and call contracts without a human in the loop.','为 AI 智能体而生','AI 智能体可以自己持有钱包、用 BTC 互相付款、调用合约，无需人工介入。']
 ];
 const APPS=[
@@ -420,7 +421,7 @@ applyLang();
 
 /* live mainnet tip: newest block and how long ago it was found */
 const live=$('.live'),blk=live.querySelector('.blk'),dot=live.querySelector('i');let TIP=null,RETRY=0,BUSY=false;
-function paintTip(){if(!TIP)return;const sec=Math.max(0,Math.round(Date.now()/1000-TIP.t)),z=zh(),st=live.querySelector('[data-t=live]');if(sec>1800){blk.hidden=true;st.hidden=false;return}
+function paintTip(){if(!TIP)return;const sec=Math.max(0,Math.round(Date.now()/1000-TIP.t)),z=zh(),st=live.querySelector('[data-t=live]');live.classList.toggle('stale',sec>1800);if(sec>1800){blk.textContent=z?'查看区块浏览器':'Open the explorer';blk.hidden=false;st.hidden=true;return}
   const ago=sec<60?(z?sec+' 秒前':sec+'s ago'):sec<3600?(z?Math.floor(sec/60)+' 分钟前':Math.floor(sec/60)+' min ago'):(z?Math.floor(sec/3600)+' 小时前':Math.floor(sec/3600)+' h ago');
   blk.innerHTML='<span class="lp">'+(z?'主网运行中 · ':'Mainnet live · ')+'</span>'+(z?'区块 #':'Block #')+TIP.h.toLocaleString('en-US')+' · '+ago;blk.hidden=false;st.hidden=true}
 async function pullTip(){if(document.hidden||BUSY)return;BUSY=true;try{const r=await fetch('https://mempool.opcatlabs.io/api/v1/blocks',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json(),b=d&&d[0];
