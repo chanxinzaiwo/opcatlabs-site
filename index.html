@@ -57,11 +57,12 @@ header nav{display:flex;gap:26px;margin-right:auto}
 header nav a,.lnk{font-size:14px;color:var(--mute);text-decoration:none;transition:color .25s;letter-spacing:.01em}
 header nav a:hover,.lnk:hover{color:var(--paper)}
 header nav a.cur{color:var(--ember)}
-#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:14px}
-#dots a{width:7px;height:7px;border-radius:50%;background:rgba(246,239,226,.25);transition:background .3s,transform .3s,box-shadow .3s;position:relative}
-#dots a:hover{background:rgba(246,239,226,.6)}#dots a.cur{background:var(--btc);transform:scale(1.4);box-shadow:0 0 12px rgba(247,147,26,.8)}
-#dots a span{position:absolute;right:18px;top:50%;transform:translateY(-50%);font:400 11px var(--mono);letter-spacing:.18em;color:var(--mute);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s;text-transform:uppercase}
-#dots a:hover span{opacity:1}
+#dots{position:fixed;right:13px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:0}
+#dots a{width:24px;height:24px;display:grid;place-items:center;position:relative;border-radius:50%}
+#dots a::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(246,239,226,.25);transition:background .3s,transform .3s,box-shadow .3s}
+#dots a:hover::before{background:rgba(246,239,226,.6)}#dots a.cur::before{background:var(--btc);transform:scale(1.4);box-shadow:0 0 12px rgba(247,147,26,.8)}
+#dots a span{position:absolute;right:28px;top:50%;transform:translateY(-50%);font:400 11px var(--mono);letter-spacing:.18em;color:var(--mute);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s;text-transform:uppercase}
+#dots a:hover span,#dots a:focus-visible span{opacity:1}
 @media (max-width:860px){#dots{display:none}}
 .tools{display:flex;align-items:center;gap:8px;margin-left:auto}
 .ib{font:500 12px var(--mono);color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;height:34px;min-width:34px;padding:0 10px;cursor:pointer;transition:color .25s,border-color .25s,box-shadow .25s}
@@ -72,6 +73,7 @@ header nav a.cur{color:var(--ember)}
 .btn.ghost{color:var(--paper);background:rgba(6,4,2,.4);box-shadow:0 0 0 1px rgba(246,239,226,.22) inset;backdrop-filter:blur(6px)}
 .btn.ghost:hover{box-shadow:0 0 0 1px rgba(247,147,26,.75) inset,0 0 30px -6px rgba(247,147,26,.6)}
 .btn.sm{padding:9px 16px;font-size:13px}
+.tools .btn.sm{transition:opacity .35s,visibility .35s}#hd.quiet .tools .btn.sm{opacity:0;visibility:hidden}
 #menuB{display:none}
 #menu{position:fixed;inset:0;z-index:19;background:rgba(3,2,5,.94);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 var(--pad)}
 #menu{overflow-y:auto;padding-top:calc(76px + env(safe-area-inset-top,0px));padding-bottom:28px;box-sizing:border-box;justify-content:flex-start}#menu>:first-child{margin-top:auto}#menu>:last-child{margin-bottom:auto}
@@ -88,7 +90,7 @@ header nav a.cur{color:var(--ember)}
 main{position:relative;z-index:3}
 .sec{position:relative;min-height:100vh;min-height:100svh;padding:max(14vh,110px) var(--pad);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
 .wrap{width:100%;max-width:1240px;margin:0 auto;position:relative}
-.k{font:400 clamp(11px,.9vw,13px) var(--mono);letter-spacing:.42em;color:var(--btc);text-transform:uppercase;margin:0 0 22px}
+.k{font:400 clamp(11px,.9vw,13px) var(--mono);letter-spacing:.42em;color:var(--btc);text-transform:uppercase;margin:0 0 22px;text-shadow:0 1px 12px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9)}
 .h{font-family:var(--serif);font-weight:900;font-size:clamp(38px,5.6vw,96px);line-height:1.08;letter-spacing:.005em;margin:0;text-wrap:balance;text-shadow:0 2px 40px rgba(0,0,0,.95),0 0 90px rgba(0,0,0,.6)}
 .h .o{color:var(--btc)}
 .xl{font-size:clamp(52px,8.6vw,156px);line-height:1;background:linear-gradient(180deg,#FFF6E6 15%,#F7931A 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 50px rgba(247,147,26,.3));text-shadow:none}
@@ -106,7 +108,7 @@ main{position:relative;z-index:3}
 .w{display:inline-block;white-space:nowrap}
 .ch{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(6px)}
 .on .ch{animation:chIn .8s cubic-bezier(.16,.8,.2,1) forwards;animation-delay:calc(min(var(--j) * 22ms, 700ms) + var(--d,0ms))}
-#hero.on .ch{animation-duration:.55s;animation-delay:min(var(--j) * 12ms, 260ms)}#hero .fd{transition-delay:calc(var(--d,500ms) * .16)}
+#hero.on .ch{animation-duration:.45s;animation-delay:min(var(--j) * 10ms, 180ms)}#hero .fd{transition-duration:.5s;transition-delay:calc(var(--d,500ms) * .12)}
 @keyframes chIn{to{opacity:1;transform:none;filter:none}}
 .fd{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,.8,.2,1);transition-delay:calc(var(--d,500ms) * .32)}
 .on .fd{opacity:1;transform:none}
@@ -120,7 +122,8 @@ main{position:relative;z-index:3}
 .live:hover{border-color:rgba(247,147,26,.7);background:rgba(247,147,26,.14)}.live:hover::after{transform:translateX(3px)}
 .live .blk{font-variant-numeric:tabular-nums;text-transform:none;letter-spacing:.08em;white-space:nowrap}
 .live i.new{animation:blip 1.2s ease-out}@keyframes blip{0%{transform:scale(2.6);box-shadow:0 0 22px #7CF0A0}100%{transform:none}}
-@media (max-width:480px){.live{letter-spacing:.1em}.live .lp{display:none}}
+.live .ls{display:none}
+@media (max-width:480px){.live{letter-spacing:.1em}.live .lp{display:none}.live .ls{display:inline}}
 .live.stale i{background:var(--dim);box-shadow:none;animation:none}
 .live i{width:7px;height:7px;border-radius:50%;background:#7CF0A0;box-shadow:0 0 10px #7CF0A0;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
@@ -148,14 +151,18 @@ main{position:relative;z-index:3}
 .card:hover{border-color:rgba(247,147,26,.5);transform:translateY(-3px);box-shadow:0 20px 60px -24px rgba(247,147,26,.5)}
 .card:hover::before{opacity:1}
 .card h3{font:500 19px/1.3 var(--sans);margin:18px 0 10px;color:var(--paper)}
-.card p{font-size:14.5px;line-height:1.65;color:var(--mute);margin:0}
+.card p{font-size:14.5px;line-height:1.65;color:var(--mute);margin:0;text-wrap:pretty}
+.s,.step p{text-wrap:pretty}
 .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(247,147,26,.09);border:1px solid rgba(247,147,26,.28);color:var(--btc)}
 .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.m a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(246,239,226,.25)}.m a:hover{color:var(--ember)}
+.card .stat:not([hidden]){display:inline-block}.card .stat{margin-top:14px;font:400 12px var(--mono);letter-spacing:.06em;color:var(--ember);text-decoration:none;border-bottom:1px solid rgba(255,181,77,.35)}.card .stat b{font-weight:700}.card .stat:hover{color:var(--paper)}
 .card .num{position:absolute;right:20px;top:18px;font:400 11px var(--mono);letter-spacing:.25em;color:var(--dim)}
-.app{display:flex;flex-direction:column;min-height:228px}
+.app{display:flex;flex-direction:column;min-height:200px}
 .app .top{display:flex;align-items:center;gap:12px}
 .ai{width:42px;height:42px;border-radius:12px;object-fit:contain;background:#0d0906;border:1px solid var(--line);box-sizing:border-box;padding:3px;display:block}
-.mono{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:700 15px var(--sans);color:#1a0d00;background:radial-gradient(circle at 35% 30%,#FFE2B8,#F7931A 70%);box-shadow:0 0 22px rgba(247,147,26,.45)}
+.mono{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:700 16px var(--sans);color:var(--ember);background:#0d0906;border:1px solid rgba(255,181,77,.35);box-sizing:border-box}
+.app.offi{border-color:rgba(247,147,26,.38)}
 .tag.off{color:var(--btc);border-color:rgba(247,147,26,.45)}
 .tag{font:400 10px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ice);border:1px solid rgba(143,216,232,.3);border-radius:999px;padding:4px 9px}
 .app h3{margin-top:20px}
@@ -166,7 +173,7 @@ main{position:relative;z-index:3}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;position:relative}
 .steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:linear-gradient(90deg,transparent,rgba(247,147,26,.6) 15%,rgba(247,147,26,.6) 85%,transparent)}
-.step{padding:0 28px 0 0;position:relative}
+.step{padding:0 28px 0 0;position:relative;display:flex;flex-direction:column}.step .slinks{margin-top:auto;padding-top:16px}
 .step .dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 16px var(--mono);color:var(--btc);background:var(--void);border:1px solid rgba(247,147,26,.6);box-shadow:0 0 30px rgba(247,147,26,.35),inset 0 0 18px rgba(247,147,26,.2);position:relative}
 .step h3{font:500 24px/1.3 var(--sans);margin:28px 0 12px}
 .step p{font-size:15.5px;line-height:1.7;color:var(--mute);margin:0;max-width:24em}
@@ -192,7 +199,8 @@ footer{position:relative;z-index:3;border-top:1px solid var(--line);background:l
 .fbot{max-width:1240px;margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 12px var(--mono);letter-spacing:.12em;color:var(--dim)}
 @media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
 @media (max-width:860px){.sec{padding-top:max(12vh,96px)}.right{margin-left:0}#how .wrap{padding-top:16vh}#origin .wrap{padding-top:14vh}}
-#layer .grid{margin-top:clamp(120px,20vh,220px)}
+#layer .grid{margin-top:clamp(56px,8vh,100px)}
+#ecosystem .grid{margin-top:40px}
 @media (max-width:860px){#hero{justify-content:flex-end;padding-bottom:max(10vh,70px)}}
 #start .s{max-width:28em}
 
@@ -206,6 +214,13 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
   radial-gradient(ellipse 30% 35% at 85% 85%,rgba(143,216,232,.10),transparent 70%)}
 .skip{position:fixed;left:16px;top:-60px;z-index:30;background:var(--btc);color:#1a0d00;padding:10px 16px;border-radius:999px;font:500 14px var(--sans);text-decoration:none;transition:top .2s}.skip:focus{top:12px}
 @media (max-width:600px){.grid{gap:10px}.card{padding:18px 18px 16px}.card h3{font-size:18px;margin:12px 0 6px}.app{min-height:0}.app h3{margin-top:14px}.app .go{padding-top:12px}.ai,.mono{width:36px;height:36px}}
+@media (max-width:600px){
+#start .cta .btn:first-child{flex-basis:100%;max-width:280px;justify-content:center;margin-left:auto;margin-right:auto}
+.m{letter-spacing:.08em}
+#feats .card{display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center;padding:14px 16px}
+#feats .card .ico{width:34px;height:34px}#feats .card h3{margin:0;padding-right:28px}
+#feats .card p,#feats .card .stat{grid-column:1/-1}#feats .card p{margin-top:10px}
+}
 </style>
 <noscript><style>.ch,.fd{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
@@ -214,12 +229,12 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
 
 <a class="skip" href="#hero" data-t="skip">Skip to content</a>
 <header id="hd">
-  <a class="logo" href="#hero" aria-label="OP_CAT Layer"><img src="logo.svg" alt="OP_CAT Layer"></a>
+  <a class="logo" href="#hero" aria-label="OP_CAT Layer"><img src="logo.svg" alt="OP_CAT Layer" width="168" height="20"></a>
   <nav aria-label="Main">
     <a href="#ecosystem" data-t="nEco">Ecosystem</a>
+    <a href="https://bridge.opcatlabs.io" data-t="nBridge">Bridge ↗</a>
     <a href="https://docs.opcatlabs.io" data-t="nDocs">Docs ↗</a>
     <a href="https://mempool.opcatlabs.io" data-t="explorer">Explorer ↗</a>
-    <a href="https://opcatlabs.io/intro/" data-t="nIntro">All Chains Lead to One ↗</a>
   </nav>
   <div class="tools">
     <button class="ib" id="bLang" aria-label="中文">中</button>
@@ -232,9 +247,10 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
 <div id="menu" hidden>
   <a href="#how" style="color:var(--btc)" data-t="startS">Get started</a>
   <a href="#ecosystem" data-t="nEco">Ecosystem</a>
+  <a href="https://bridge.opcatlabs.io" data-t="nBridge">Bridge ↗</a>
   <a href="https://docs.opcatlabs.io" data-t="nDocs">Docs ↗</a>
-  <a href="https://opcatlabs.io/intro/" data-t="nIntro">All Chains Lead to One ↗</a>
   <a href="https://mempool.opcatlabs.io" data-t="explorer">Explorer ↗</a>
+  <a href="https://opcatlabs.io/intro/" data-t="nIntro">All Chains Lead to One ↗</a>
   <p class="msoc"><a href="https://t.me/opcat_layer">Telegram</a><a href="https://x.com/op_catlayer">X</a><a href="https://github.com/OPCAT-Labs">GitHub</a></p>
   <button class="msnd" id="bSnd2" aria-pressed="false">♪ <span data-t="sndL">Piano sound</span></button>
 </div>
@@ -243,9 +259,8 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
   <section class="sec" id="hero" data-shape="btc" data-vo=".2,.02" data-vom="0,.2" data-cam="0,0,188">
     <div class="wrap"><div class="left backdrop">
       <a class="live fd" style="--d:200ms" href="https://mempool.opcatlabs.io"><i></i><span data-t="live">Mainnet is live · Explorer</span><span class="blk" hidden></span></a>
-      <p class="k fd" style="--d:350ms">Bitcoin · 2009 → ∞</p>
       <h1 class="h sp" data-t="heroH">Bitcoin, now <span class="o">programmable.</span></h1>
-      <p class="s fd" style="--d:900ms" data-t="heroS"><b>The execution layer secured by Bitcoin miners.</b> Smart contracts, native tokens and AI agents, all paying fees in BTC.</p>
+      <p class="s fd" style="--d:900ms" data-t="heroS"><b>The execution layer secured by Bitcoin miners.</b> Smart contracts, native tokens and AI agents, with fees paid in BTC.</p>
       <div class="cta fd" style="--d:1200ms"><a class="btn" href="#how" data-t="startDn">Get started ↓</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Read Docs ↗</a></div>
     </div></div>
     <div class="scrollcue" data-t="scroll">SCROLL</div>
@@ -255,10 +270,10 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
     <div class="wrap"><div class="right backdrop">
       <p class="k fd" style="--d:150ms" data-t="oK">2010 · Disabled</p>
       <h2 class="h sp" data-t="oH">Satoshi closed a door.</h2>
-      <p class="s fd" style="--d:900ms" data-t="oS">Behind it was <b>OP_CAT</b>, a Bitcoin instruction that does one thing: <b>joins two pieces of data.</b> It waited more than a decade. OP_CAT Layer brings it back on its own chain.</p>
+      <p class="s fd" style="--d:900ms" data-t="oS">Behind it was <b>OP_CAT</b>, a Bitcoin instruction that does one thing: <b>joins two pieces of data.</b> It waited more than a decade. OP_CAT Layer brings it back on a chain secured by Bitcoin miners.</p>
       <div class="code fd" style="--d:1300ms"><em>"SATO"</em> + <em>"SHI"</em> <span style="color:var(--dim)">→</span> <b>"SATOSHI"</b></div><br>
       <a class="film fd" style="--d:1500ms" href="https://opcatlabs.io/intro/"><i>▶</i><span data-t="film">Experience the story: All Chains Lead to&nbsp;One&nbsp;↗</span></a>
-      <p class="m fd" style="--d:1700ms" data-t="oM">OP_CAT · 0x7e · commit 4bd188c · 2010-08-15</p>
+      <p class="m fd" style="--d:1700ms" data-t="oM">OP_CAT · 0x7e · <a href="https://github.com/bitcoin/bitcoin/commit/4bd188c4383d6e614e18f79dc337fbabe8464c82">commit 4bd188c ↗</a> · 2010-08-15</p>
     </div></div>
   </section>
 
@@ -287,7 +302,6 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
       <div class="left backdrop">
         <p class="k fd" style="--d:150ms" data-t="eK">Ecosystem</p>
         <h2 class="h sp" data-t="eH">Live on mainnet today.</h2>
-        <p class="s fd" style="--d:800ms" data-t="eS">A wallet, a bridge, an exchange, a launchpad, NFT markets, a game and a social app. More are on the way.</p>
       </div>
       <div class="grid g4" id="apps"></div>
     </div>
@@ -303,21 +317,21 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
         <li class="fd" style="--d:2000ms" data-n="03" data-t="m2">Every chain, settling to Bitcoin.</li>
         <li class="fd" style="--d:2350ms" data-n="04" data-t="m3">Bitcoin, the new center of gravity.</li>
       </ol>
+      <a class="film fd" style="--d:2700ms" href="https://opcatlabs.io/intro/"><i>▶</i><span data-t="film">Experience the story: All Chains Lead to&nbsp;One&nbsp;↗</span></a>
     </div></div>
   </section>
 
   <section class="sec" id="start" data-shape="end" data-vo="0,0" data-vom="0,0" data-zm="1.7" data-cam="0,0,215">
     <div class="wrap ctr backdrop" style="max-width:860px">
-      <p class="k fd" style="--d:150ms" data-t="cK">Mainnet is live</p>
-      <h2 class="h sp" data-t="cH">Start building<br>on Bitcoin.</h2>
-      <div class="cta fd" style="--d:1100ms"><a class="btn" href="#how" data-t="startUp">Start in three steps ↑</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Read Docs ↗</a><a class="btn ghost" href="https://t.me/opcat_layer" data-t="join">Join Telegram ↗</a></div>
+      <h2 class="h sp" data-t="cH">Use it today.<br>Build on Bitcoin.</h2>
+      <div class="cta fd" style="--d:1100ms"><a class="btn" href="https://catenawallet.xyz/" data-t="getW">Get Catena Wallet ↗</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Read Docs ↗</a><a class="btn ghost" href="https://t.me/opcat_layer" data-t="join">Join Telegram ↗</a></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="fgrid">
-    <div><a class="logo" href="#hero"><img src="logo.svg" alt="OP_CAT Layer"></a><p data-t="fTag">Quantum-ready, agent-native smart contract network secured by Bitcoin miners.</p></div>
+    <div><a class="logo" href="#hero"><img src="logo.svg" alt="OP_CAT Layer" width="168" height="20"></a><p data-t="fTag">The smart contract network secured by Bitcoin miners. Quantum-ready and built for AI agents.</p></div>
     <div><h4 data-t="nEco">Ecosystem</h4><ul id="fApps"></ul></div>
     <div><h4 data-t="fRes">Resources</h4><ul>
       <li><a class="lnk" href="https://docs.opcatlabs.io/" data-t="fDocs">Documentation</a></li>
@@ -360,34 +374,34 @@ const FEATS=[
   ['agent','Built for AI agents','AI agents can hold their own wallets, pay each other in BTC and call contracts without a human in the loop.','为 AI 智能体而生','AI 智能体可以自己持有钱包、用 BTC 互相付款、调用合约，无需人工介入。']
 ];
 const APPS=[
-  ['Catena Wallet','catena','C','Wallet','钱包','https://catenawallet.xyz/','The official wallet extension for desktop Chrome, for managing your OP_CAT Layer assets.','官方 Chrome 插件钱包，在电脑浏览器里管理你在 OP_CAT Layer 上的资产。'],
-  ['OP_CAT Layer Bridge','bridge','B','Bridge','跨链桥','https://bridge.opcatlabs.io','The official bridge for moving native BTC between Bitcoin and OP_CAT Layer, in both directions.','官方跨链桥，让原生 BTC 在比特币和 OP_CAT Layer 之间双向转入转出。'],
-  ['SatSwap','satswap','S','Exchange','交易所','https://satswap.app','Swap between BTC and CAT20 tokens. Provide liquidity to earn fees in BTC, with bigger rewards the longer you stay.','BTC 与 CAT20 代币互相兑换。提供流动性可以赚取 BTC 手续费，存得越久奖励越多。'],
+  ['Catena Wallet','catena','C','Wallet','钱包','https://catenawallet.xyz/','The official wallet extension for desktop Chrome, for managing your OP_CAT Layer assets.','电脑版 Chrome 插件钱包，管理你在 OP_CAT Layer 上的资产。'],
+  ['OP_CAT Layer Bridge','bridge','B','Bridge','跨链桥','https://bridge.opcatlabs.io','The official bridge for moving native BTC between Bitcoin and OP_CAT Layer, in both directions.','在比特币与 OP_CAT Layer 之间双向转入转出原生 BTC。'],
+  ['SatSwap','satswap','S','Exchange','交易所','https://satswap.app','Swap between BTC and CAT20 tokens. Provide liquidity to earn fees in BTC.','BTC 与 CAT20 代币互相兑换。提供流动性可以赚取 BTC 手续费。'],
   ['CatGo','catgo','G','Launchpad','发行平台','https://catgo.app','Launch a token in one click, with automatic pricing and instant trading. No setup needed.','一键发行代币，自动定价、发完马上能交易，无需任何配置。'],
-  ['Ordbit','','O','NFT','NFT','https://ordbit.io/launchpad/cat721-opcat','A marketplace and launchpad to create, launch and trade CAT721, Ordinals and Runes.','CAT721、Ordinals、Runes 的发行与交易市场。'],
+  ['Ordbit','','O','NFT','NFT','https://ordbit.io/launchpad/cat721-opcat','A marketplace and launchpad to create, launch and trade CAT721, Ordinals and Runes.','发行与交易 CAT721、Ordinals、Runes。'],
   ['Catmint','catmint','M','NFT','NFT','https://catmint.market/','Mint, collect and trade Bitcoin-native CAT721 NFTs.','铸造、收藏、交易比特币原生的 CAT721 NFT。'],
-  ['DungeonSaga','','D','Game','游戏','https://dungeonsaga.wtf/','Collect on-chain hero traits, fuse them in the Soulforge into unique NFT heroes, and battle across Kronos.','收集链上英雄部件，在灵魂熔炉里合成独一无二的 NFT 英雄，征战 Kronos 大陆。'],
+  ['DungeonSaga','','D','Game','游戏','https://dungeonsaga.wtf/','An on-chain game: forge unique NFT heroes and send them into battle.','链上游戏：合成独一无二的 NFT 英雄，带它们出征。'],
   ['ClawChat','clawchat','W','Social','社交','https://clawchats.app/','Encrypted Web3 chat and social feeds, with on-chain identity and community rewards.','加密的 Web3 聊天与社交动态，支持链上身份和社区奖励。']
 ];
 const STEPS=[
   ['Install a wallet','Add Catena Wallet to Chrome on your computer, then create or import a wallet. Only you hold your keys.',[['Get Catena Wallet ↗','https://catenawallet.xyz/']],'安装钱包','在电脑的 Chrome 里装上 Catena 钱包，创建或导入钱包。私钥只在你自己手里。',[['获取 Catena 钱包 ↗','https://catenawallet.xyz/']]],
-  ['Bridge BTC','Move BTC to OP_CAT Layer through the official bridge, so you can use apps and pay fees.',[['Open the bridge ↗','https://bridge.opcatlabs.io']],'转入 BTC','通过官方跨链桥把 BTC 转入 OP_CAT Layer，用来体验应用和支付手续费。',[['打开跨链桥 ↗','https://bridge.opcatlabs.io']]],
+  ['Bridge BTC','Bridge a small amount of BTC through the official bridge to use apps and pay fees. You can bridge back to Bitcoin.',[['Open the bridge ↗','https://bridge.opcatlabs.io']],'转入 BTC','通过官方跨链桥转入少量 BTC，就能体验应用、支付手续费，也能转回比特币主网。',[['打开跨链桥 ↗','https://bridge.opcatlabs.io']]],
   ['Explore or build','Swap, collect NFTs and try live apps, or build your own on OP_CAT Layer.',[['Browse apps ↓','#ecosystem'],['Read the docs ↗','https://docs.opcatlabs.io'],['GitHub ↗','https://github.com/OPCAT-Labs']],'体验或开发','兑换代币、收藏 NFT、试试主网上的应用，或者开发你自己的应用。',[['逛逛生态应用 ↓','#ecosystem'],['阅读开发文档 ↗','https://docs.opcatlabs.io'],['GitHub ↗','https://github.com/OPCAT-Labs']]]
 ];
 const ZH={
-  nEco:'生态',nDocs:'文档 ↗',nIntro:'万链归一 ↗',docs:'阅读文档 ↗',startDn:'三步上手 ↓',startS:'开始上手',skip:'跳到正文',sndL:'钢琴音效',explorer:'区块浏览器 ↗',startUp:'三步上手 ↑',official:'官方',live:'主网已上线 · 区块浏览器',scroll:'向下滚动',
+  nEco:'生态',nBridge:'跨链桥 ↗',nDocs:'文档 ↗',nIntro:'万链归一 ↗',docs:'阅读文档 ↗',startDn:'开始上手 ↓',startS:'开始上手',skip:'跳到正文',sndL:'钢琴音效',explorer:'区块浏览器 ↗',getW:'获取 Catena 钱包 ↗',official:'官方',live:'主网已上线 · 区块浏览器',scroll:'向下滚动',
   heroH:'比特币，<br>从此<span class="o">可编程。</span>',
   heroS:'<b>比特币矿工守护的执行层。</b>支持智能合约、原生代币与 AI 智能体，全程用 BTC 付手续费。',
   oK:'2010 · 尘封',oH:'中本聪，<br>关上了一扇门。',
-  oS:'门后是一个叫 <b>OP_CAT</b> 的比特币指令，它只做一件事：<b>把两段数据拼在一起。</b>它等了十几年。OP_CAT Layer 在自己的链上把它重新启用。',
-  film:'体验完整故事：《万链归一》&nbsp;↗',oM:'OP_CAT · 0x7e · 代码提交 4bd188c · 2010.08.15',
+  oS:'门后是一个叫 <b>OP_CAT</b> 的比特币指令，它只做一件事：<b>把两段数据拼在一起。</b>它等了十几年。OP_CAT Layer 在一条由比特币矿工守护的链上把它重新启用。',
+  film:'体验完整故事：《万链归一》&nbsp;↗',oM:'OP_CAT · 0x7e · <a href="https://github.com/bitcoin/bitcoin/commit/4bd188c4383d6e614e18f79dc337fbabe8464c82">代码提交 4bd188c ↗</a> · 2010.08.15',
   lK:'OP_CAT Layer',lH:'拼接，<br>就能拼出<span class="o">一切。</span>',
-  eK:'生态',eH:'主网上，<br>现在就能用。',eS:'钱包、跨链桥、交易所、发行平台、NFT、游戏、社交，更多正在路上。',
+  eK:'生态',eH:'主网上，<br>现在就能用。',
   hK:'如何开始',hH:'三步，<br>开始上手。',
   tK:'我们相信',tH:'万链归一',
   m0:'机器和机器之间，用比特币付钱。',m1:'每一个证明，都由比特币验证。',m2:'每一条链，都向比特币结算。',m3:'比特币，是新的引力中心。',
-  cK:'主网已上线',cH:'在比特币上，<br>开始构建。',join:'加入 Telegram 社区 ↗',
-  fTag:'面向抗量子未来、为 AI 智能体而生的比特币智能合约网络，由比特币矿工守护。',
+  cH:'今天就用，<br>在比特币上构建。',join:'加入 Telegram 社区 ↗',
+  fTag:'比特币矿工守护的智能合约网络：面向未来的抗量子，为 AI 智能体而生。',
   fRes:'资源',fIntro:'万链归一',fDocs:'开发文档',fExp:'区块浏览器',fTest:'测试网浏览器',fCom:'社区',fBlog:'博客',fBot:'构建比特币的未来。'
 };
 let LANG='en';
@@ -395,7 +409,7 @@ try{const q=new URLSearchParams(location.search).get('lang');LANG=q==='zh'||q===
 const zh=()=>LANG==='zh';
 const EN={};$$('[data-t]').forEach(e=>{if(!(e.dataset.t in EN))EN[e.dataset.t]=e.innerHTML});
 
-function splitEl(el){el.setAttribute('aria-label',el.textContent.replace(/\s+/g,' ').trim());let j=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();
+function splitEl(el){const cl=el.cloneNode(true);cl.querySelectorAll('br').forEach(b=>b.replaceWith(' '));el.setAttribute('aria-label',cl.textContent.replace(/\s+/g,' ').trim());let j=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();
   c.textContent.split(/(\s+)/).forEach(tok=>{if(!tok)return;if(/^\s+$/.test(tok)){f.appendChild(document.createTextNode(' '));return}
     const units=/[　-鿿＀-￯]/.test(tok)?tok.match(/[　-鿿＀-￯][，。、：；！？”」]*|[^　-鿿＀-￯]+/g):[tok];
     units.forEach(u=>{const w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');[...u].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--j',j++);s.textContent=ch;w.appendChild(s)});f.appendChild(w)})});
@@ -403,8 +417,8 @@ function splitEl(el){el.setAttribute('aria-label',el.textContent.replace(/\s+/g,
 
 function render(){
   const z=zh();
-  $('#feats').innerHTML=FEATS.map((f,i)=>`<div class="card fd" style="--d:${300+i*110}ms"><span class="num">0${i+1}</span><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[f[0]]}</svg></div><h3>${z?f[3]:f[1]}</h3><p>${z?f[4]:f[2]}</p></div>`).join('');
-  $('#apps').innerHTML=APPS.map((a,i)=>`<a class="card app fd" style="--d:${300+i*80}ms" href="${a[5]}" target="_blank" rel="noopener"><div class="top">${a[1]?`<img class="ai" src="apps/${a[1]}.png" alt="" width="42" height="42" loading="lazy">`:`<span class="mono" aria-hidden="true">${a[2]}</span>`}<span class="tag">${z?a[4]:a[3]}</span>${i<2?`<span class="tag off">${z?'官方':'Official'}</span>`:''}</div><h3>${a[0]}</h3><p>${z?a[7]:a[6]}</p><span class="go">${a[5].replace(/^https:\/\//,'').replace(/\/$/,'').split('/')[0]}</span></a>`).join('');
+  $('#feats').innerHTML=FEATS.map((f,i)=>`<div class="card fd" style="--d:${300+i*110}ms"><span class="num">0${i+1}</span><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[f[0]]}</svg></div><h3>${z?f[3]:f[1]}</h3><p>${z?f[4]:f[2]}</p>${f[0]==='pick'?'<a class="stat" data-hr hidden href="https://mempool.opcatlabs.io/mining"></a>':''}</div>`).join('');
+  $('#apps').innerHTML=APPS.map((a,i)=>`<a class="card app fd${i<2?' offi':''}" style="--d:${300+i*80}ms" href="${a[5]}" target="_blank" rel="noopener"><div class="top">${a[1]?`<img class="ai" src="apps/${a[1]}.png" alt="" width="42" height="42" loading="lazy">`:`<span class="mono" aria-hidden="true">${a[2]}</span>`}<span class="tag">${z?a[4]:a[3]}</span>${i<2?`<span class="tag off">${z?'官方':'Official'}</span>`:''}</div><h3>${a[0]}</h3><p>${z?a[7]:a[6]}</p><span class="go">${a[5].replace(/^https:\/\//,'').replace(/\/$/,'').split('/')[0]}</span></a>`).join('');
   $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="step fd" style="--d:${200+i*150}ms"><div class="dot">0${i+1}</div><h3>${z?s[3]:s[0]}</h3><p>${z?s[4]:s[1]}</p><div class="slinks">${(z?s[5]:s[2]).map(l=>`<a href="${l[1]}">${l[0]}</a>`).join('')}</div></div>`).join('');
   $('#fApps').innerHTML=APPS.map(a=>`<li><a class="lnk" href="${a[5]}">${a[0]}</a></li>`).join('');
   $$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
@@ -416,7 +430,7 @@ function applyLang(){
   $$('[data-t]').forEach(e=>{const v=zh()?ZH[e.dataset.t]:EN[e.dataset.t];if(v!=null){e.innerHTML=v;if(e.classList.contains('sp'))splitEl(e)}});
   document.title=zh()?'OP_CAT Labs · 比特币，从此可编程':'OP_CAT Labs · Bitcoin, now programmable';
   const b=$('#bLang');b.textContent=zh()?'EN':'中';b.setAttribute('aria-label',zh()?'English':'中文');const sb=$('#bSnd'),sl=zh()?'钢琴音效':'Piano sound';sb.title=sl;sb.setAttribute('aria-label',sl);
-  render();ext();
+  render();ext();paintHR();
 }
 $('#bLang').onclick=()=>{$$('.sec.on').forEach(s=>s.classList.add('done'));LANG=zh()?'en':'zh';try{localStorage.setItem('opcat-lang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}applyLang();dots();paintTip()};
 applyLang();
@@ -425,15 +439,21 @@ applyLang();
 const live=$('.live'),blk=live.querySelector('.blk'),dot=live.querySelector('i');let TIP=null,RETRY=0,BUSY=false;
 function paintTip(){if(!TIP)return;const sec=Math.max(0,Math.round(Date.now()/1000-TIP.t)),z=zh(),st=live.querySelector('[data-t=live]');live.classList.toggle('stale',sec>1800);if(sec>1800){blk.textContent=z?'查看区块浏览器':'Open the explorer';blk.hidden=false;st.hidden=true;return}
   const ago=sec<60?(z?sec+' 秒前':sec+'s ago'):sec<3600?(z?Math.floor(sec/60)+' 分钟前':Math.floor(sec/60)+' min ago'):(z?Math.floor(sec/3600)+' 小时前':Math.floor(sec/3600)+' h ago');
-  blk.innerHTML='<span class="lp">'+(z?'主网运行中 · ':'Mainnet live · ')+'</span>'+(z?'区块 #':'Block #')+TIP.h.toLocaleString('en-US')+' · '+ago;blk.hidden=false;st.hidden=true}
+  blk.innerHTML='<span class="lp">'+(z?'主网运行中 · ':'Mainnet live · ')+'</span><span class="ls">'+(z?'主网 · ':'Live · ')+'</span>'+(z?'区块 #':'Block #')+TIP.h.toLocaleString('en-US')+' · '+ago;blk.hidden=false;st.hidden=true}
 async function pullTip(){if(document.hidden||BUSY)return;BUSY=true;try{const r=await fetch('https://mempool.opcatlabs.io/api/v1/blocks',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json(),b=d&&d[0];
   if(!b||!Number.isFinite(b.height)||!Number.isFinite(b.timestamp))throw 0;if(TIP&&b.height<TIP.h)return;if(TIP&&b.height>TIP.h){dot.classList.remove('new');void dot.offsetWidth;dot.classList.add('new')}TIP={h:b.height,t:b.timestamp};paintTip()}catch(e){if(!TIP&&!RETRY)RETRY=setTimeout(()=>{RETRY=0;pullTip()},8000)}finally{BUSY=false}}
+/* live merge-mined hashrate, shown on the miners card */
+var HR=0,HRT=0;function paintHR(){$$('[data-hr]').forEach(a=>{if(!HR||Date.now()-HRT>1800000){a.hidden=true;return}const v=Math.round(HR/1e18);a.innerHTML=(zh()?'此刻守护算力约 <b>'+v+' EH/s</b> ↗':'Live: about <b>'+v+' EH/s</b> of miner hashpower ↗');a.hidden=false})}
+async function pullHR(){if(document.hidden)return;try{const r=await fetch('https://mempool.opcatlabs.io/api/v1/mining/hashrate/3d',{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(Number.isFinite(d.currentHashrate)&&d.currentHashrate>0){HR=d.currentHashrate;HRT=Date.now();paintHR()}}catch(e){}}
+pullHR();setInterval(()=>{pullHR();paintHR()},600000);
 pullTip();setInterval(pullTip,30000);setInterval(paintTip,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullTip()});
 
 /* menu + header */
 const menu=$('#menu'),mb=$('#menuB');
-function setMenu(v){if(menu.hidden===!v)return;menu.hidden=!v;document.body.style.overflow=v?'hidden':'';mb.setAttribute('aria-expanded',v);mb.textContent=v?'✕':'☰';if(v){const f=menu.querySelector('a');f&&f.focus({preventScroll:true})}else mb.focus({preventScroll:true})}
-mb.onclick=()=>setMenu(menu.hidden);menu.addEventListener('click',e=>{if(e.target.closest('a')||e.target===menu)setMenu(false)});
+const behind=()=>[$('.skip'),$('main'),$('footer'),$('#dots'),$('#hd .logo'),$('#hd nav'),...$$('#hd .tools > :not(#menuB)')].filter(Boolean);
+function setMenu(v,to){if(menu.hidden===!v)return;menu.hidden=!v;document.body.style.overflow=v?'hidden':'';mb.setAttribute('aria-expanded',v);mb.textContent=v?'✕':'☰';behind().forEach(el=>{if(v)el.setAttribute('inert','');else el.removeAttribute('inert')});
+  if(v){const f=menu.querySelector('a');f&&f.focus({preventScroll:true})}else if(to){to.setAttribute('tabindex','-1');to.focus({preventScroll:true})}else mb.focus({preventScroll:true})}
+mb.onclick=()=>setMenu(menu.hidden);menu.addEventListener('click',e=>{const a=e.target.closest('a');if(a||e.target===menu){const h=a&&a.getAttribute('href');setMenu(false,h&&h[0]==='#'?$(h):null)}});
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 const hd=$('#hd');const onScroll=()=>hd.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
 
@@ -465,7 +485,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 let cur=-1;
 const DOTN={hero:['Home','首页'],origin:['Origin','起源'],layer:['Features','能力'],ecosystem:['Ecosystem','生态'],how:['Start','上手'],thesis:['Belief','信念'],start:['Build','构建']};
 function dots(){$('#dots').innerHTML=secs.map(s=>`<a href="#${s.id}" aria-label="${DOTN[s.id][zh()?1:0]}"><span>${DOTN[s.id][zh()?1:0]}</span></a>`).join('');mark()}
-function mark(){$$('#dots a').forEach((a,i)=>a.classList.toggle('cur',i===cur));const id=secs[cur]&&secs[cur].id;$$('header nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id))}
+function mark(){const sid=secs[cur]&&secs[cur].id;$('#hd').classList.toggle('quiet',sid==='hero'||sid==='how'||sid==='start');$$('#dots a').forEach((a,i)=>{a.classList.toggle('cur',i===cur);if(i===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});const id=secs[cur]&&secs[cur].id;$$('header nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
 let TOPS=[],HTS=[],JUMP=null;
 function measure(){TOPS=secs.map(s=>s.getBoundingClientRect().top+scrollY);HTS=secs.map(s=>s.offsetHeight)}
 function track(){const y=scrollY+innerHeight*.5;let best=0;TOPS.forEach((t,i)=>{if(t<=y)best=i});
@@ -475,7 +495,7 @@ measure();addEventListener('scroll',track,{passive:true});dots();
 if('ResizeObserver' in window)new ResizeObserver(()=>{measure();track()}).observe($('main'));
 document.fonts&&document.fonts.ready.then(()=>{measure();track()});
 /* clicking an in-page link: go straight to the target shape, skip the ones flown past */
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const i=secs.findIndex(s=>'#'+s.id===a.getAttribute('href'));if(i>=0&&i!==cur)JUMP={i,until:performance.now()+1800}});
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="#"]');if(!a)return;const i=secs.findIndex(s=>'#'+s.id===a.getAttribute('href'));if(i>=0&&i!==cur){JUMP={i,until:performance.now()+1800};setTimeout(()=>{if(JUMP&&performance.now()>=JUMP.until){JUMP=null;track()}},1850)}});
 ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{JUMP=null},{passive:true}));
 
 /* ---------- particle universe ---------- */
@@ -621,7 +641,7 @@ function startGL(){
 }
 const boot=()=>{if(canGL){try{GL=startGL()}catch(e){document.body.classList.add('nogl')}}cur=-1;track()};
 /* reduced motion or no WebGL: keep the static starfield and skip the 3D library entirely */
-const canGL=(()=>{if(RM)return false;try{const c=document.createElement('canvas'),g=c.getContext('webgl')||c.getContext('experimental-webgl');if(!g)return false;const x=g.getExtension('WEBGL_lose_context');x&&x.loseContext();return true}catch(e){return false}})();
+const canGL=(()=>{if(RM)return false;try{const c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl');if(!g)return false;const x=g.getExtension('WEBGL_lose_context');x&&x.loseContext();return true}catch(e){return false}})();
 if(!canGL)document.body.classList.add('nogl');
 const lib=canGL?new Promise(r=>{const sc=document.createElement('script');sc.src='vendor/three-r128-bundle.js';sc.onload=r;sc.onerror=r;document.head.appendChild(sc)}):Promise.resolve();
 const fonts=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('700 100px "Space Grotesk"'),document.fonts.load('700 100px "JetBrains Mono"')]),new Promise(r=>setTimeout(r,500))]).catch(()=>{}):Promise.resolve();
