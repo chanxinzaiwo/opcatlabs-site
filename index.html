@@ -215,7 +215,7 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
 .skip{position:fixed;left:16px;top:-60px;z-index:30;background:var(--btc);color:#1a0d00;padding:10px 16px;border-radius:999px;font:500 14px var(--sans);text-decoration:none;transition:top .2s}.skip:focus{top:12px}
 @media (max-width:600px){.grid{gap:10px}.card{padding:18px 18px 16px}.card h3{font-size:18px;margin:12px 0 6px}.app{min-height:0}.app h3{margin-top:14px}.app .go{padding-top:12px}.ai,.mono{width:36px;height:36px}}
 @media (max-width:600px){
-#start .cta .btn:first-child{flex-basis:100%;max-width:280px;justify-content:center;margin-left:auto;margin-right:auto}
+#start .cta .btn:first-child{flex:0 0 100%;justify-content:center}
 .m{letter-spacing:.08em}
 #feats .card{display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center;padding:14px 16px}
 #feats .card .ico{width:34px;height:34px}#feats .card h3{margin:0;padding-right:28px}
@@ -443,9 +443,9 @@ function paintTip(){if(!TIP)return;const sec=Math.max(0,Math.round(Date.now()/10
 async function pullTip(){if(document.hidden||BUSY)return;BUSY=true;try{const r=await fetch('https://mempool.opcatlabs.io/api/v1/blocks',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json(),b=d&&d[0];
   if(!b||!Number.isFinite(b.height)||!Number.isFinite(b.timestamp))throw 0;if(TIP&&b.height<TIP.h)return;if(TIP&&b.height>TIP.h){dot.classList.remove('new');void dot.offsetWidth;dot.classList.add('new')}TIP={h:b.height,t:b.timestamp};paintTip()}catch(e){if(!TIP&&!RETRY)RETRY=setTimeout(()=>{RETRY=0;pullTip()},8000)}finally{BUSY=false}}
 /* live merge-mined hashrate, shown on the miners card */
-var HR=0,HRT=0;function paintHR(){$$('[data-hr]').forEach(a=>{if(!HR||Date.now()-HRT>1800000){a.hidden=true;return}const v=Math.round(HR/1e18);a.innerHTML=(zh()?'此刻守护算力约 <b>'+v+' EH/s</b> ↗':'Live: about <b>'+v+' EH/s</b> of miner hashpower ↗');a.hidden=false})}
+var HR=0,HRT=0;function paintHR(){$$('[data-hr]').forEach(a=>{if(!HR||Date.now()-HRT>=1800000){a.hidden=true;return}const v=Math.round(HR/1e18);a.innerHTML=(zh()?'此刻守护算力约 <b>'+v+' EH/s</b> ↗':'Live: about <b>'+v+' EH/s</b> of miner hashpower ↗');a.hidden=false})}
 async function pullHR(){if(document.hidden)return;try{const r=await fetch('https://mempool.opcatlabs.io/api/v1/mining/hashrate/3d',{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(Number.isFinite(d.currentHashrate)&&d.currentHashrate>0){HR=d.currentHashrate;HRT=Date.now();paintHR()}}catch(e){}}
-pullHR();setInterval(()=>{pullHR();paintHR()},600000);
+pullHR();setInterval(pullHR,600000);setInterval(paintHR,60000);
 pullTip();setInterval(pullTip,30000);setInterval(paintTip,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullTip()});
 
 /* menu + header */
