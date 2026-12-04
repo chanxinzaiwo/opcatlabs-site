@@ -14,6 +14,12 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@op_catlayer">
+<meta property="og:image:alt" content="Bitcoin, now programmable. OP_CAT Labs">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN">
+<link rel="alternate" hreflang="en" href="https://chanxinzaiwo.github.io/opcatlabs-site/?lang=en"><link rel="alternate" hreflang="zh-CN" href="https://chanxinzaiwo.github.io/opcatlabs-site/?lang=zh"><link rel="alternate" hreflang="x-default" href="https://chanxinzaiwo.github.io/opcatlabs-site/">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"OP_CAT Labs","url":"https://chanxinzaiwo.github.io/opcatlabs-site/","logo":"https://chanxinzaiwo.github.io/opcatlabs-site/apple-touch-icon.png","sameAs":["https://x.com/op_catlayer","https://t.me/opcat_layer","https://github.com/OPCAT-Labs","https://medium.com/@opcatlabs"]},{"@type":"WebSite","name":"OP_CAT Labs","url":"https://chanxinzaiwo.github.io/opcatlabs-site/","inLanguage":["en","zh-CN"]}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23030205'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23F7931A' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23FFE2B8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=Noto+Sans+SC:wght@400;500&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
@@ -149,7 +155,6 @@ main{position:relative;z-index:3}
 .app .top{display:flex;align-items:center;gap:12px}
 .ai{width:42px;height:42px;border-radius:12px;object-fit:contain;background:#0d0906;border:1px solid var(--line);box-sizing:border-box;padding:3px;display:block}
 .mono{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:700 15px var(--sans);color:#1a0d00;background:radial-gradient(circle at 35% 30%,#FFE2B8,#F7931A 70%);box-shadow:0 0 22px rgba(247,147,26,.45)}
-.hint{margin:18px 0 0;font-size:14px;line-height:1.6;color:var(--mute);max-width:40em}.hint a{color:var(--ember);text-decoration:none;border-bottom:1px solid rgba(255,181,77,.4);white-space:nowrap}
 .tag.off{color:var(--btc);border-color:rgba(247,147,26,.45)}
 .tag{font:400 10px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ice);border:1px solid rgba(143,216,232,.3);border-radius:999px;padding:4px 9px}
 .app h3{margin-top:20px}
@@ -199,18 +204,19 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
   radial-gradient(ellipse 40% 45% at 72% 42%,rgba(247,147,26,.22),transparent 70%),radial-gradient(ellipse 35% 40% at 20% 75%,rgba(120,90,220,.16),transparent 70%),
   radial-gradient(ellipse 30% 35% at 85% 85%,rgba(143,216,232,.10),transparent 70%)}
 .skip{position:fixed;left:16px;top:-60px;z-index:30;background:var(--btc);color:#1a0d00;padding:10px 16px;border-radius:999px;font:500 14px var(--sans);text-decoration:none;transition:top .2s}.skip:focus{top:12px}
+@media (max-width:600px){.grid{gap:10px}.card{padding:18px 18px 16px}.card h3{font-size:18px;margin:12px 0 6px}.app{min-height:0}.app h3{margin-top:14px}.app .go{padding-top:12px}.ai,.mono{width:36px;height:36px}}
 </style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas><div class="vig"></div><div class="grain"></div><div id="flash"></div>
 
-<a class="skip" href="#origin" data-t="skip">Skip to content</a>
+<a class="skip" href="#hero" data-t="skip">Skip to content</a>
 <header id="hd">
   <a class="logo" href="#hero" aria-label="OP_CAT Layer"><img src="logo.svg" alt="OP_CAT Layer"></a>
   <nav aria-label="Main">
     <a href="#ecosystem" data-t="nEco">Ecosystem</a>
-    <a href="#how" data-t="nHow">Get Started</a>
     <a href="https://docs.opcatlabs.io" data-t="nDocs">Docs ↗</a>
+    <a href="https://mempool.opcatlabs.io" data-t="explorer">Explorer ↗</a>
     <a href="https://opcatlabs.io/intro/" data-t="nIntro">All Chains Lead to One ↗</a>
   </nav>
   <div class="tools">
@@ -223,7 +229,6 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
 <nav id="dots" aria-label="Sections"></nav>
 <div id="menu" hidden>
   <a href="#ecosystem" data-t="nEco">Ecosystem</a>
-  <a href="#how" data-t="nHow">Get Started</a>
   <a href="https://docs.opcatlabs.io" data-t="nDocs">Docs ↗</a>
   <a href="https://opcatlabs.io/intro/" data-t="nIntro">All Chains Lead to One ↗</a>
   <a href="https://mempool.opcatlabs.io" style="color:var(--btc)" data-t="explorer">Explorer ↗</a>
@@ -238,7 +243,7 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
       <p class="k fd" style="--d:350ms">Bitcoin · 2009 → ∞</p>
       <h1 class="h sp" data-t="heroH">Bitcoin, now <span class="o">programmable.</span></h1>
       <p class="s fd" style="--d:900ms" data-t="heroS"><b>The execution layer secured by Bitcoin miners.</b> Smart contracts, native tokens and AI agents, all paying fees in BTC.</p>
-      <div class="cta fd" style="--d:1200ms"><a class="btn" href="#ecosystem" data-t="tryApps">Try the apps ↓</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Read Docs →</a></div>
+      <div class="cta fd" style="--d:1200ms"><a class="btn" href="#how" data-t="startDn">Get started ↓</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Read Docs ↗</a></div>
     </div></div>
     <div class="scrollcue" data-t="scroll">SCROLL</div>
   </section>
@@ -264,18 +269,6 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
     </div>
   </section>
 
-  <section class="sec" id="ecosystem" data-shape="orbit" data-vo=".2,.17" data-vom="0,.26" data-cam="0,55,235">
-    <div class="wrap">
-      <div class="left backdrop">
-        <p class="k fd" style="--d:150ms" data-t="eK">Ecosystem</p>
-        <h2 class="h sp" data-t="eH">Live on mainnet today.</h2>
-        <p class="s fd" style="--d:800ms" data-t="eS">A wallet, a bridge, an exchange, a launchpad, NFT markets, a game and chat. More are on the way.</p>
-        <p class="hint fd" style="--d:1000ms"><span data-t="newbie">New here? Add Catena Wallet to Chrome on your computer, then bridge in some BTC.</span> <a href="#how" data-t="newbieL">See the three steps ↓</a></p>
-      </div>
-      <div class="grid g4" id="apps"></div>
-    </div>
-  </section>
-
   <section class="sec" id="how" data-shape="steps" data-vo=".19,.16" data-vom="0,.36" data-zm="2.5" data-cam="0,0,220">
     <div class="wrap">
       <div class="left backdrop">
@@ -286,11 +279,21 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
     </div>
   </section>
 
+  <section class="sec" id="ecosystem" data-shape="orbit" data-vo=".2,.17" data-vom="0,.26" data-cam="0,55,235">
+    <div class="wrap">
+      <div class="left backdrop">
+        <p class="k fd" style="--d:150ms" data-t="eK">Ecosystem</p>
+        <h2 class="h sp" data-t="eH">Live on mainnet today.</h2>
+        <p class="s fd" style="--d:800ms" data-t="eS">A wallet, a bridge, an exchange, a launchpad, NFT markets, a game and a social app. More are on the way.</p>
+      </div>
+      <div class="grid g4" id="apps"></div>
+    </div>
+  </section>
+
   <section class="sec" id="thesis" data-shape="vortex" data-vo=".18,0" data-vom="0,.22" data-cam="0,40,200">
     <div class="wrap"><div class="left backdrop">
       <p class="k fd" style="--d:150ms" data-t="tK">What we believe</p>
       <h2 class="h xl sp" data-t="tH">All Chains Lead to One</h2>
-      <p class="s fd" style="--d:900ms" data-t="tS">When Bitcoin can verify any proof, <b>every chain ultimately settles on Bitcoin.</b></p>
       <ol class="mont">
         <li class="fd" style="--d:1300ms" data-n="01" data-t="m0">Machines paying machines in bitcoin.</li>
         <li class="fd" style="--d:1650ms" data-n="02" data-t="m1">Every proof, verified by Bitcoin.</li>
@@ -302,10 +305,9 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
 
   <section class="sec" id="start" data-shape="end" data-vo="0,0" data-vom="0,0" data-zm="1.7" data-cam="0,0,215">
     <div class="wrap ctr backdrop" style="max-width:860px">
-      <p class="k fd" style="--d:150ms" data-t="cK">Don’t trust · Verify</p>
+      <p class="k fd" style="--d:150ms" data-t="cK">Mainnet is live</p>
       <h2 class="h sp" data-t="cH">Start building<br>on Bitcoin.</h2>
-      <p class="s fd" style="--d:800ms" data-t="cS">Try the apps on mainnet, read the docs, or come talk to us on Telegram.</p>
-      <div class="cta fd" style="--d:1100ms"><a class="btn" href="#how" data-t="startUp">Start in three steps ↑</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Read Docs →</a><a class="btn ghost" href="https://t.me/opcat_layer" data-t="join">Join Telegram ↗</a></div>
+      <div class="cta fd" style="--d:1100ms"><a class="btn" href="#how" data-t="startUp">Start in three steps ↑</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Read Docs ↗</a><a class="btn ghost" href="https://t.me/opcat_layer" data-t="join">Join Telegram ↗</a></div>
     </div>
   </section>
 </main>
@@ -320,7 +322,7 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
       <li><a class="lnk" href="https://openapi.opcatlabs.io">Open API</a></li>
       <li><a class="lnk" href="https://mempool.opcatlabs.io" data-t="fExp">Explorer</a></li>
       <li><a class="lnk" href="https://testnet.opcatlabs.io" data-t="fTest">Testnet Explorer</a></li>
-      <li><a class="lnk" href="https://opcatlabs.io/intro/" data-t="nIntro">All Chains Lead to One ↗</a></li>
+      <li><a class="lnk" href="https://opcatlabs.io/intro/" data-t="fIntro">All Chains Lead to One</a></li>
     </ul></div>
     <div><h4 data-t="fCom">Community</h4><ul>
       <li><a class="lnk" href="https://x.com/op_catlayer">X (Twitter)</a></li>
@@ -348,16 +350,16 @@ const ICON={
 };
 const FEATS=[
   ['code','Smart contracts','Vaults, swaps, lending and games, written as rules that run on their own, built on Bitcoin’s own transaction model.','智能合约','金库、兑换、借贷、游戏，都能写成自动执行的规则，建立在比特币自己的交易模型上。'],
-  ['bridge','Native BTC bridge','Move native BTC in and out. It launched with multi-party signing and is on a path to full verification by OP_CAT.','原生 BTC 跨链桥','原生 BTC 双向转入转出。目前由多方共同签名保障，并将升级为完全由 OP_CAT 自动验证。'],
-  ['coin','Miner-verified tokens','Rules for CAT20 tokens and CAT721 NFTs are checked by miners in every transaction, with no outside bookkeeping to rely on.','矿工直接核验的资产','CAT20 代币和 CAT721 NFT 的规则，由矿工在每一笔交易里直接核验，不靠第三方后台记账。'],
+  ['bridge','Native BTC bridge','Move native BTC in and out. Secured today by multi-party signing, with a path to full verification by OP_CAT.','原生 BTC 跨链桥','原生 BTC 双向转入转出。目前由多方共同签名保障，之后将升级为完全由 OP_CAT 自动验证。'],
+  ['coin','Miner-verified assets','Rules for CAT20 tokens and CAT721 NFTs are checked by miners in every transaction, with no outside bookkeeping to rely on.','矿工直接核验的资产','CAT20 代币和 CAT721 NFT 的规则，由矿工在每一笔交易里直接核验，不靠第三方后台记账。'],
   ['pick','Secured by Bitcoin miners','Merge-mined with Bitcoin: miners secure OP_CAT Layer with the same work they already do for Bitcoin.','比特币矿工守护','与比特币合并挖矿：矿工用挖比特币的同一份算力，同时守护 OP_CAT Layer。'],
-  ['shield','Quantum-ready','OP_CAT lets scripts verify post-quantum signatures, so assets can be protected against future quantum computers.','面向未来的抗量子','OP_CAT 让脚本能验证抗量子签名，为资产提前应对未来的量子计算机做好准备。'],
+  ['shield','Quantum-ready','OP_CAT lets scripts verify post-quantum signatures, so assets can be protected against future quantum computers.','为量子时代做好准备','OP_CAT 让脚本能验证抗量子签名，为资产提前应对未来的量子计算机做好准备。'],
   ['agent','Built for AI agents','AI agents can hold their own wallets, pay each other in BTC and call contracts without a human in the loop.','为 AI 智能体而生','AI 智能体可以自己持有钱包、用 BTC 互相付款、调用合约，无需人工介入。']
 ];
 const APPS=[
-  ['Catena Wallet','catena','C','Wallet','钱包','https://catenawallet.xyz/','The official Chrome extension wallet for managing your OP_CAT Layer assets in the browser.','官方 Chrome 插件钱包，在电脑浏览器里管理你在 OP_CAT Layer 上的资产。'],
+  ['Catena Wallet','catena','C','Wallet','钱包','https://catenawallet.xyz/','The official wallet extension for desktop Chrome, for managing your OP_CAT Layer assets.','官方 Chrome 插件钱包，在电脑浏览器里管理你在 OP_CAT Layer 上的资产。'],
   ['OP_CAT Layer Bridge','bridge','B','Bridge','跨链桥','https://bridge.opcatlabs.io','The official bridge for moving native BTC between Bitcoin and OP_CAT Layer, in both directions.','官方跨链桥，让原生 BTC 在比特币和 OP_CAT Layer 之间双向转入转出。'],
-  ['SatSwap','satswap','S','Exchange','交易所','https://satswap.app','Swap between BTC and CAT20 tokens. Provide liquidity to earn fees in BTC, with bigger rewards the longer you stay.','BTC 与 CAT20 代币即时兑换。提供流动性可以赚取 BTC 手续费，存得越久奖励越多。'],
+  ['SatSwap','satswap','S','Exchange','交易所','https://satswap.app','Swap between BTC and CAT20 tokens. Provide liquidity to earn fees in BTC, with bigger rewards the longer you stay.','BTC 与 CAT20 代币互相兑换。提供流动性可以赚取 BTC 手续费，存得越久奖励越多。'],
   ['CatGo','catgo','G','Launchpad','发行平台','https://catgo.app','Launch a token in one click, with automatic pricing and instant trading. No setup needed.','一键发行代币，自动定价、发完马上能交易，无需任何配置。'],
   ['Ordbit','','O','NFT','NFT','https://ordbit.io/launchpad/cat721-opcat','A marketplace and launchpad to create, launch and trade CAT721, Ordinals and Runes.','CAT721、Ordinals、Runes 的发行与交易市场。'],
   ['Catmint','catmint','M','NFT','NFT','https://catmint.market/','Mint, collect and trade Bitcoin-native CAT721 NFTs.','铸造、收藏、交易比特币原生的 CAT721 NFT。'],
@@ -367,23 +369,23 @@ const APPS=[
 const STEPS=[
   ['Install a wallet','Add Catena Wallet to Chrome on your computer, then create or import a wallet. Only you hold your keys.',[['Get Catena Wallet ↗','https://catenawallet.xyz/']],'安装钱包','在电脑的 Chrome 里装上 Catena 钱包，创建或导入钱包。私钥只在你自己手里。',[['获取 Catena 钱包 ↗','https://catenawallet.xyz/']]],
   ['Bridge BTC','Move BTC to OP_CAT Layer through the official bridge, so you can use apps and pay fees.',[['Open the bridge ↗','https://bridge.opcatlabs.io']],'转入 BTC','通过官方跨链桥把 BTC 转入 OP_CAT Layer，用来体验应用和支付手续费。',[['打开跨链桥 ↗','https://bridge.opcatlabs.io']]],
-  ['Explore or build','Swap, collect NFTs and try live apps, or build your own on OP_CAT Layer.',[['Browse apps','#ecosystem'],['Read the docs ↗','https://docs.opcatlabs.io'],['GitHub ↗','https://github.com/OPCAT-Labs']],'体验或开发','兑换代币、收藏 NFT、试试主网上的应用，或者开发你自己的应用。',[['逛逛生态应用','#ecosystem'],['阅读开发文档 ↗','https://docs.opcatlabs.io'],['GitHub ↗','https://github.com/OPCAT-Labs']]]
+  ['Explore or build','Swap, collect NFTs and try live apps, or build your own on OP_CAT Layer.',[['Browse apps ↓','#ecosystem'],['Read the docs ↗','https://docs.opcatlabs.io'],['GitHub ↗','https://github.com/OPCAT-Labs']],'体验或开发','兑换代币、收藏 NFT、试试主网上的应用，或者开发你自己的应用。',[['逛逛生态应用 ↓','#ecosystem'],['阅读开发文档 ↗','https://docs.opcatlabs.io'],['GitHub ↗','https://github.com/OPCAT-Labs']]]
 ];
 const ZH={
-  nEco:'生态',nHow:'如何开始',nDocs:'文档 ↗',nIntro:'万链归一 ↗',docs:'阅读文档 →',tryApps:'体验生态应用 ↓',startS:'开始上手',skip:'跳到正文',sndL:'钢琴音效',explorer:'区块浏览器 ↗',startUp:'三步上手 ↑',newbie:'第一次用？先在电脑 Chrome 装上 Catena 钱包，再转入 BTC。',newbieL:'看三步上手 ↓',official:'官方',live:'主网已上线 · 区块浏览器',scroll:'向下滚动',
+  nEco:'生态',nDocs:'文档 ↗',nIntro:'万链归一 ↗',docs:'阅读文档 ↗',startDn:'三步上手 ↓',startS:'开始上手',skip:'跳到正文',sndL:'钢琴音效',explorer:'区块浏览器 ↗',startUp:'三步上手 ↑',official:'官方',live:'主网已上线 · 区块浏览器',scroll:'向下滚动',
   heroH:'比特币，<br>从此<span class="o">可编程。</span>',
-  heroS:'<b>比特币矿工守护的执行层。</b>原生支持智能合约、代币与 AI 智能体，全程用 BTC 付手续费。',
+  heroS:'<b>比特币矿工守护的执行层。</b>支持智能合约、原生代币与 AI 智能体，全程用 BTC 付手续费。',
   oK:'2010 · 尘封',oH:'中本聪，<br>关上了一扇门。',
   oS:'门后是一个叫 <b>OP_CAT</b> 的比特币指令，它只做一件事：<b>把两段数据拼在一起。</b>它等了十几年。OP_CAT Layer 在自己的链上把它重新启用。',
-  film:'体验完整演示：《万链归一》&nbsp;↗',oM:'OP_CAT · 0x7e · 代码提交 4bd188c · 2010.08.15',
+  film:'体验完整故事：《万链归一》&nbsp;↗',oM:'OP_CAT · 0x7e · 代码提交 4bd188c · 2010.08.15',
   lK:'OP_CAT Layer',lH:'拼接，<br>就能拼出<span class="o">一切。</span>',
-  eK:'生态',eH:'主网上，<br>现在就能用。',eS:'钱包、跨链桥、交易所、发币平台、NFT、游戏、聊天，更多正在路上。',
+  eK:'生态',eH:'主网上，<br>现在就能用。',eS:'钱包、跨链桥、交易所、发行平台、NFT、游戏、社交，更多正在路上。',
   hK:'如何开始',hH:'三步，<br>开始上手。',
-  tK:'我们相信',tH:'万链归一',tS:'当比特币能验证任何证明，<b>每一条链，最终都在比特币上结算。</b>',
+  tK:'我们相信',tH:'万链归一',
   m0:'机器和机器之间，用比特币付钱。',m1:'每一个证明，都由比特币验证。',m2:'每一条链，都向比特币结算。',m3:'比特币，是新的引力中心。',
-  cK:'不要信任 · 去验证',cH:'在比特币上，<br>开始构建。',cS:'去主网上试试这些应用、读读开发文档，或者来 Telegram 社区和我们聊聊。',join:'加入 Telegram 社区 ↗',
+  cK:'主网已上线',cH:'在比特币上，<br>开始构建。',join:'加入 Telegram 社区 ↗',
   fTag:'面向抗量子未来、为 AI 智能体而生的比特币智能合约网络，由比特币矿工守护。',
-  fRes:'资源',fDocs:'开发文档',fExp:'区块浏览器',fTest:'测试网浏览器',fCom:'社区',fBlog:'博客',fBot:'构建比特币的未来。'
+  fRes:'资源',fIntro:'万链归一',fDocs:'开发文档',fExp:'区块浏览器',fTest:'测试网浏览器',fCom:'社区',fBlog:'博客',fBot:'构建比特币的未来。'
 };
 let LANG='en';
 try{const q=new URLSearchParams(location.search).get('lang');LANG=q==='zh'||q==='en'?q:(localStorage.getItem('opcat-lang')||(/^zh/i.test(navigator.language)?'zh':'en'))}catch(e){}
@@ -418,9 +420,9 @@ applyLang();
 
 /* live mainnet tip: newest block and how long ago it was found */
 const live=$('.live'),blk=live.querySelector('.blk'),dot=live.querySelector('i');let TIP=null,RETRY=0,BUSY=false;
-function paintTip(){if(!TIP)return;const sec=Math.max(0,Math.round(Date.now()/1000-TIP.t)),z=zh();
+function paintTip(){if(!TIP)return;const sec=Math.max(0,Math.round(Date.now()/1000-TIP.t)),z=zh(),st=live.querySelector('[data-t=live]');if(sec>1800){blk.hidden=true;st.hidden=false;return}
   const ago=sec<60?(z?sec+' 秒前':sec+'s ago'):sec<3600?(z?Math.floor(sec/60)+' 分钟前':Math.floor(sec/60)+' min ago'):(z?Math.floor(sec/3600)+' 小时前':Math.floor(sec/3600)+' h ago');
-  blk.innerHTML='<span class="lp">'+(z?'主网运行中 · ':'Mainnet live · ')+'</span>'+(z?'区块 #':'Block #')+TIP.h.toLocaleString('en-US')+' · '+ago;blk.hidden=false;live.querySelector('[data-t=live]').hidden=true}
+  blk.innerHTML='<span class="lp">'+(z?'主网运行中 · ':'Mainnet live · ')+'</span>'+(z?'区块 #':'Block #')+TIP.h.toLocaleString('en-US')+' · '+ago;blk.hidden=false;st.hidden=true}
 async function pullTip(){if(document.hidden||BUSY)return;BUSY=true;try{const r=await fetch('https://mempool.opcatlabs.io/api/v1/blocks',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json(),b=d&&d[0];
   if(!b||!Number.isFinite(b.height)||!Number.isFinite(b.timestamp))throw 0;if(TIP&&b.height<TIP.h)return;if(TIP&&b.height>TIP.h){dot.classList.remove('new');void dot.offsetWidth;dot.classList.add('new')}TIP={h:b.height,t:b.timestamp};paintTip()}catch(e){if(!TIP&&!RETRY)RETRY=setTimeout(()=>{RETRY=0;pullTip()},8000)}finally{BUSY=false}}
 pullTip();setInterval(pullTip,30000);setInterval(paintTip,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullTip()});
@@ -458,7 +460,7 @@ const secs=$$('.sec');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:0,rootMargin:'0px 0px -12% 0px'});
 secs.forEach(s=>io.observe(s));secs[0].classList.add('on');
 let cur=-1;
-const DOTN={hero:['Home','首页'],origin:['Origin','起源'],layer:['Layer','能力'],ecosystem:['Ecosystem','生态'],how:['Start','上手'],thesis:['Belief','万链归一'],start:['Build','开始']};
+const DOTN={hero:['Home','首页'],origin:['Origin','起源'],layer:['Features','能力'],ecosystem:['Ecosystem','生态'],how:['Start','上手'],thesis:['Belief','信念'],start:['Build','构建']};
 function dots(){$('#dots').innerHTML=secs.map(s=>`<a href="#${s.id}" aria-label="${DOTN[s.id][zh()?1:0]}"><span>${DOTN[s.id][zh()?1:0]}</span></a>`).join('');mark()}
 function mark(){$$('#dots a').forEach((a,i)=>a.classList.toggle('cur',i===cur));const id=secs[cur]&&secs[cur].id;$$('header nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id))}
 function track(){const mid=innerHeight*.5;let best=0;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=mid)best=i});if(best!==cur){const first=cur<0;cur=best;mark();GL&&GL.go(secs[cur],first);if(!first)snd.scene(secs[cur].dataset.shape)}}
