@@ -417,12 +417,12 @@ $('#bLang').onclick=()=>{$$('.sec.on').forEach(s=>s.classList.add('done'));LANG=
 applyLang();
 
 /* live mainnet tip: newest block and how long ago it was found */
-const live=$('.live'),blk=live.querySelector('.blk'),dot=live.querySelector('i');let TIP=null,RETRY=0;
+const live=$('.live'),blk=live.querySelector('.blk'),dot=live.querySelector('i');let TIP=null,RETRY=0,BUSY=false;
 function paintTip(){if(!TIP)return;const sec=Math.max(0,Math.round(Date.now()/1000-TIP.t)),z=zh();
   const ago=sec<60?(z?sec+' 秒前':sec+'s ago'):sec<3600?(z?Math.floor(sec/60)+' 分钟前':Math.floor(sec/60)+' min ago'):(z?Math.floor(sec/3600)+' 小时前':Math.floor(sec/3600)+' h ago');
   blk.innerHTML='<span class="lp">'+(z?'主网运行中 · ':'Mainnet live · ')+'</span>'+(z?'区块 #':'Block #')+TIP.h.toLocaleString('en-US')+' · '+ago;blk.hidden=false;live.querySelector('[data-t=live]').hidden=true}
-async function pullTip(){if(document.hidden)return;try{const r=await fetch('https://mempool.opcatlabs.io/api/v1/blocks',{cache:'no-store'});if(!r.ok)return;const d=await r.json(),b=d&&d[0];
-  if(!b||!Number.isFinite(b.height)||!Number.isFinite(b.timestamp))return;if(TIP&&b.height>TIP.h){dot.classList.remove('new');void dot.offsetWidth;dot.classList.add('new')}TIP={h:b.height,t:b.timestamp};paintTip()}catch(e){if(!TIP&&!RETRY)RETRY=setTimeout(()=>{RETRY=0;pullTip()},8000)}}
+async function pullTip(){if(document.hidden||BUSY)return;BUSY=true;try{const r=await fetch('https://mempool.opcatlabs.io/api/v1/blocks',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json(),b=d&&d[0];
+  if(!b||!Number.isFinite(b.height)||!Number.isFinite(b.timestamp))throw 0;if(TIP&&b.height<TIP.h)return;if(TIP&&b.height>TIP.h){dot.classList.remove('new');void dot.offsetWidth;dot.classList.add('new')}TIP={h:b.height,t:b.timestamp};paintTip()}catch(e){if(!TIP&&!RETRY)RETRY=setTimeout(()=>{RETRY=0;pullTip()},8000)}finally{BUSY=false}}
 pullTip();setInterval(pullTip,30000);setInterval(paintTip,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullTip()});
 
 /* menu + header */
@@ -588,7 +588,7 @@ function startGL(){
     const TX={vortex:-1.0,orbit:.12,knot:.25,steps:.38}[shape]||0;pts.rotation.x+=(TX-pts.rotation.x)*.03;
     if(!SPIN[shape])pts.rotation.y+=(Math.round(pts.rotation.y/TAU)*TAU+(shape==='steps'?-.35:0)+Math.sin(t*.3)*(shape==='steps'?.12:.18)-pts.rotation.y)*.03;
     if(shape==='btc')pts.rotation.z=Math.sin(t*.4)*.05;else pts.rotation.z*=.95;
-    {const sc=secs[cur];if(sc){const r=sc.getBoundingClientRect(),span=Math.max(1,r.height-innerHeight*.5);tpar=Math.max(-.5,Math.min(.5,-r.top/span-.5))}}par+=(tpar-par)*.06;
+    {const sc=secs[cur];if(sc){const r=sc.getBoundingClientRect(),span=Math.max(1,r.height-innerHeight*.5);tpar=Math.max(-.5,Math.min(.5,-r.top/span-.5))}}par+=((RM?0:tpar)-par)*.06;
     camPos.lerp(tgt,.045);const mp=Math.min(1,(now-morphT0)/morphDur),punch=RM?0:Math.sin(mp*Math.PI);
     camera.position.set(camPos.x+mouse.x*14+Math.sin(t*.21)*6,camPos.y-mouse.y*10+Math.cos(t*.17)*4+par*14,camPos.z+Math.sin(t*.13)*8+punch*20);
     camera.fov=50+punch*5;vo[0]+=(tvo[0]-vo[0])*.05;vo[1]+=(tvo[1]-vo[1])*.05;
