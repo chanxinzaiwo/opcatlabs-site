@@ -249,7 +249,7 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
       <h2 class="h sp" data-t="oH">Satoshi closed a door.</h2>
       <p class="s fd" style="--d:900ms" data-t="oS">Behind it was <b>OP_CAT</b>, a Bitcoin instruction that does one thing: <b>joins two pieces of data.</b> It waited more than a decade. OP_CAT Layer brings it back on its own chain.</p>
       <div class="code fd" style="--d:1300ms"><em>"SATO"</em> + <em>"SHI"</em> <span style="color:var(--dim)">→</span> <b>"SATOSHI"</b></div><br>
-      <a class="film fd" style="--d:1500ms" href="https://opcatlabs.io/intro/"><i>▶</i><span data-t="film">Experience the story: All Chains Lead to One ↗</span></a>
+      <a class="film fd" style="--d:1500ms" href="https://opcatlabs.io/intro/"><i>▶</i><span data-t="film">Experience the story: All Chains Lead to&nbsp;One&nbsp;↗</span></a>
       <p class="m fd" style="--d:1700ms" data-t="oM">OP_CAT · 0x7e · commit 4bd188c · 2010-08-15</p>
     </div></div>
   </section>
@@ -375,10 +375,10 @@ const ZH={
   heroS:'<b>比特币矿工守护的执行层。</b>原生支持智能合约、代币与 AI 智能体，全程用 BTC 付手续费。',
   oK:'2010 · 尘封',oH:'中本聪，<br>关上了一扇门。',
   oS:'门后是一个叫 <b>OP_CAT</b> 的比特币指令，它只做一件事：<b>把两段数据拼在一起。</b>它等了十几年。OP_CAT Layer 在自己的链上把它重新启用。',
-  film:'体验完整演示：《万链归一》↗',oM:'OP_CAT · 0x7e · 代码提交 4bd188c · 2010.08.15',
+  film:'体验完整演示：《万链归一》&nbsp;↗',oM:'OP_CAT · 0x7e · 代码提交 4bd188c · 2010.08.15',
   lK:'OP_CAT Layer',lH:'拼接，<br>就能拼出<span class="o">一切。</span>',
   eK:'生态',eH:'主网上，<br>现在就能用。',eS:'钱包、跨链桥、交易所、发币平台、NFT、游戏、聊天，更多正在路上。',
-  hK:'如何开始',hH:'三步，<br>上手 OP_CAT Layer。',
+  hK:'如何开始',hH:'三步，<br>开始上手。',
   tK:'我们相信',tH:'万链归一',tS:'当比特币能验证任何证明，<b>每一条链，最终都在比特币上结算。</b>',
   m0:'机器和机器之间，用比特币付钱。',m1:'每一个证明，都由比特币验证。',m2:'每一条链，都向比特币结算。',m3:'比特币，是新的引力中心。',
   cK:'不要信任 · 去验证',cH:'在比特币上，<br>开始构建。',cS:'去主网上试试这些应用、读读开发文档，或者来 Telegram 社区和我们聊聊。',join:'加入 Telegram 社区 ↗',
@@ -417,12 +417,12 @@ $('#bLang').onclick=()=>{$$('.sec.on').forEach(s=>s.classList.add('done'));LANG=
 applyLang();
 
 /* live mainnet tip: newest block and how long ago it was found */
-const live=$('.live'),blk=live.querySelector('.blk'),dot=live.querySelector('i');let TIP=null;
+const live=$('.live'),blk=live.querySelector('.blk'),dot=live.querySelector('i');let TIP=null,RETRY=0;
 function paintTip(){if(!TIP)return;const sec=Math.max(0,Math.round(Date.now()/1000-TIP.t)),z=zh();
   const ago=sec<60?(z?sec+' 秒前':sec+'s ago'):sec<3600?(z?Math.floor(sec/60)+' 分钟前':Math.floor(sec/60)+' min ago'):(z?Math.floor(sec/3600)+' 小时前':Math.floor(sec/3600)+' h ago');
   blk.innerHTML='<span class="lp">'+(z?'主网运行中 · ':'Mainnet live · ')+'</span>'+(z?'区块 #':'Block #')+TIP.h.toLocaleString('en-US')+' · '+ago;blk.hidden=false;live.querySelector('[data-t=live]').hidden=true}
 async function pullTip(){if(document.hidden)return;try{const r=await fetch('https://mempool.opcatlabs.io/api/v1/blocks',{cache:'no-store'});if(!r.ok)return;const d=await r.json(),b=d&&d[0];
-  if(!b||!Number.isFinite(b.height)||!Number.isFinite(b.timestamp))return;if(TIP&&b.height>TIP.h){dot.classList.remove('new');void dot.offsetWidth;dot.classList.add('new')}TIP={h:b.height,t:b.timestamp};paintTip()}catch(e){}}
+  if(!b||!Number.isFinite(b.height)||!Number.isFinite(b.timestamp))return;if(TIP&&b.height>TIP.h){dot.classList.remove('new');void dot.offsetWidth;dot.classList.add('new')}TIP={h:b.height,t:b.timestamp};paintTip()}catch(e){if(!TIP&&!RETRY)RETRY=setTimeout(()=>{RETRY=0;pullTip()},8000)}}
 pullTip();setInterval(pullTip,30000);setInterval(paintTip,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullTip()});
 
 /* menu + header */
