@@ -8,18 +8,20 @@
 <meta name="description" content="Bitcoin, now programmable. OP_CAT Layer is the smart contract network secured by Bitcoin miners: native tokens, apps and AI agents, with fees paid in BTC. Mainnet is live.">
 <meta name="theme-color" content="#030205">
 <meta property="og:title" content="OP_CAT Layer · Bitcoin, now programmable">
-<meta property="og:description" content="The smart contract network secured by Bitcoin miners. Quantum-ready and built for AI agents. Mainnet is live.">
+<meta property="og:site_name" content="OP_CAT Layer">
+<meta property="og:description" content="The smart contract network secured by Bitcoin miners, with fees paid in BTC. Quantum-ready and built for AI agents. Mainnet is live.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chanxinzaiwo.github.io/opcatlabs-site/">
-<meta property="og:image" content="https://chanxinzaiwo.github.io/opcatlabs-site/og.jpg">
+<meta property="og:image" content="https://chanxinzaiwo.github.io/opcatlabs-site/og.jpg?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@op_catlayer">
 <meta name="twitter:title" content="OP_CAT Layer · Bitcoin, now programmable">
-<meta name="twitter:description" content="The smart contract network secured by Bitcoin miners. Quantum-ready and built for AI agents. Mainnet is live.">
-<meta name="twitter:image" content="https://chanxinzaiwo.github.io/opcatlabs-site/og.jpg">
-<meta name="twitter:image:alt" content="Bitcoin, now programmable. OP_CAT Layer">
-<meta property="og:image:alt" content="Bitcoin, now programmable. OP_CAT Layer">
+<meta name="twitter:description" content="The smart contract network secured by Bitcoin miners, with fees paid in BTC. Quantum-ready and built for AI agents. Mainnet is live.">
+<meta name="twitter:image" content="https://chanxinzaiwo.github.io/opcatlabs-site/og.jpg?v=2">
+<meta name="twitter:image:alt" content="OP_CAT Layer: Bitcoin, now programmable. A glowing Bitcoin symbol made of particles.">
+<meta property="og:image:alt" content="OP_CAT Layer: Bitcoin, now programmable. A glowing Bitcoin symbol made of particles.">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:locale" content="en_US">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -105,7 +107,7 @@ main{position:relative;z-index:3}
 .s b{color:var(--paper);font-weight:500}
 .m{font:400 12px var(--mono);letter-spacing:.28em;color:var(--dim);margin:22px 0 0}.m a,.nw{white-space:nowrap}
 .left{max-width:min(640px,100%)}
-.right{margin-left:auto;max-width:min(640px,100%)}
+.right{margin-left:auto;max-width:min(max(640px,40vw),720px,100%)}
 .ctr{text-align:center;margin:0 auto}.ctr .s{margin-left:auto;margin-right:auto}
 .backdrop{position:relative}
 .backdrop::before{content:"";position:absolute;inset:-14% -10%;background:radial-gradient(closest-side,rgba(3,2,5,.74),rgba(3,2,5,.28) 60%,transparent);z-index:-1;pointer-events:none}
@@ -131,7 +133,7 @@ main:focus,.sec .h[tabindex="-1"]:focus{outline:none}
 .live .blk{font-variant-numeric:tabular-nums;text-transform:none;letter-spacing:.08em;white-space:nowrap}
 .live i.new{animation:blip 1.2s ease-out}@keyframes blip{0%{transform:scale(2.6);box-shadow:0 0 22px #7CF0A0}100%{transform:none}}
 .live .ls{display:none}
-@media (max-width:480px){.live{letter-spacing:.1em}.live .lp{display:none}.live .ls{display:inline}}
+@media (max-width:480px){.live{letter-spacing:.1em;max-width:100%;box-sizing:border-box}.live i,.live::after{flex:none}.live .blk{white-space:normal;min-width:0}.live .lp{display:none}.live .ls{display:inline}}
 .live.stale i{background:var(--dim);box-shadow:none;animation:none}
 .live i{width:7px;height:7px;border-radius:50%;background:#7CF0A0;box-shadow:0 0 10px #7CF0A0;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
@@ -209,6 +211,7 @@ footer{position:relative;z-index:3;border-top:1px solid var(--line);background:l
 @media (max-width:860px){.sec{padding-top:max(12vh,96px)}.right{margin-left:0}#how .wrap{padding-top:16vh}#origin .wrap{padding-top:14vh}}
 #layer .grid{margin-top:clamp(56px,8vh,100px)}
 #ecosystem .grid{margin-top:40px}
+@media (min-width:1101px){#ecosystem{padding-top:max(11vh,96px);padding-bottom:max(9vh,72px)}#ecosystem .grid{margin-top:clamp(24px,3.5vh,36px)}#apps .app{min-height:0}#apps .app .go{padding-top:16px}}
 @media (max-width:860px){#hero{justify-content:flex-end;padding-bottom:max(10vh,70px)}}
 #start .s{max-width:28em}
 .wnote{display:none;margin:22px auto 0;font-size:13px;line-height:1.7;color:var(--mute);max-width:24em;text-wrap:balance}.wnote a{color:var(--ember);text-decoration:none;border-bottom:1px solid rgba(255,181,77,.35);white-space:nowrap}
@@ -276,11 +279,11 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
     <div class="scrollcue" data-t="scroll">SCROLL</div>
   </section>
 
-  <section class="sec" id="origin" data-shape="cat" data-vo="-.3,0" data-vom="0,.33" data-zm="2.1" data-cam="0,0,192">
+  <section class="sec" id="origin" data-shape="cat" data-vo="-.36,0" data-vom="0,.33" data-zm="2.1" data-cam="0,0,214">
     <div class="wrap"><div class="right backdrop">
       <p class="k fd" style="--d:150ms" data-t="oK">2010 · Disabled</p>
       <h2 class="h sp" data-t="oH">Satoshi closed a door.</h2>
-      <p class="s fd" style="--d:900ms" data-t="oS">Behind it was <b>OP_CAT</b>, a Bitcoin instruction that does one thing: <b>joins two pieces of data.</b> After more than a decade, it is back on OP_CAT Layer.</p>
+      <p class="s fd" style="--d:900ms" data-t="oS">Behind it was <b>OP_CAT</b>, a Bitcoin instruction that does one thing: <b>joins two pieces of data.</b> Simple as it sounds, it is a building block for on-chain contracts. After more than a decade, it is back on OP_CAT Layer.</p>
       <div class="code fd" style="--d:1300ms"><em>"SATO"</em> + <em>"SHI"</em> <span style="color:var(--dim)">→</span> <b>"SATOSHI"</b></div><br>
       <p class="m fd" style="--d:1700ms" data-t="oM">0x7e · <a href="https://github.com/bitcoin/bitcoin/commit/4bd188c4383d6e614e18f79dc337fbabe8464c82">commit 4bd188c ↗</a> · <span class="nw">2010-08-15</span></p>
     </div></div>
@@ -377,8 +380,8 @@ const ICON={
 };
 const FEATS=[
   ['code','Smart contracts','Vaults, swaps, lending and games, written as on-chain rules that run on their own.','智能合约','金库、兑换、借贷、游戏，都能写成自动执行的链上规则。'],
-  ['bridge','Native BTC bridge','Move native BTC in and out. Secured today by multi-party signing, with a path to full verification by OP_CAT.','原生 BTC 跨链桥','原生 BTC 双向转入转出。目前由多方共同签名保障，之后将升级为完全由 OP_CAT 自动验证。'],
-  ['coin','Miner-verified assets','Rules for CAT20 tokens and CAT721 NFTs are checked by miners in every transaction, with no outside bookkeeping to rely on.','矿工直接核验的资产','CAT20 代币和 CAT721 NFT 的规则，由矿工在每一笔交易里直接核验，不靠第三方后台记账。'],
+  ['bridge','Native BTC bridge','Move native BTC between Bitcoin and OP_CAT Layer. Secured today by multi-party signing, with an upgrade to OP_CAT verification planned.','原生 BTC 跨链桥','原生 BTC 在比特币和 OP_CAT Layer 之间双向转移。目前由多方共同签名保障，计划升级为由 OP_CAT 自动验证。'],
+  ['coin','Miner-verified assets','Every token (CAT20) and NFT (CAT721) transfer is checked directly by miners, with no outside bookkeeping to rely on.','矿工直接核验的资产','代币（CAT20）和 NFT（CAT721）的每一笔交易，都由矿工直接核验，不靠第三方后台记账。'],
   ['pick','Secured by Bitcoin miners','Merge-mined with Bitcoin: miners secure OP_CAT Layer with the same work they already do for Bitcoin.','比特币矿工守护','与比特币合并挖矿：矿工用挖比特币的同一份算力，同时守护 OP_CAT Layer。'],
   ['shield','Quantum-ready','OP_CAT lets scripts verify post-quantum signatures, so assets can be protected against future quantum computers.','面向未来的抗量子','OP_CAT 让脚本能验证抗量子签名，为资产提前应对未来的量子计算机做好准备。'],
   ['agent','Built for AI agents','AI agents can hold their own wallets, pay each other in BTC and call contracts without a human in the loop.','为 AI 智能体而生','AI 智能体可以自己持有钱包、用 BTC 互相付款、调用合约，无需人工介入。']
@@ -396,14 +399,14 @@ const APPS=[
 const STEPS=[
   ['Install a wallet','Add Catena Wallet to Chrome on your computer, then create or import a wallet. Only you hold your keys.',[['Get Catena Wallet ↗','https://catenawallet.xyz/']],'安装钱包','在电脑的 Chrome 里装上 Catena 钱包，创建或导入钱包。私钥只在你自己手里。',[['获取 Catena 钱包 ↗','https://catenawallet.xyz/']]],
   ['Bridge BTC','Bridge a small amount of BTC through the official bridge to use apps and pay fees. You can bridge back to Bitcoin.',[['Open the bridge ↗','https://bridge.opcatlabs.io']],'转入 BTC','通过官方跨链桥转入少量 BTC，就能体验应用、支付手续费，也能转回比特币主网。',[['打开跨链桥 ↗','https://bridge.opcatlabs.io']]],
-  ['Explore or build','Swap, collect NFTs and try live apps, or build your own on OP_CAT Layer.',[['Browse apps ↓','#ecosystem'],['Developer docs ↗','https://docs.opcatlabs.io'],['GitHub ↗','https://github.com/OPCAT-Labs']],'体验或开发','兑换代币、收藏 NFT、试试主网上的应用，或者开发你自己的应用。',[['逛逛生态应用 ↓','#ecosystem'],['开发文档 ↗','https://docs.opcatlabs.io'],['GitHub ↗','https://github.com/OPCAT-Labs']]]
+  ['Explore or build','Swap, collect NFTs and try live apps, or build your own on OP_CAT Layer.',[['Browse apps ↓','#ecosystem'],['Docs ↗','https://docs.opcatlabs.io'],['GitHub ↗','https://github.com/OPCAT-Labs']],'体验或开发','兑换代币、收藏 NFT、试试主网上的应用，或者开发你自己的应用。',[['逛逛生态应用 ↓','#ecosystem'],['开发文档 ↗','https://docs.opcatlabs.io'],['GitHub ↗','https://github.com/OPCAT-Labs']]]
 ];
 const ZH={
   nEco:'生态',nBridge:'跨链桥 ↗',nDocs:'文档 ↗',nIntro:'万链归一 ↗',docs:'开发文档 ↗',startDn:'开始上手 ↓',startS:'开始上手',skip:'跳到正文',sndL:'钢琴音效',explorer:'区块浏览器 ↗',getW:'获取 Catena 钱包 ↗',official:'官方',live:'主网已上线 · 区块浏览器',scroll:'向下滚动',
   heroH:'比特币，<br>从此<span class="o">可编程。</span>',
   heroS:'<b>比特币矿工守护的智能合约网络。</b>原生代币、应用与 AI 智能体，全程用 BTC 付手续费。',
   oK:'2010 · 尘封',oH:'中本聪，<br>关上了一扇门。',
-  oS:'门后是一个叫 <b>OP_CAT</b> 的比特币指令，它只做一件事：<b>把两段数据<span class="nw">拼在一起。</span></b>沉睡十几年后，它在 OP_CAT Layer 上重新启用。',
+  oS:'门后是一个叫 <b>OP_CAT</b> 的比特币指令，它只做一件事：<b>把两段数据<span class="nw">拼在一起。</span></b>看似简单，却是写出链上合约的基石。沉睡十几年后，它在 OP_CAT Layer 上重新启用。',
   film:'体验完整故事&nbsp;↗',oM:'0x7e · <a href="https://github.com/bitcoin/bitcoin/commit/4bd188c4383d6e614e18f79dc337fbabe8464c82">代码提交 4bd188c ↗</a> · <span class="nw">2010.08.15</span>',
   lK:'OP_CAT Layer',lH:'拼接，<br>就能拼出<span class="o">一切。</span>',
   eK:'生态',eH:'主网上，<br>现在就能用。',
@@ -447,15 +450,15 @@ applyLang();
 
 /* live mainnet tip: newest block and how long ago it was found */
 const live=$('.live'),blk=live.querySelector('.blk'),dot=live.querySelector('i');let TIP=null,RETRY=0,BUSY=false;
-function paintTip(){if(!TIP)return;const raw=Date.now()/1000-TIP.t,sec=Math.max(0,Math.round(raw)),z=zh(),st=live.querySelector('[data-t=live]');live.classList.toggle('stale',sec>1800);if(sec>1800){blk.textContent=z?'查看区块浏览器':'Open the explorer';blk.hidden=false;st.hidden=true;return}
+function paintTip(){if(!TIP)return;const raw=Date.now()/1000-TIP.t,sec=Math.max(0,Math.round(raw)),z=zh(),st=live.querySelector('[data-t=live]');live.classList.toggle('stale',sec>1800);if(sec>1800){blk.textContent=z?'主网已上线 · 查看最新区块':'Mainnet live · See latest blocks';blk.hidden=false;st.hidden=true;return}
   const ago=sec<60?(z?sec+' 秒前':sec+'s ago'):sec<3600?(z?Math.floor(sec/60)+' 分钟前':Math.floor(sec/60)+' min ago'):(z?Math.floor(sec/3600)+' 小时前':Math.floor(sec/3600)+' h ago');
   blk.innerHTML='<span class="lp">'+(z?'主网运行中 · ':'Mainnet live · ')+'</span><span class="ls">'+(z?'主网 · ':'Live · ')+'</span>'+(z?'区块 #':'Block #')+TIP.h.toLocaleString('en-US')+(raw<-120?'':' · '+ago);blk.hidden=false;st.hidden=true}
 async function getJ(path){const c=new AbortController(),tm=setTimeout(()=>c.abort(),8000);try{const r=await fetch('https://mempool.opcatlabs.io'+path,{cache:'no-store',signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(tm)}}
 async function pullTip(){if(document.hidden||BUSY)return;BUSY=true;try{const d=await getJ('/api/v1/blocks'),b=d&&d[0];
   if(!b||!Number.isFinite(b.height)||!Number.isFinite(b.timestamp))throw 0;if(TIP&&b.height<TIP.h)return;if(TIP&&b.height>TIP.h){dot.classList.remove('new');void dot.offsetWidth;dot.classList.add('new')}TIP={h:b.height,t:b.timestamp};paintTip()}catch(e){if(!TIP&&!RETRY)RETRY=setTimeout(()=>{RETRY=0;pullTip()},8000)}finally{BUSY=false}}
 /* live merge-mined hashrate, shown on the miners card */
-var HR=0,HRT=0;function paintHR(){$$('[data-hr]').forEach(a=>{if(!HR||Date.now()-HRT>=1800000){if(document.activeElement===a&&HR)a.textContent=zh()?'查看算力 ↗':'View hashrate ↗';else a.hidden=true;return}const e=HR/1e18,v=e<10?e.toFixed(1):Math.round(e);a.innerHTML=(zh()?'此刻守护算力约 <b>'+v+' EH/s</b> ↗':'Live hashpower: about <b>'+v+' EH/s</b> ↗');a.hidden=false})}
-var HRB=false;async function pullHR(){if(document.hidden||HRB)return;HRB=true;try{const d=await getJ('/api/v1/mining/hashrate/3d');if(d&&Number.isFinite(d.currentHashrate)&&d.currentHashrate>0){HR=d.currentHashrate;HRT=Date.now();paintHR()}}catch(e){}finally{HRB=false}}
+var HR=0,HRT=0;function paintHR(){$$('[data-hr]').forEach(a=>{if(!HR||Date.now()-HRT>=1800000){a.textContent=zh()?'查看守护算力 ↗':'View hashpower ↗';a.hidden=false;return}const e=HR/1e18,v=e<10?e.toFixed(1):Math.round(e);a.innerHTML=(zh()?'此刻守护算力约 <b>'+v+' EH/s</b> ↗':'Live hashpower: about <b>'+v+' EH/s</b> ↗');a.hidden=false})}
+var HRB=false;async function pullHR(){if(document.hidden||HRB)return;HRB=true;try{const d=await getJ('/api/v1/mining/hashrate/3d');if(d&&Number.isFinite(d.currentHashrate)&&d.currentHashrate>0){HR=d.currentHashrate;HRT=Date.now()}}catch(e){}finally{HRB=false;paintHR()}}
 pullHR();setInterval(pullHR,600000);setInterval(paintHR,60000);
 pullTip();setInterval(pullTip,30000);setInterval(paintTip,1000);document.addEventListener('visibilitychange',()=>{if(document.hidden)return;pullTip();if(Date.now()-HRT>600000)pullHR()});
 
@@ -465,7 +468,7 @@ const behind=()=>[$('.skip'),$('main'),$('footer'),$('#dots')].filter(Boolean);
 function setMenu(v,to){if(menu.hidden===!v)return;menu.hidden=!v;document.body.style.overflow=v?'hidden':'';mb.setAttribute('aria-expanded',v);mb.textContent=v?'✕':'☰';behind().forEach(el=>{if(v)el.setAttribute('inert','');else el.removeAttribute('inert')});
   if(v){const f=menu.querySelector('a');f&&f.focus({preventScroll:true})}else if(to){to.setAttribute('tabindex','-1');to.focus({preventScroll:true})}else mb.focus({preventScroll:true})}
 mb.onclick=()=>setMenu(menu.hidden);menu.addEventListener('click',e=>{const a=e.target.closest('a');if(a||e.target===menu){const h=a&&a.getAttribute('href');setMenu(false,h&&h[0]==='#'?$(h):null)}});
-addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+addEventListener('keydown',e=>{if(menu.hidden)return;if(e.key==='Escape'){setMenu(false);return}if(e.key!=='Tab')return;const it=$$('#hd a[href],#hd button,#menu a[href],#menu button').filter(el=>!el.disabled&&el.getClientRects().length&&getComputedStyle(el).visibility==='visible');if(!it.length)return;const f=it[0],l=it[it.length-1],ae=document.activeElement;if(!it.includes(ae)||ae===(e.shiftKey?f:l)){e.preventDefault();(e.shiftKey?l:f).focus()}});
 addEventListener('focusin',e=>{const sc=e.target.closest&&e.target.closest('.sec');if(sc)sc.classList.add('done')});
 $('#hd').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||menu.hidden||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const h=a.getAttribute('href');setMenu(false,h&&h[0]==='#'?$(h):null)});
 {const mq=matchMedia('(max-width:860px)'),onMq=e=>{if(!e.matches&&!menu.hidden){setMenu(false);$('#hd .logo').focus({preventScroll:true})}};if(mq.addEventListener)mq.addEventListener('change',onMq);else mq.addListener(onMq)}
@@ -636,7 +639,7 @@ function startGL(){
     if(now>2500&&qual>0&&raw<250){fpsAcc+=raw;if(++fpsN>=90){const avg=fpsAcc/fpsN;fpsN=0;fpsAcc=0;if(avg>40){qual--;if(qual===1){if(after)after.enabled=false;renderer.setPixelRatio(1);mat.uniforms.uPix.value=1}else if(film)film.enabled=false;sizeAll()}}}
     const dy=scrollY-lastSY;lastSY=scrollY;sv+=(Math.max(-60,Math.min(60,dy))-sv)*.1;
     mat.uniforms.uTime.value=t;mouse.push*=.96;mat.uniforms.uPush.value+=((RM?0:Math.min(1,mouse.push))-mat.uniforms.uPush.value)*.08;mat.uniforms.uMouse.value.set(mouse.x*2,-mouse.y*2);
-    if(hole){const u=hole.uniforms;u.uS.value+=((RM?0:Math.min(1,mouse.push*1.2))-u.uS.value)*.12;u.uC.value.set(mouse.x+.5,.5-mouse.y);u.uA.value=innerWidth/innerHeight;u.uT.value=t}
+    if(hole){const u=hole.uniforms;u.uS.value+=((RM?0:Math.min(1,mouse.push*1.2))-u.uS.value)*.12;hole.enabled=u.uS.value>=.002;u.uC.value.set(mouse.x+.5,.5-mouse.y);u.uA.value=innerWidth/innerHeight;u.uT.value=t}
     mat.uniforms.uT.value=Math.min(1,(now-morphT0)/morphDur);
     pts.rotation.y+=dt*(SPIN[shape]||0)*(RM?.2:1)+(RM?0:sv*.0006);
     const TX={vortex:-1.0,orbit:.12,knot:.25,steps:.38}[shape]||0;pts.rotation.x+=(TX-pts.rotation.x)*.03;
