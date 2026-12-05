@@ -455,7 +455,7 @@ async function pullTip(){if(document.hidden||BUSY)return;BUSY=true;try{const d=a
 var HR=0,HRT=0;function paintHR(){$$('[data-hr]').forEach(a=>{if(!HR||Date.now()-HRT>=1800000){a.hidden=true;return}const v=Math.round(HR/1e18);a.innerHTML=(zh()?'此刻守护算力约 <b>'+v+' EH/s</b> ↗':'Live hashpower: about <b>'+v+' EH/s</b> ↗');a.hidden=false})}
 var HRB=false;async function pullHR(){if(document.hidden||HRB)return;HRB=true;try{const d=await getJ('/api/v1/mining/hashrate/3d');if(d&&Number.isFinite(d.currentHashrate)&&d.currentHashrate>0){HR=d.currentHashrate;HRT=Date.now();paintHR()}}catch(e){}finally{HRB=false}}
 pullHR();setInterval(pullHR,600000);setInterval(paintHR,60000);
-pullTip();setInterval(pullTip,30000);setInterval(paintTip,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullTip()});
+pullTip();setInterval(pullTip,30000);setInterval(paintTip,1000);document.addEventListener('visibilitychange',()=>{if(document.hidden)return;pullTip();if(Date.now()-HRT>600000)pullHR()});
 
 /* menu + header */
 const menu=$('#menu'),mb=$('#menuB');
