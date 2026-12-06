@@ -390,13 +390,12 @@ const FEATS=[
   ['agent','Built for AI agents','AI agents can hold their own wallets, pay each other in BTC and call contracts without a human in the loop.','为 AI 智能体而生','AI 智能体可以自己持有钱包、用 BTC 互相付款、调用合约，无需人工介入。']
 ];
 const APPS=[
-  ['Catena Wallet','catena','C','Wallet','钱包','https://catenawallet.xyz/','Desktop Chrome extension for managing your OP_CAT Layer assets.','电脑版 Chrome 插件钱包，管理你在 OP_CAT Layer 上的资产。'],
-  ['OP_CAT Layer Bridge','bridge','B','Bridge','跨链桥','https://bridge.opcatlabs.io','Move native BTC both ways between Bitcoin and OP_CAT Layer.','在比特币与 OP_CAT Layer 之间双向转移原生 BTC。'],
-  ['SatSwap','satswap','S','Exchange','交易所','https://satswap.app','Swap between BTC and CAT20 tokens. Provide liquidity to earn fees in BTC.','BTC 与 CAT20 代币互相兑换。提供流动性可以赚取 BTC 手续费。'],
-  ['CatGo','catgo','G','Launchpad','发行平台','https://catgo.app','Launch a token in one click, with automatic pricing and instant trading.','一键发行代币，自动定价，发完马上能交易。'],
-  ['Ordbit','','O','NFT','NFT','https://ordbit.io/launchpad/cat721-opcat','Launch and trade CAT721 NFTs, Ordinals and Runes.','发行与交易 CAT721 NFT、Ordinals 和 Runes。'],
+  ['Catena Wallet','catena','C','Wallet','钱包','https://catenawallet.xyz/','Desktop Chrome extension for managing your OP_CAT Layer assets.','电脑版 Chrome 插件钱包，管理你在 OP_CAT Layer 上的资产。',1],
+  ['OP_CAT Layer Bridge','bridge','B','Bridge','跨链桥','https://bridge.opcatlabs.io','Move native BTC both ways between Bitcoin and OP_CAT Layer.','在比特币与 OP_CAT Layer 之间双向转移原生 BTC。',1],
+  ['SatSwap','satswap','S','Exchange','交易所','https://satswap.app','Swap between BTC and CAT20 tokens. Provide liquidity to earn fees in BTC.','BTC 与 CAT20 代币互相兑换。提供流动性可以赚取 BTC 手续费。',1],
+  ['CatGo','catgo','G','Launchpad','发行平台','https://catgo.app','Launch a token in one click, with automatic pricing and instant trading.','一键发行代币，自动定价，发完马上能交易。',1],
   ['Catmint','catmint','M','NFT','NFT','https://catmint.market/','Mint, collect and trade Bitcoin-native CAT721 NFTs.','铸造、收藏、交易比特币原生的 CAT721 NFT。'],
-  ['DungeonSaga','','D','Game','游戏','https://dungeonsaga.wtf/','Forge unique on-chain NFT heroes and send them into battle.','合成独一无二的链上 NFT 英雄，带它们出征。'],
+  ['DungeonSaga','dungeonsaga','D','Game','游戏','https://dungeonsaga.wtf/','Forge unique on-chain NFT heroes and send them into battle.','合成独一无二的链上 NFT 英雄，带它们出征。'],
   ['ClawChat','clawchat','W','Social','社交','https://clawchats.app/','Encrypted chat and social feeds, with on-chain identity and community rewards.','加密聊天与社交动态，支持链上身份和社区奖励。']
 ];
 const STEPS=[
@@ -434,7 +433,7 @@ function splitEl(el){const cl=el.cloneNode(true);cl.querySelectorAll('br').forEa
 function render(){
   const z=zh();
   $('#feats').innerHTML=FEATS.map((f,i)=>`<div class="card fd" style="--d:${300+i*110}ms"><span class="num">0${i+1}</span><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[f[0]]}</svg></div><h3>${z?f[3]:f[1]}</h3><p>${z?f[4]:f[2]}</p>${f[0]==='pick'?'<a class="stat" data-hr hidden href="https://mempool.opcatlabs.io/mining"></a>':''}</div>`).join('');
-  $('#apps').innerHTML=APPS.map((a,i)=>`<a class="card app fd${i<2?' offi':''}" style="--d:${300+i*80}ms" href="${a[5]}" target="_blank" rel="noopener"><div class="top">${a[1]?`<img class="ai" src="apps/${a[1]}.png" alt="" width="42" height="42" loading="lazy">`:`<span class="mono" aria-hidden="true">${a[2]}</span>`}<span class="tag">${z?a[4]:a[3]}</span>${i<2?`<span class="tag off">${z?'官方':'Official'}</span>`:''}</div><h3>${a[0]}</h3><p>${z?a[7]:a[6]}</p><span class="go">${a[5].replace(/^https:\/\//,'').replace(/\/$/,'').split('/')[0]}</span></a>`).join('');
+  $('#apps').innerHTML=APPS.map((a,i)=>`<a class="card app fd${a[8]?' offi':''}" style="--d:${300+i*80}ms" href="${a[5]}" target="_blank" rel="noopener"><div class="top">${a[1]?`<img class="ai" src="apps/${a[1]}.png" alt="" width="42" height="42" loading="lazy">`:`<span class="mono" aria-hidden="true">${a[2]}</span>`}<span class="tag">${z?a[4]:a[3]}</span>${a[8]?`<span class="tag off">${z?'官方':'Official'}</span>`:''}</div><h3>${a[0]}</h3><p>${z?a[7]:a[6]}</p><span class="go">${a[5].replace(/^https:\/\//,'').replace(/\/$/,'').split('/')[0]}</span></a>`).join('');
   $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="step fd" style="--d:${200+i*150}ms"><div class="dot">0${i+1}</div><h3>${z?s[3]:s[0]}</h3><p>${z?s[4]:s[1]}</p><div class="slinks">${(z?s[5]:s[2]).map(l=>`<a href="${l[1]}">${l[0]}</a>`).join('')}</div></div>`).join('');
   $('#fApps').innerHTML=APPS.map(a=>`<li><a class="lnk" href="${a[5]}">${a[0]}</a></li>`).join('');
   $$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
