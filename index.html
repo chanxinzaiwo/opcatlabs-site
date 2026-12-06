@@ -83,15 +83,15 @@ header nav a.cur{color:var(--ember)}
 .tools .btn.sm{transition:opacity .35s,visibility .35s}#hd.quiet .tools .btn.sm{opacity:0;visibility:hidden}#hd.quiet .tools .btn.sm:focus-visible{opacity:1;visibility:visible}.tools .btn.sm{margin-right:6px}
 #menuB{display:none}
 #menu{position:fixed;inset:0;z-index:19;background:rgba(3,2,5,.94);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 var(--pad)}
-html.menu-open{overflow:hidden}html.menu-open #hd .tools .btn.sm{visibility:hidden}#menu a.cur{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}#menu{overscroll-behavior:contain;overflow-y:auto;padding-top:calc(76px + env(safe-area-inset-top,0px));padding-bottom:28px;box-sizing:border-box;justify-content:flex-start}#menu>:first-child{margin-top:auto}#menu>:last-child{margin-bottom:auto}
+html.menu-open{overflow:hidden}html.menu-open #hd .tools .btn.sm{visibility:hidden}#menu a.cur{color:var(--btc);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}#menu{overscroll-behavior:contain;overflow-y:auto;padding-top:calc(76px + env(safe-area-inset-top,0px));padding-bottom:28px;box-sizing:border-box;justify-content:flex-start}#menu>:first-child{margin-top:auto}#menu>:last-child{margin-bottom:auto}
 #menu[hidden]{display:none}
 #menu a{font:900 clamp(30px,9vw,44px)/1.35 var(--serif);text-decoration:none;color:var(--paper)}
 #menu .msoc{display:flex;gap:22px;margin:26px 0 0}#menu .msoc a{font:400 13px var(--mono);letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
 #menu a small{display:block;font:400 12px var(--mono);letter-spacing:.3em;color:var(--btc);margin-top:22px}
 @media (max-width:860px){header nav{display:none}#menuB{display:inline-block;margin-left:4px}#hd .logo{flex:0 1 126px;min-width:0}#hd .logo img{width:100%;height:auto;max-width:126px}.tools .btn.sm{padding:8px 13px;font-size:12px}header{gap:12px}}
 @media (max-width:860px){#bSnd{display:none}.logo img{height:15px}}
-@media (max-width:340px){.tools .btn.sm{display:none}}
-@media (pointer:coarse){.ib{height:40px;min-width:40px}.fgrid .lnk{display:inline-block;padding:6px 0}.fgrid ul{gap:4px}.m a,.card .stat,.wnote a{display:inline-block;padding-block:8px;margin-block:-8px}}
+@media (max-width:340px){#hd .tools .btn.sm{display:none}}
+@media (pointer:coarse){.ib{height:40px;min-width:40px}.tools .btn.sm{min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center}#menu .msoc a{padding:12px 4px;margin:-12px -4px}.fgrid .lnk{display:inline-block;padding:6px 0}.fgrid ul{gap:4px}.m a,.card .stat,.wnote a{display:inline-block;padding-block:8px;margin-block:-8px}}
 #menu .msnd{font:400 13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin-top:18px;align-self:flex-start;cursor:pointer}#menu .msnd.act{color:var(--ember);border-color:rgba(247,147,26,.6)}
 
 /* sections */
@@ -100,6 +100,7 @@ main{position:relative;z-index:3}
 .wrap{width:100%;max-width:1240px;margin:0 auto;position:relative}
 .k{font:400 clamp(11px,.9vw,13px) var(--mono);letter-spacing:.42em;color:var(--btc);text-transform:uppercase;margin:0 0 22px;text-shadow:0 1px 12px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9)}
 #layer .k,#ecosystem .k,#thesis .k{display:inline-block;padding:5px 8px 5px 13px;border-radius:999px;background:rgba(3,2,5,.62);backdrop-filter:blur(4px)}
+@media (max-width:380px){html[lang=en] #hero .h{font-size:min(38px,calc((100vw - 2 * var(--pad)) / 8.4))}}
 .h{font-family:var(--serif);font-weight:900;font-size:clamp(38px,5.6vw,96px);line-height:1.08;letter-spacing:.005em;margin:0;text-wrap:balance;text-shadow:0 2px 40px rgba(0,0,0,.95),0 0 90px rgba(0,0,0,.6)}
 .h .o{color:var(--btc)}
 .xl{font-size:clamp(52px,8.6vw,156px);line-height:1;background:linear-gradient(180deg,#FFF6E6 15%,#F7931A 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 50px rgba(247,147,26,.3));text-shadow:none}
@@ -117,10 +118,10 @@ main{position:relative;z-index:3}
 /* reveal */
 .w{display:inline-block;white-space:nowrap}
 .ch{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(6px)}
-.on .ch{animation:chIn .8s cubic-bezier(.16,.8,.2,1) forwards;animation-delay:calc(min(var(--j) * 22ms, 700ms) + var(--d,0ms))}
+.on .ch{animation:chIn .65s cubic-bezier(.16,.8,.2,1) forwards;animation-delay:calc(min(var(--j) * 14ms, 420ms) + var(--d,0ms))}
 #hero.on .ch{animation-duration:.45s;animation-delay:min(var(--j) * 10ms, 180ms)}#hero .fd{transition-duration:.5s;transition-delay:calc(var(--d,500ms) * .12)}
 @keyframes chIn{to{opacity:1;transform:none;filter:none}}
-.fd{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,.8,.2,1);transition-delay:calc(var(--d,500ms) * .32)}
+.fd{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,.8,.2,1);transition-delay:calc(var(--d,500ms) * .32 + 220ms)}
 .on .fd{opacity:1;transform:none}
 .done .ch,.done .fd{opacity:1;transform:none;filter:none;animation:none;transition:none}
 main:focus,.sec .h[tabindex="-1"]:focus{outline:none}
@@ -134,7 +135,7 @@ main:focus,.sec .h[tabindex="-1"]:focus{outline:none}
 .live::after{content:"↗";color:var(--btc);margin-left:2px;transition:transform .25s}
 .live:hover{border-color:rgba(247,147,26,.7);background:rgba(247,147,26,.14)}.live:hover::after{transform:translate(2px,-2px)}
 .live .blk{font-variant-numeric:tabular-nums;text-transform:none;letter-spacing:.08em;white-space:nowrap}
-.live i.new{animation:blip 1.2s ease-out}@keyframes blip{0%{transform:scale(2.6);box-shadow:0 0 22px #7CF0A0}100%{transform:none}}
+.live i.new{animation:blip 1.2s ease-out,pulse 2s ease-in-out 1.2s infinite}@keyframes blip{0%{transform:scale(2.6);box-shadow:0 0 22px #7CF0A0}100%{transform:none}}
 .live .ls{display:none}
 @media (max-width:480px){.live{letter-spacing:.1em;max-width:100%;box-sizing:border-box}.live .blk{letter-spacing:.02em}}@media (max-width:380px){.live{letter-spacing:.04em;font-size:11px;gap:8px;padding:7px 12px 7px 10px}}@media (max-width:480px){.live i,.live::after{flex:none}.live .blk{white-space:normal;min-width:0}.live .lp{display:none}.live .ls{display:inline}}
 .live.stale i{background:var(--dim);box-shadow:none;animation:none}
@@ -168,8 +169,8 @@ main:focus,.sec .h[tabindex="-1"]:focus{outline:none}
 .s,.step p{text-wrap:pretty}
 .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(247,147,26,.09);border:1px solid rgba(247,147,26,.28);color:var(--btc)}
 .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.m a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(246,239,226,.25)}.m a:hover{color:var(--ember)}
-.card .stat:not([hidden]){display:inline-block}.card .stat{margin-top:14px;font:400 12px var(--mono);letter-spacing:.06em;color:var(--ember);text-decoration:none;border-bottom:1px solid rgba(255,181,77,.35)}.card .stat b{font-weight:700}.card .stat:hover{color:var(--paper)}
+.m a{color:inherit;text-decoration:underline;text-decoration-color:rgba(246,239,226,.3);text-decoration-thickness:1px;text-underline-offset:4px}.m a:hover{color:var(--ember)}
+.card .stat:not([hidden]){display:inline-block}.card .stat{margin-top:14px;font:400 12px var(--mono);letter-spacing:.06em;color:var(--ember);text-decoration:underline;text-decoration-color:rgba(255,181,77,.4);text-decoration-thickness:1px;text-underline-offset:4px}.card .stat b{font-weight:700}.card .stat:hover{color:var(--paper)}
 .card .num{position:absolute;right:20px;top:18px;font:400 11px var(--mono);letter-spacing:.25em;color:var(--dim)}
 .app{display:flex;flex-direction:column;min-height:200px}
 .app .top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}.app .top .ai,.app .top .mono{flex:none}
@@ -186,14 +187,14 @@ main:focus,.sec .h[tabindex="-1"]:focus{outline:none}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;position:relative}
-.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:linear-gradient(90deg,transparent,rgba(247,147,26,.6) 15%,rgba(247,147,26,.6) 85%,transparent)}
+.step:not(:last-child)::after{content:"";position:absolute;left:54px;right:0;top:27px;height:1px;background:rgba(247,147,26,.55)}
 .step{padding:0 28px 0 0;position:relative;display:flex;flex-direction:column}.step .slinks{margin-top:auto;padding-top:16px}
 .step .dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 16px var(--mono);color:var(--btc);background:var(--void);border:1px solid rgba(247,147,26,.6);box-shadow:0 0 30px rgba(247,147,26,.35),inset 0 0 18px rgba(247,147,26,.2);position:relative}
 .step h3{font:500 24px/1.3 var(--sans);margin:28px 0 12px}
 .step p{font-size:15.5px;line-height:1.7;color:var(--mute);margin:0;max-width:24em}
 .step h3,.step p{text-shadow:0 1px 16px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.7)}
 .slinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.step a{display:inline-flex;align-items:center;min-height:38px;box-sizing:border-box;font:500 14px var(--sans);letter-spacing:.01em;color:var(--ember);text-decoration:none;border:1px solid rgba(255,181,77,.45);border-radius:999px;padding:9px 16px;transition:border-color .25s,background .25s,color .25s}.step a:hover{border-color:rgba(255,181,77,.8);background:rgba(247,147,26,.1);color:var(--paper)}.step a:first-child{background:rgba(247,147,26,.12);border-color:rgba(255,181,77,.6)}
-@media (max-width:800px){.steps{grid-template-columns:1fr;gap:44px}.steps::before{left:22px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(transparent,rgba(247,147,26,.6) 10%,rgba(247,147,26,.6) 90%,transparent)}.step{padding:0 0 0 62px}.step .dot{position:absolute;left:0;top:0;width:44px;height:44px;font-size:14px}.step h3{margin-top:10px}}
+@media (max-width:800px){.steps{grid-template-columns:1fr;gap:44px}.step:not(:last-child)::after{left:22px;right:auto;top:44px;bottom:-44px;width:1px;height:auto}.step{padding:0 0 0 62px}.step .dot{position:absolute;left:0;top:0;width:44px;height:44px;font-size:14px}.step h3{margin-top:10px}}
 
 /* thesis */
 .mont{list-style:none;padding:0;margin:44px 0 0;display:grid;gap:10px}
@@ -213,7 +214,7 @@ footer{position:relative;z-index:3;border-top:1px solid var(--line);background:l
 .fgrid p{font-size:14px;line-height:1.7;color:var(--mute);margin:18px 0 0;max-width:24em}
 .fbot{max-width:1240px;margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 12px var(--mono);letter-spacing:.12em;color:var(--dim)}
 @media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
-@media (max-width:860px){.sec{padding-top:max(12vh,96px)}.right{margin-left:0}#how .wrap{padding-top:16vh}#origin .wrap{padding-top:14vh}}
+@media (max-width:860px){.sec{padding-top:max(12vh,96px);padding-bottom:max(8vh,64px)}.right{margin-left:0}#how .wrap{padding-top:16vh}#origin .wrap{padding-top:14vh}}
 #layer .grid{margin-top:clamp(56px,8vh,100px)}
 #ecosystem .grid{margin-top:40px}
 /* an incomplete last row of apps sits centred */
@@ -222,7 +223,7 @@ footer{position:relative;z-index:3;border-top:1px solid var(--line);background:l
 @media (min-width:1101px){#ecosystem{padding-top:max(11vh,96px);padding-bottom:max(9vh,72px)}#ecosystem .grid{margin-top:clamp(24px,3.5vh,36px)}#apps .app{min-height:0}#apps .app .go{padding-top:16px}}
 @media (max-width:860px){#hero{justify-content:flex-end;padding-bottom:max(10vh,70px)}}
 #start .s{max-width:28em}
-.wnote{display:none;margin:22px auto 0;font-size:13px;line-height:1.7;color:var(--paper);opacity:.82;padding:8px 14px;border-radius:12px;background:rgba(3,2,5,.6);box-sizing:border-box;max-width:24em;text-wrap:balance}.wnote a{color:var(--ember);text-decoration:none;border-bottom:1px solid rgba(255,181,77,.35);white-space:nowrap}
+.wnote{display:none;margin:22px auto 0;font-size:13px;line-height:1.7;color:var(--paper);opacity:.82;padding:8px 14px;border-radius:12px;background:rgba(3,2,5,.6);box-sizing:border-box;max-width:24em;text-wrap:balance}.wnote a{color:var(--ember);text-decoration:underline;text-decoration-color:rgba(255,181,77,.4);text-underline-offset:4px;white-space:nowrap}
 @media (max-width:860px),(hover:none) and (pointer:coarse){.wnote{display:block}}
 
 @media (max-width:860px){.card{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,rgba(14,10,6,.8),rgba(6,4,3,.72))}}
@@ -236,7 +237,7 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
 .skip{position:fixed;left:16px;top:-60px;z-index:30;background:var(--btc);color:#1a0d00;padding:10px 16px;border-radius:999px;font:500 14px var(--sans);text-decoration:none;transition:top .2s}.skip:focus{top:12px}
 @media (max-width:600px){.grid{gap:10px}.card{padding:18px 18px 16px}.card h3{font-size:18px;margin:12px 0 6px}.app{min-height:0}.app h3{margin-top:14px}.app .go{padding-top:12px}.ai,.mono{width:36px;height:36px}}
 @media (max-width:600px){
-#start .cta{gap:10px}#start .cta .btn{padding:13px 18px;font-size:14px}#start .cta .btn:first-child{flex:0 0 100%;box-sizing:border-box;max-width:340px;justify-content:center}
+#start .cta{gap:10px}#start .cta .btn{padding:13px 18px;font-size:14px}#start .cta .btn{flex:0 0 100%;box-sizing:border-box;max-width:340px;justify-content:center}
 .m{letter-spacing:.08em}
 #feats .card{display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center;padding:14px 16px}
 #feats .card .ico{width:34px;height:34px}#feats .card h3{margin:0;padding-right:28px}
@@ -267,7 +268,7 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
 </header>
 <nav id="dots" aria-label="Sections"></nav>
 <div id="menu" hidden>
-  <a href="#how" style="color:var(--btc)" data-t="startS">Get started</a>
+  <a href="#how" data-t="startS">Get started</a>
   <a href="#ecosystem" data-t="nEco">Ecosystem</a>
   <a href="https://bridge.opcatlabs.io" data-t="nBridge">Bridge ↗</a>
   <a href="https://docs.opcatlabs.io" data-t="nDocs">Docs ↗</a>
@@ -345,8 +346,8 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
   <section class="sec" id="start" data-shape="end" data-vo="0,0" data-vom="0,0" data-zm="1.7" data-cam="0,0,215">
     <div class="wrap ctr backdrop" style="max-width:860px">
       <h2 class="h sp" data-t="cH">Use it today.<br>Build on Bitcoin.</h2>
-      <div class="cta fd" style="--d:1100ms"><a class="btn" href="https://catenawallet.xyz/" data-t="getW">Get Catena Wallet ↗</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Developer Docs ↗</a><a class="btn ghost" href="https://t.me/opcat_layer" data-t="join">Join Telegram ↗</a></div>
-      <p class="wnote fd" style="--d:1300ms" data-t="cN">Catena Wallet runs in desktop Chrome.<br>On mobile, try the docs or Telegram.</p>
+      <div class="cta fd" style="--d:1100ms"><a class="btn" href="https://catenawallet.xyz/" data-t="getW">Install Catena Wallet ↗</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Developer Docs ↗</a><a class="btn ghost" href="https://t.me/opcat_layer" data-t="join">Join Telegram ↗</a></div>
+      <p class="wnote fd" style="--d:1300ms" data-t="cN">Catena Wallet runs in desktop Chrome.<br>On mobile, join Telegram or read the docs.</p>
     </div>
   </section>
 </main>
@@ -388,7 +389,7 @@ const ICON={
   agent:'<rect x="7" y="10" width="18" height="14" rx="4"/><path d="M16 10V6M13 17h.01M19 17h.01M12 21h8M4 16v3M28 16v3"/><circle cx="16" cy="5" r="1.4"/>'
 };
 const FEATS=[
-  ['code','Smart contracts','Vaults, swaps, lending and games that run on-chain by themselves.','智能合约','金库、兑换、借贷、游戏，都能在链上自动运行。'],
+  ['code','Smart contracts','Vaults, swaps, lending and games that run on-chain automatically.','智能合约','金库、兑换、借贷、游戏，都能在链上自动运行。'],
   ['bridge','Native BTC bridge','Move native BTC between Bitcoin and OP_CAT Layer. Secured today by multi-party signing, with an upgrade to OP_CAT verification planned.','原生 BTC 跨链桥','原生 BTC 在比特币和 OP_CAT Layer 之间双向转移。目前由多方共同签名保障，计划升级为由 OP_CAT 自动验证。'],
   ['coin','Miner-verified assets','Every token (CAT20) and NFT (CAT721) transfer is checked directly by miners, with no third-party ledger.','矿工直接核验的资产','代币（CAT20）和 NFT（CAT721）的每一笔交易，都由矿工直接核验，不靠第三方记账。'],
   ['pick','Secured by Bitcoin miners','Merge-mined with Bitcoin: the same miner work that secures Bitcoin also secures OP_CAT Layer.','比特币矿工守护','与比特币合并挖矿：矿工用挖比特币的同一份算力，同时守护 OP_CAT Layer。'],
@@ -399,18 +400,18 @@ const APPS=[
   ['Catena Wallet','catena','C','Wallet','钱包','https://catenawallet.xyz/','Desktop Chrome extension for managing your OP_CAT Layer assets.','电脑版 Chrome 插件钱包，管理你在 OP_CAT Layer 上的资产。',1],
   ['OP_CAT Layer Bridge','bridge','B','Bridge','跨链桥','https://bridge.opcatlabs.io','Move native BTC both ways between Bitcoin and OP_CAT Layer.','在比特币与 OP_CAT Layer 之间双向转移原生 BTC。',1],
   ['SatSwap','satswap','S','Exchange','交易所','https://satswap.app','Swap between BTC and CAT20 tokens. Provide liquidity to earn fees in BTC.','BTC 与 CAT20 代币互相兑换。提供流动性可以赚取 BTC 手续费。',1],
-  ['CatGo','catgo','G','Launchpad','发行平台','https://catgo.app','Launch a token in one click, with automatic pricing and instant trading.','一键发行代币，自动定价，发完马上能交易。',1],
+  ['CatGo','catgo','G','Launchpad','发行平台','https://catgo.app','Launch a token in one click, with automatic pricing and instant trading.','一键发币，自动定价，即刻交易。',1],
   ['Catmint','catmint','M','NFT','NFT','https://catmint.market/','Mint, collect and trade Bitcoin-native CAT721 NFTs.','铸造、收藏、交易比特币原生的 CAT721 NFT。'],
-  ['DungeonSaga','dungeonsaga','D','Game','游戏','https://dungeonsaga.wtf/','Forge unique on-chain NFT heroes and send them into battle.','合成独一无二的链上 NFT 英雄，带它们出征。'],
+  ['DungeonSaga','dungeonsaga','D','Game','游戏','https://dungeonsaga.wtf/','Forge unique on-chain NFT heroes and send them into battle.','合成独一无二的链上 NFT 英雄，组队出征。'],
   ['ClawChat','clawchat','W','Social','社交','https://clawchats.app/','Encrypted chat and social feeds, with on-chain identity and community rewards.','加密聊天与社交动态，支持链上身份和社区奖励。']
 ];
 const STEPS=[
-  ['Install a wallet','Add Catena Wallet to desktop Chrome, then create a new wallet or import yours. Only you hold your keys.',[['Get Catena Wallet ↗','https://catenawallet.xyz/']],'安装钱包','在电脑版 Chrome 装上 Catena 钱包，新建或导入都行。私钥只在你自己手里。',[['获取 Catena 钱包 ↗','https://catenawallet.xyz/']]],
+  ['Install a wallet','Add Catena Wallet to desktop Chrome, then create a new wallet or import yours. Only you hold your keys.',[['Install Catena Wallet ↗','https://catenawallet.xyz/']],'安装钱包','在电脑版 Chrome 装上 Catena 钱包，新建或导入都行。私钥只在你自己手里。',[['安装 Catena 钱包 ↗','https://catenawallet.xyz/']]],
   ['Bridge BTC','Move a small amount of BTC over the official bridge to use apps and pay fees. You can move it back to Bitcoin too.',[['Open the bridge ↗','https://bridge.opcatlabs.io']],'转入 BTC','通过官方跨链桥转入少量 BTC，用来体验应用、支付手续费，也可以转回比特币主网。',[['打开跨链桥 ↗','https://bridge.opcatlabs.io']]],
-  ['Explore or build','Swap tokens, collect NFTs and try live apps, or build your own.',[['Browse apps ↓','#ecosystem'],['Docs ↗','https://docs.opcatlabs.io']],'体验或开发','兑换代币、收藏 NFT、试试主网上的应用，或者动手开发自己的。',[['逛逛应用 ↓','#ecosystem'],['开发文档 ↗','https://docs.opcatlabs.io']]]
+  ['Explore or build','Swap tokens, collect NFTs and try live apps, or build your own.',[['Browse apps ↓','#ecosystem'],['Docs ↗','https://docs.opcatlabs.io']],'体验或开发','兑换代币、收藏 NFT、试试主网上的应用，或者动手开发自己的。',[['探索应用 ↓','#ecosystem'],['开发文档 ↗','https://docs.opcatlabs.io']]]
 ];
 const ZH={
-  nEco:'生态',nBridge:'跨链桥 ↗',nDocs:'文档 ↗',nIntro:'万链归一 ↗',docs:'开发文档 ↗',startDn:'开始上手 ↓',startS:'开始上手',skip:'跳到正文',sndL:'钢琴音效',explorer:'区块浏览器 ↗',getW:'获取 Catena 钱包 ↗',official:'官方',live:'主网已上线 · 区块浏览器',scroll:'向下滚动',
+  nEco:'生态',nBridge:'跨链桥 ↗',nDocs:'文档 ↗',nIntro:'万链归一 ↗',docs:'开发文档 ↗',startDn:'开始上手 ↓',startS:'开始上手',skip:'跳到正文',sndL:'钢琴音效',explorer:'区块浏览器 ↗',getW:'安装 Catena 钱包 ↗',official:'官方',live:'主网已上线 · 区块浏览器',scroll:'向下滚动',
   heroH:'比特币，<br>从此<span class="o">可编程。</span>',
   heroS:'<b>比特币矿工守护的智能合约网络。</b>原生代币、应用与 AI 智能体，全程用 BTC 付手续费。',
   oK:'2010 · 尘封',oH:'中本聪，<br>关上了一扇门。',
@@ -421,12 +422,13 @@ const ZH={
   hK:'如何开始',hH:'三步，<br>开始上手。',
   tK:'我们相信',tH:'万链归一',
   m0:'机器和机器之间，用比特币付钱。',m1:'每一个证明，都由比特币验证。',m2:'每一条链，都向比特币结算。',m3:'比特币，是新的引力中心。',
-  cH:'今天就用，<br>在比特币上构建。',cN:'Catena 钱包需在电脑版 Chrome 安装。<br>手机上可以先看开发文档，或加入 Telegram。',join:'加入 Telegram ↗',
-  fTag:'比特币矿工守护的智能合约网络：面向未来的抗量子，为 AI 智能体而生。',
+  cH:'今天就用，<br>在比特币上构建。',cN:'Catena 钱包需在电脑版 Chrome 安装。<br>手机上可以先加入 Telegram，或看开发文档。',join:'加入 Telegram ↗',
+  fTag:'比特币矿工守护的智能合约网络。面向未来的抗量子，为 AI 智能体而生。',
   fRes:'资源',fIntro:'万链归一',fDocs:'开发文档',fExp:'区块浏览器',fTest:'测试网浏览器',fCom:'社区',fBlog:'博客',fBot:'构建比特币的未来。'
 };
 let LANG='en';
-{let q=null,sv=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}try{sv=localStorage.getItem('opcat-lang')}catch(e){}const ok=v=>v==='zh'||v==='en'?v:null;LANG=ok(q)||ok(sv)||(/^zh/i.test(navigator.language||'')?'zh':'en')}
+function pickLang(){let q=null,sv=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}try{sv=localStorage.getItem('opcat-lang')}catch(e){}const ok=v=>v==='zh'||v==='en'?v:null;return ok(q)||ok(sv)||(/^zh/i.test(navigator.language||'')?'zh':'en')}
+LANG=pickLang();
 const zh=()=>LANG==='zh';
 const EN={};$$('[data-t]').forEach(e=>{if(!(e.dataset.t in EN))EN[e.dataset.t]=e.innerHTML});
 
@@ -453,19 +455,21 @@ function applyLang(){
   const b=$('#bLang');b.textContent=zh()?'EN':'中';b.lang=zh()?'en':'zh-CN';b.setAttribute('aria-label',zh()?'Switch to English':'切换到中文');const sb=$('#bSnd'),sl=zh()?'钢琴音效':'Piano sound';sb.title=sl;sb.setAttribute('aria-label',sl);$('header nav').setAttribute('aria-label',zh()?'主导航':'Main');$('#dots').setAttribute('aria-label',zh()?'页面章节':'Sections');$('#menuB').setAttribute('aria-label',zh()?'菜单':'Menu');
   render();ext();paintHR();
 }
-$('#bLang').onclick=()=>{$$('.sec.on').forEach(s=>s.classList.add('done'));LANG=zh()?'en':'zh';try{localStorage.setItem('opcat-lang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}applyLang();dots();paintTip()};
+const relang=()=>{$$('.sec.on').forEach(s=>s.classList.add('done'));applyLang();dots();paintTip()};
+$('#bLang').onclick=()=>{LANG=zh()?'en':'zh';try{localStorage.setItem('opcat-lang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(history.state,'',u)}catch(e){}relang()};
+addEventListener('popstate',()=>{const n=pickLang();if(n!==LANG){LANG=n;relang()}});
 applyLang();
 
 /* live mainnet tip: newest block and how long ago it was found */
 const live=$('.live'),blk=live.querySelector('.blk'),dot=live.querySelector('i');let TIP=null,RETRY=0,BUSY=false;
-function paintTip(){if(!TIP)return;const raw=Date.now()/1000-TIP.t,sec=Math.max(0,Math.round(raw)),z=zh(),st=live.querySelector('[data-t=live]');live.classList.toggle('stale',sec>1800);if(sec>1800){blk.textContent=z?'主网已上线 · 查看最新区块':'Mainnet live · See latest blocks';blk.hidden=false;st.hidden=true;return}
+let TIPH=null;function paintTip(){if(!TIP)return;const raw=Date.now()/1000-TIP.t,sec=Math.max(0,Math.round(raw)),z=zh(),st=live.querySelector('[data-t=live]'),old=sec>1800;let html;if(old)html=z?'主网已上线 · 查看最新区块':'Mainnet live · See latest blocks';else{
   const ago=sec<60?(z?sec+' 秒前':sec+'s ago'):sec<3600?(z?Math.floor(sec/60)+' 分钟前':Math.floor(sec/60)+' min ago'):(z?Math.floor(sec/3600)+' 小时前':Math.floor(sec/3600)+' h ago');
-  blk.innerHTML='<span class="lp">'+(z?'主网运行中 · ':'Mainnet live · ')+'</span><span class="ls">'+(z?'主网 · ':'Live · ')+'</span>'+(z?'区块 #':'Block #')+TIP.h.toLocaleString('en-US')+(raw<-120?'':' · '+ago);blk.hidden=false;st.hidden=true}
+  html='<span class="lp">'+(z?'主网运行中 · ':'Mainnet live · ')+'</span><span class="ls">'+(z?'主网 · ':'Live · ')+'</span>'+(z?'区块 #':'Block #')+TIP.h.toLocaleString('en-US')+(raw<-120?'':' · '+ago)}if(html===TIPH&&!blk.hidden)return;TIPH=html;live.classList.toggle('stale',old);blk.innerHTML=html;blk.hidden=false;st.hidden=true}
 async function getJ(path){const c=new AbortController(),tm=setTimeout(()=>c.abort(),8000);try{const r=await fetch('https://mempool.opcatlabs.io'+path,{cache:'no-store',signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(tm)}}
 async function pullTip(){if(document.hidden||BUSY)return;BUSY=true;try{const d=await getJ('/api/v1/blocks'),b=Array.isArray(d)?d[0]:null;
   if(!b||!Number.isSafeInteger(b.height)||b.height<0||!Number.isSafeInteger(b.timestamp)||b.timestamp<=0)throw 0;if(TIP&&b.height<TIP.h)return;if(TIP&&b.height>TIP.h){dot.classList.remove('new');void dot.offsetWidth;dot.classList.add('new')}TIP={h:b.height,t:b.timestamp};paintTip()}catch(e){if(!TIP&&!RETRY)RETRY=setTimeout(()=>{RETRY=0;pullTip()},8000)}finally{BUSY=false}}
 /* live merge-mined hashrate, shown on the miners card */
-var HR=0,HRT=0;function paintHR(){$$('[data-hr]').forEach(a=>{if(!HR||Date.now()-HRT>=1800000){a.textContent=zh()?'查看守护算力 ↗':'View hashpower ↗';a.hidden=false;return}const e=HR/1e18,v=e<10?e.toFixed(1):Math.round(e);a.innerHTML=(zh()?'当前守护算力约 <b>'+v+' EH/s</b> ↗':'Live hashpower: about <b>'+v+' EH/s</b> ↗');a.hidden=false})}
+var HR=0,HRT=0;function paintHR(){$$('[data-hr]').forEach(a=>{if(!HR||Date.now()-HRT>=1800000){a.textContent=zh()?'查看守护算力 ↗':'View hashpower ↗';a.hidden=false;return}const e=HR/1e18,v=e<10?e.toFixed(1):Math.round(e);a.innerHTML=(zh()?'当前算力约 <b>'+v+' EH/s</b> ↗':'Live hashpower: about <b>'+v+' EH/s</b> ↗');a.hidden=false})}
 var HRB=false;async function pullHR(){if(document.hidden||HRB)return;HRB=true;try{const d=await getJ('/api/v1/mining/hashrate/3d');if(d&&Number.isFinite(d.currentHashrate)&&d.currentHashrate>0){HR=d.currentHashrate;HRT=Date.now()}}catch(e){}finally{HRB=false;paintHR()}}
 pullHR();setInterval(pullHR,600000);setInterval(paintHR,60000);
 pullTip();setInterval(pullTip,30000);setInterval(paintTip,1000);{const back=()=>{if(document.hidden)return;paintTip();paintHR();pullTip();if(Date.now()-HRT>600000)pullHR()};document.addEventListener('visibilitychange',back);addEventListener('pageshow',e=>{if(e.persisted)back()})}
@@ -501,13 +505,13 @@ const snd=(function(){let AC=null,master=null,rev=null,on=false,tg=0,want=false;
     scene(sh){const S=SCN[sh];if(!S)return;cur=S[0];if(!on)return;const c=CH[S[0]],now=AC.currentTime,busy=now-last<.4;last=now;if(!busy){play(c[0],.24,0);play(c[1],.2,.05);play(c[2],.22,.1)}play(S[1],.55,busy?0:.16)},
     hover(i){if(!on)return;const c=CH[cur],ns=[c[1]+12,c[2]+12,c[3]+12,c[1]+24,c[2]+24,c[3]+24,c[1]+36,c[2]+36].map(m=>m<60?m+12:m).sort((a,b)=>a-b);play(ns[i%ns.length],.12,0)}
   }})();
-{const q=matchMedia('(hover:none) and (pointer:coarse)'),box=$('#start .cta'),w=box.querySelector('[data-t=getW]'),t=box.querySelector('[data-t=join]'),set=()=>{const m=q.matches;w.classList.toggle('ghost',m);t.classList.toggle('ghost',!m);if(m)box.prepend(t);else box.append(t)};set();if(q.addEventListener)q.addEventListener('change',set);else q.addListener(set)}
+{const q=matchMedia('(hover:none) and (pointer:coarse)'),box=$('#start .cta'),w=box.querySelector('[data-t=getW]'),t=box.querySelector('[data-t=join]'),set=()=>{const m=q.matches;w.classList.toggle('ghost',m);t.classList.toggle('ghost',!m);if(m){box.prepend(t);box.append(w)}else{box.prepend(w);box.append(t)}};set();if(q.addEventListener)q.addEventListener('change',set);else q.addListener(set)}
 const sndT=async()=>{const v=await snd.toggle();if(v===null)return;['#bSnd','#bSnd2'].forEach(q=>{const b=$(q);b.classList.toggle('act',v);b.setAttribute('aria-pressed',v)})};$('#bSnd').onclick=sndT;$('#bSnd2').onclick=e=>{e.stopPropagation();sndT()};
 
 /* ---------- reveal + section tracking ---------- */
 const secs=$$('.sec');
 secs[0].classList.add('on');
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:0,rootMargin:'0px 0px -12% 0px'});secs.forEach(s=>io.observe(s))}else secs.forEach(s=>s.classList.add('on'));
+if('IntersectionObserver' in window){let io=null,bm=-1;const watch=()=>{const m=Math.round(document.documentElement.clientHeight*.12);if(m===bm)return;bm=m;if(io)io.disconnect();io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -'+m+'px 0px'});secs.forEach(s=>{if(!s.classList.contains('on'))io.observe(s)})};watch();addEventListener('resize',watch,{passive:true})}else secs.forEach(s=>s.classList.add('on'));
 let cur=-1;
 const DOTN={hero:['Home','首页'],origin:['Origin','起源'],layer:['Features','能力'],ecosystem:['Ecosystem','生态'],how:['Start','上手'],thesis:['Belief','信念'],start:['Build','构建']};
 function dots(){$('#dots').innerHTML=secs.map(s=>`<a href="#${s.id}" aria-label="${DOTN[s.id][zh()?1:0]}"><span>${DOTN[s.id][zh()?1:0]}</span></a>`).join('');mark()}
@@ -576,7 +580,7 @@ function startGL(){
   /* build the rest a little later, one per idle slot, so the first screen is never blocked */
   const idle=window.requestIdleCallback||(f=>setTimeout(f,120));setTimeout(()=>{const q=Object.keys(B);(function nx(){const n=q.shift();if(!n)return;need(n);idle(nx)})()},1800);
   const renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:false,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(MOBILE?1.5:2,devicePixelRatio||1));renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0x030205,1);
+  const basePR=()=>Math.min(MOBILE?1.5:2,devicePixelRatio||1);renderer.setPixelRatio(basePR());renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0x030205,1);
   let lost=false,fresh=false;renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;document.body.classList.add('nogl')});renderer.domElement.addEventListener('webglcontextrestored',()=>{lost=false;fresh=true;renderer.setClearColor(0x030205,1)});
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,5000);camera.position.set(0,0,600);
   const geo=new THREE.BufferGeometry(),rnd=new Float32Array(N);for(let i=0;i<N;i++)rnd[i]=R();
@@ -608,14 +612,15 @@ function startGL(){
     if(THREE.ShaderPass&&!MOBILE){hole=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null},uC:{value:new THREE.Vector2(.5,.5)},uA:{value:innerWidth/innerHeight},uS:{value:0},uT:{value:0},uR:{value:.03}},
       vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 uC;uniform float uA,uS,uT,uR;varying vec2 vUv;
+      float sq(float x){return x*x;}
       void main(){if(uS<.002){gl_FragColor=texture2D(tDiffuse,vUv);return;}
         float R=uR;vec2 d=vUv-uC;d.x*=uA;float r=length(d);vec2 dir=d/max(r,1e-5);float tE=R*1.75;vec2 sd=d-dir*(tE*tE/max(r,R*.6))*(1.-smoothstep(R*3.,R*16.,r));
         vec3 col=texture2D(tDiffuse,mix(vUv,uC+vec2(sd.x/uA,sd.y),uS)).rgb;vec2 q=vec2(d.x*.993+d.y*.12,d.y*.993-d.x*.12);
         float rs=length(vec2(q.x,q.y*1.05))*(1.+.12*max(0.,q.x/max(r,1e-5)));float hl=(1.-smoothstep(R*.94,R*1.02,rs));vec3 hot=vec3(1.,.74,.42),warm=vec3(.9,.42,.1);
-        float top=exp(-pow((length(q-vec2(0.,R*.14))-R*1.34)/(R*.17),2.))*smoothstep(-R*.1,R*.7,q.y);float photon=exp(-pow((rs-R*1.04)/(R*.05),2.))*(.3+.7*abs(q.y)/max(r,1e-5));
+        float top=exp(-sq((length(q-vec2(0.,R*.14))-R*1.34)/(R*.17)))*smoothstep(-R*.1,R*.7,q.y);float photon=exp(-sq((rs-R*1.04)/(R*.05)))*(.3+.7*abs(q.y)/max(r,1e-5));
         float dop=1.+.55*clamp(-q.x/(R*2.),-1.,1.);vec3 halo=(mix(warm,hot,.55)*top*.16+vec3(1.,.93,.8)*photon*.18)*dop;
-        float bx=(1.-smoothstep(R*1.1,R*7.5,abs(q.x))),by=exp(-pow((q.y+R*.03)/(R*.17),2.));float tx=.7+.3*sin(abs(q.x)/R*8.-uT*5.*sign(q.x))*sin(abs(q.x)/R*2.3+uT);
-        vec3 disk=mix(warm,hot,(1.-smoothstep(R*1.2,R*5.,abs(q.x))))*(by*.2+exp(-pow(q.y/(R*.55),2.))*.04)*bx*tx*dop;
+        float bx=(1.-smoothstep(R*1.1,R*7.5,abs(q.x))),by=exp(-sq((q.y+R*.03)/(R*.17)));float tx=.7+.3*sin(abs(q.x)/R*8.-uT*5.*sign(q.x))*sin(abs(q.x)/R*2.3+uT);
+        vec3 disk=mix(warm,hot,(1.-smoothstep(R*1.2,R*5.,abs(q.x))))*(by*.2+exp(-sq(q.y/(R*.55)))*.04)*bx*tx*dop;
         col=col*(1.-hl*uS)+(halo*(1.-hl)+disk)*uS;gl_FragColor=vec4(col,1.);}`});composer.addPass(hole)}
     bloom=new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.2,.7,.05);composer.addPass(bloom);
     if(THREE.ShaderPass){film=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null},uAmt:{value:.01}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -640,14 +645,16 @@ function startGL(){
     tvo=(narrow()?sec.dataset.vom:sec.dataset.vo||'0,0').split(',').map(Number);if(!first&&!quiet){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;if(!RM)f.classList.add('go')}}
   const SPIN={btc:.0,cat:0,knot:.12,orbit:.07,steps:0,vortex:.1,end:0};
   const mouse={x:0,y:0,push:0,lx:null,ly:null};
-  addEventListener('pointermove',e=>{const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;if(mouse.lx!=null&&e.pointerType==='mouse'){const sp=Math.hypot(e.clientX-mouse.lx,e.clientY-mouse.ly);mouse.push=Math.min(1.4,mouse.push+sp/260)}mouse.lx=e.clientX;mouse.ly=e.clientY;mouse.x=nx;mouse.y=ny},{passive:true});
+  addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5;if(e.pointerType!=='mouse')return;if(mouse.lx!=null){const sp=Math.hypot(e.clientX-mouse.lx,e.clientY-mouse.ly);mouse.push=Math.min(1.4,mouse.push+sp/260)}mouse.lx=e.clientX;mouse.ly=e.clientY},{passive:true});
+  {const calm=()=>{mouse.lx=mouse.ly=null;mouse.push=0};addEventListener('blur',calm);document.addEventListener('visibilitychange',()=>{if(document.hidden)calm()});addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&!e.relatedTarget)calm()},{passive:true})}
   let lastSY=scrollY,sv=0,par=0,tpar=0;
   /* renderer, effect chain and bloom always share one size and pixel ratio */
-  const sizeAll=()=>{const w=innerWidth,h=innerHeight,pr=renderer.getPixelRatio();renderer.setSize(w,h);if(composer){composer.setPixelRatio(pr);composer.setSize(w,h)}if(bloom&&(MOBILE||qual<2))bloom.setSize(w*pr/2,h*pr/2)};
-  let rsz=0;addEventListener('resize',()=>{if(rsz)return;rsz=requestAnimationFrame(()=>{rsz=0;sizeAll();camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();mat.uniforms.uAspect.value=innerWidth/innerHeight;if(secs[cur])go(secs[cur],false,true)})},{passive:true});
+  const sizeAll=()=>{const w=innerWidth,h=innerHeight,pr=qual<2?1:basePR();if(renderer.getPixelRatio()!==pr)renderer.setPixelRatio(pr);mat.uniforms.uPix.value=pr;renderer.setSize(w,h);if(composer){composer.setPixelRatio(pr);composer.setSize(w,h)}if(bloom&&(MOBILE||qual<2))bloom.setSize(w*pr/2,h*pr/2)};
+  let rsz=0;const onRsz=()=>{if(rsz)return;rsz=requestAnimationFrame(()=>{rsz=0;sizeAll();camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();mat.uniforms.uAspect.value=innerWidth/innerHeight;if(secs[cur])go(secs[cur],false,true)})};addEventListener('resize',onRsz,{passive:true});
+  {let dq=null;const wd=()=>{const first=!dq;if(dq){if(dq.removeEventListener)dq.removeEventListener('change',wd);else dq.removeListener(wd)}dq=matchMedia('(resolution:'+(devicePixelRatio||1)+'dppx)');if(dq.addEventListener)dq.addEventListener('change',wd);else dq.addListener(wd);if(!first)onRsz()};wd()}
   let last=performance.now(),fpsN=0,fpsAcc=0,qual=2,pf=last,ema=1000/60,fc=0;const FMS=1000/60;
   function frame(now){requestAnimationFrame(frame);{const iv=now-pf;pf=now;if(iv>0&&iv<50)ema+=(iv-ema)*.05}if(document.hidden||lost||(++fc%Math.max(1,Math.floor(FMS/ema+.25))))return;if(fresh)sizeAll();const raw=now-last,dt=Math.min(.05,raw/1000);last=now;const t=now/1000;
-    if(now>2500&&qual>0&&raw<250){fpsAcc+=raw;if(++fpsN>=90){const avg=fpsAcc/fpsN;fpsN=0;fpsAcc=0;if(avg>40){qual--;if(qual===1){if(after){composer.removePass(after);after.textureComp.dispose();after.textureOld.dispose();after.shaderMaterial.dispose();after.copyFsQuad.material.dispose();after=null}renderer.setPixelRatio(1);mat.uniforms.uPix.value=1}else if(film)film.enabled=false;sizeAll()}}}
+    if(now>2500&&qual>0&&raw<250){fpsAcc+=raw;if(++fpsN>=90){const avg=fpsAcc/fpsN;fpsN=0;fpsAcc=0;if(avg>40){qual--;if(qual===1){if(after){composer.removePass(after);after.textureComp.dispose();after.textureOld.dispose();after.shaderMaterial.dispose();after.copyFsQuad.material.dispose();after=null}}else if(film)film.enabled=false;sizeAll()}}}
     const dy=scrollY-lastSY;lastSY=scrollY;sv+=(Math.max(-60,Math.min(60,dy))-sv)*.1;
     mat.uniforms.uTime.value=t;mouse.push*=.96;mat.uniforms.uPush.value+=((RM?0:Math.min(1,mouse.push))-mat.uniforms.uPush.value)*.08;mat.uniforms.uMouse.value.set(mouse.x*2,-mouse.y*2);
     if(hole){const u=hole.uniforms;u.uS.value+=((RM?0:Math.min(1,mouse.push*1.2))-u.uS.value)*.12;hole.enabled=u.uS.value>=.002;u.uC.value.set(mouse.x+.5,.5-mouse.y);u.uA.value=innerWidth/innerHeight;u.uT.value=t}
