@@ -213,6 +213,9 @@ footer{position:relative;z-index:3;border-top:1px solid var(--line);background:l
 @media (max-width:860px){.sec{padding-top:max(12vh,96px)}.right{margin-left:0}#how .wrap{padding-top:16vh}#origin .wrap{padding-top:14vh}}
 #layer .grid{margin-top:clamp(56px,8vh,100px)}
 #ecosystem .grid{margin-top:40px}
+/* an incomplete last row of apps sits centred */
+@media (min-width:1101px){#apps{grid-template-columns:repeat(8,1fr)}#apps .app{grid-column:span 2}#apps .app:nth-child(4n+1):nth-last-child(3){grid-column:2/span 2}#apps .app:nth-child(4n+1):nth-last-child(2){grid-column:3/span 2}#apps .app:nth-child(4n+1):last-child{grid-column:4/span 2}}
+@media (min-width:601px) and (max-width:1100px){#apps{grid-template-columns:repeat(4,1fr)}#apps .app{grid-column:span 2}#apps .app:nth-child(odd):last-child{grid-column:2/span 2}}
 @media (min-width:1101px){#ecosystem{padding-top:max(11vh,96px);padding-bottom:max(9vh,72px)}#ecosystem .grid{margin-top:clamp(24px,3.5vh,36px)}#apps .app{min-height:0}#apps .app .go{padding-top:16px}}
 @media (max-width:860px){#hero{justify-content:flex-end;padding-bottom:max(10vh,70px)}}
 #start .s{max-width:28em}
