@@ -6,7 +6,7 @@
 <title>OP_CAT Layer · Bitcoin, now programmable</title>
 <link rel="canonical" href="https://chanxinzaiwo.github.io/opcatlabs-site/">
 <link rel="alternate" hreflang="en" href="https://chanxinzaiwo.github.io/opcatlabs-site/?lang=en"><link rel="alternate" hreflang="zh-Hans" href="https://chanxinzaiwo.github.io/opcatlabs-site/?lang=zh"><link rel="alternate" hreflang="zh-Hant" href="https://chanxinzaiwo.github.io/opcatlabs-site/?lang=zh-tw"><link rel="alternate" hreflang="ja" href="https://chanxinzaiwo.github.io/opcatlabs-site/?lang=ja"><link rel="alternate" hreflang="ko" href="https://chanxinzaiwo.github.io/opcatlabs-site/?lang=ko"><link rel="alternate" hreflang="x-default" href="https://chanxinzaiwo.github.io/opcatlabs-site/">
-<meta name="description" content="Bitcoin, now programmable. OP_CAT Layer is the smart contract network secured by Bitcoin miners: native tokens, apps and AI agents, with fees paid in BTC. Mainnet is live.">
+<meta name="description" content="Bitcoin, now programmable. OP_CAT Layer is the smart contract network secured by Bitcoin miners, with fees paid in BTC. Mainnet is live.">
 <meta name="theme-color" content="#030205">
 <meta property="og:title" content="OP_CAT Layer · Bitcoin, now programmable">
 <meta property="og:site_name" content="OP_CAT Layer">
@@ -29,10 +29,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"OP_CAT Labs","url":"https://chanxinzaiwo.github.io/opcatlabs-site/","logo":"https://chanxinzaiwo.github.io/opcatlabs-site/apple-touch-icon.png","sameAs":["https://x.com/op_catlayer","https://t.me/opcat_layer","https://github.com/OPCAT-Labs","https://medium.com/@opcatlabs"],"@id":"https://chanxinzaiwo.github.io/opcatlabs-site/#organization"},{"@type":"WebSite","name":"OP_CAT Layer","publisher":{"@id":"https://chanxinzaiwo.github.io/opcatlabs-site/#organization"},"url":"https://chanxinzaiwo.github.io/opcatlabs-site/","inLanguage":["en","zh-CN","zh-TW","ja","ko"],"@id":"https://chanxinzaiwo.github.io/opcatlabs-site/#website"}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23030205'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23F7931A' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23FFE2B8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=Noto+Sans+SC:wght@400;500&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" id="site-fonts" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" id="site-fonts" media="print" onload="this.media='all'">
 <style>
 :root{
-  --void:#030205;--paper:#F6EFE2;--mute:#A79E8E;--dim:#968c7c;--line:rgba(246,239,226,.11);
+  --void:#030205;--wmax:1240px;--paper:#F6EFE2;--mute:#A79E8E;--dim:#968c7c;--line:rgba(246,239,226,.11);
   --btc:#F7931A;--ember:#FFB54D;--ice:#8FD8E8;
   --serif:'Noto Serif SC','Songti SC',Georgia,serif;
   --sans:'Space Grotesk','Noto Sans SC','PingFang SC',system-ui,sans-serif;
@@ -60,7 +60,7 @@ a{color:inherit}
 @keyframes flash{0%{opacity:0}15%{opacity:.22}100%{opacity:0}}
 
 /* header */
-header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:28px;padding:calc(16px + env(safe-area-inset-top,0px)) var(--pad) 16px;transition:background .5s,border-color .5s,padding .5s;border-bottom:1px solid transparent}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:28px;padding:calc(16px + env(safe-area-inset-top,0px)) max(var(--pad),calc((100% - var(--wmax)) / 2)) 16px;transition:background .5s,border-color .5s,padding .5s;border-bottom:1px solid transparent}
 header.solid{background:rgba(3,2,5,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line);padding-top:calc(11px + env(safe-area-inset-top,0px));padding-bottom:11px}
 .logo{display:flex;align-items:center;flex:none}.logo img{height:17px;width:auto;display:block}
 header nav{display:flex;gap:26px;margin-right:auto}
@@ -101,7 +101,7 @@ html.menu-open{overflow:hidden}html.menu-open #hd .tools .btn.sm{visibility:hidd
 /* sections */
 main{position:relative;z-index:3}
 .sec{position:relative;min-height:100vh;min-height:100svh;padding:max(14vh,110px) var(--pad);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
-.wrap{width:100%;max-width:1240px;margin:0 auto;position:relative}
+.wrap{width:100%;max-width:var(--wmax);margin:0 auto;position:relative}
 .k{font:400 clamp(11px,.9vw,13px) var(--mono);letter-spacing:.42em;color:var(--btc);text-transform:uppercase;margin:0 0 22px;text-shadow:0 1px 12px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9)}
 #layer .k,#ecosystem .k,#thesis .k{display:inline-block;padding:5px 8px 5px 13px;border-radius:999px;background:rgba(3,2,5,.62);backdrop-filter:blur(4px)}
 @media (max-width:380px){html[lang=en] #hero .h{font-size:min(38px,calc((100vw - 2 * var(--pad)) / 8.4))}}
@@ -134,9 +134,9 @@ main:focus,.sec .h[tabindex="-1"]:focus{outline:none}
 /* hero */
 #hero{justify-content:center;padding-top:max(16vh,110px);padding-bottom:max(10vh,80px)}
 @media (orientation:landscape) and (max-height:500px) and (max-width:1000px){#main #how{padding-top:calc(68px + env(safe-area-inset-top,0px));padding-bottom:40px}#main #how .wrap{padding-top:0}#how .steps{margin-top:28px}#how .step h3{margin-top:12px}}
-@media (orientation:landscape) and (max-height:500px){#main #hero{padding-top:calc(72px + env(safe-area-inset-top,0px));padding-bottom:20px}#hero .live{margin-bottom:12px}#hero .s,#hero .cta{margin-top:14px}}
+@media (orientation:landscape) and (max-height:500px){#main #origin .wrap{padding-top:0}#main #hero{padding-top:calc(72px + env(safe-area-inset-top,0px));padding-bottom:20px}#hero .live{margin-bottom:12px}#hero .s,#hero .cta{margin-top:14px}}
 .live{display:inline-flex;align-items:center;gap:10px;font:400 12px var(--mono);letter-spacing:.2em;color:var(--paper);border:1px solid rgba(247,147,26,.35);background:rgba(247,147,26,.07);border-radius:999px;padding:7px 14px 7px 12px;text-transform:uppercase;text-decoration:none;margin-bottom:28px}
-.live::after{content:"↗";color:var(--btc);margin-left:2px;transition:transform .25s}
+.live::after{content:"↗";content:"↗"/"";color:var(--btc);margin-left:2px;transition:transform .25s}
 .live:hover{border-color:rgba(247,147,26,.7);background:rgba(247,147,26,.14)}.live:hover::after{transform:translate(2px,-2px)}
 .live .blk{font-variant-numeric:tabular-nums;text-transform:none;letter-spacing:.08em;white-space:nowrap}
 .live i.new{animation:blip 1.2s ease-out,pulse 2s ease-in-out 1.2s infinite}@keyframes blip{0%{transform:scale(2.6);box-shadow:0 0 22px #7CF0A0}100%{transform:none}}
@@ -187,7 +187,7 @@ main:focus,.sec .h[tabindex="-1"]:focus{outline:none}
 .app h3{margin-top:20px}
 .app .go{margin-top:auto;padding-top:20px;font:400 12px var(--mono);letter-spacing:.12em;white-space:nowrap;color:var(--dim);transition:color .3s}
 .app:hover .go{color:var(--ember)}
-.app .go::after{content:" ↗"}
+.app .go::after{content:" ↗";content:" ↗"/""}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;position:relative}
@@ -212,12 +212,12 @@ main:focus,.sec .h[tabindex="-1"]:focus{outline:none}
 #start{text-align:center;align-items:center}
 #start .cta{justify-content:center}
 footer{position:relative;z-index:3;border-top:1px solid var(--line);background:linear-gradient(rgba(3,2,5,.86),rgba(3,2,5,.97));padding:64px var(--pad) calc(36px + env(safe-area-inset-bottom,0px))}
-.fgrid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
-.fgrid h4{font:400 11px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--btc);margin:0 0 18px;font-weight:400}
+.fgrid{max-width:var(--wmax);margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.fgrid h3{font:400 11px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--btc);margin:0 0 18px;font-weight:400}
 .fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
 .fgrid .lnk{font-size:14px}
 .fgrid p{font-size:14px;line-height:1.7;color:var(--mute);margin:18px 0 0;max-width:24em}
-.fbot{max-width:1240px;margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 12px var(--mono);letter-spacing:.12em;color:var(--dim)}
+.fbot{max-width:var(--wmax);margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 12px var(--mono);letter-spacing:.12em;color:var(--dim)}
 @media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
 @media (max-width:860px){.sec{padding-top:max(12vh,96px);padding-bottom:max(8vh,64px)}.right{margin-left:0}#how .wrap{padding-top:16vh}#origin .wrap{padding-top:14vh}}
 #layer .grid{margin-top:clamp(56px,8vh,100px)}
@@ -250,17 +250,19 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
 }
 /* how it works: one set of miners, two chains */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:clamp(32px,5vw,72px);align-items:center}
-@media (max-width:960px){.split{grid-template-columns:1fr}}
+@media (min-width:1800px){:root{--wmax:1400px}#thesis .left{max-width:min(980px,100%)}}
+@media (min-width:2300px){:root{--wmax:1560px}}
+@media (max-width:960px){.split{grid-template-columns:minmax(0,1fr)}}
 .arch{margin:0;display:grid;justify-items:center;padding:26px 22px 22px;border-radius:20px;background:linear-gradient(180deg,rgba(12,8,5,.74),rgba(5,4,3,.64));border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .arch .an{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:1px solid rgba(247,147,26,.55);background:rgba(247,147,26,.09);box-shadow:0 0 30px -8px rgba(247,147,26,.5)}
-.arch .an svg{width:22px;height:22px;fill:none;stroke:var(--btc);stroke-width:1.6}.arch .an b{font:500 15px var(--sans)}.arch .mm .hrs{color:var(--ember);text-decoration:underline;text-decoration-color:rgba(255,181,77,.4);text-underline-offset:4px;white-space:nowrap}.arch .mm .hrs::after{content:" ↗";font-size:.9em}.arch .mm .hrs::before{content:" · "}.arch .mm .hrs:hover{text-decoration:underline}
+.arch .an svg{width:22px;height:22px;fill:none;stroke:var(--btc);stroke-width:1.6}.arch .an b{font:500 15px var(--sans)}.arch .mm .hrs{color:var(--ember);text-decoration:underline;text-decoration-color:rgba(255,181,77,.4);text-underline-offset:4px;white-space:nowrap}.arch .mm .hrs::after{content:" ↗";content:" ↗"/"";font-size:.9em}.arch .mm .hrs::before{content:" · "}.arch .mm .hrs:hover{text-decoration:underline}
 .arch .mm{margin:12px 0 0;font:400 12.5px var(--mono);letter-spacing:.08em;color:var(--mute);text-align:center}
 .fork{width:64%;height:44px;overflow:visible}.fork path{fill:none;stroke:rgba(247,147,26,.45);stroke-width:1.5;vector-effect:non-scaling-stroke}.fork .fx{stroke:var(--ember);stroke-width:2.5;stroke-dasharray:3 22;animation:flow 1.6s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-25}}
-.chains{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;width:100%;align-items:stretch}
-.chain{border:1px solid var(--line);border-radius:14px;padding:16px 12px 14px;text-align:center;background:rgba(3,2,5,.55);display:flex;flex-direction:column;align-items:center}
+.chains{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;width:100%;align-items:stretch}
+.chain{min-width:0;border:1px solid var(--line);border-radius:14px;padding:16px 12px 14px;text-align:center;background:rgba(3,2,5,.55);display:flex;flex-direction:column;align-items:center}
 .chain h3{font:500 17px/1.25 var(--sans);margin:0;color:var(--paper)}
-.chain small{font-size:12.5px;line-height:1.5;color:var(--mute);margin-top:14px;min-height:4.5em}
+.chain small{overflow-wrap:anywhere;font-size:12.5px;line-height:1.5;color:var(--mute);margin-top:14px;min-height:4.5em}
 .blks{display:flex;flex-direction:column;gap:6px;width:62px;margin:14px 0 12px}
 .blks i{display:block;height:16px;border-radius:4px;border:1px solid rgba(246,239,226,.35);background:rgba(246,239,226,.05);animation:blk 3s ease-in-out infinite}
 .c2 .blks i{border-color:rgba(247,147,26,.6);background:rgba(247,147,26,.08)}
@@ -275,7 +277,7 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:48px}
 @media (max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tile{display:flex;flex-direction:column;padding:20px 20px 18px;border-radius:16px;background:linear-gradient(180deg,rgba(12,8,5,.74),rgba(5,4,3,.64));border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:inherit;text-decoration:none;min-width:0}
-a.tile{position:relative}a.tile .lb{padding-right:18px}a.tile::after{content:"↗";position:absolute;right:16px;top:16px;font-size:12px;color:var(--dim);transition:color .25s}a.tile:hover{border-color:rgba(247,147,26,.5)}a.tile:hover::after{color:var(--ember)}
+a.tile{position:relative}a.tile .lb{padding-right:18px}a.tile::after{content:"↗";content:"↗"/"";position:absolute;right:16px;top:16px;font-size:12px;color:var(--dim);transition:color .25s}a.tile:hover{border-color:rgba(247,147,26,.5)}a.tile:hover::after{color:var(--ember)}
 .lb{font:400 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 .tile .v{font:700 clamp(24px,2.5vw,36px)/1.1 var(--mono);color:var(--paper);margin:14px 0 8px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .v small{font-size:.42em;font-weight:400;color:var(--mute);margin-left:6px;letter-spacing:.04em}
@@ -290,6 +292,8 @@ a.tile{position:relative}a.tile .lb{padding-right:18px}a.tile::after{content:"�
 @media (max-width:360px){.tile .v{font-size:20px}.tile .v small{margin-left:4px}#nv4{white-space:normal}.tile .lb{letter-spacing:.06em}a.tile .lb{padding-right:14px}}
 @media (prefers-reduced-motion:reduce){.fork .fx,.blks i,.br .arr,.ldot,.rbk.new{animation:none!important}}
 @media print{:root{--void:#fff;--paper:#111;--mute:#333;--dim:#444;--btc:#8a4500;--ember:#8a4500;--ice:#20566a;--line:#aaa}html,body,footer{background:#fff!important;color:#111}#hd,#gl,#flash,#dots,#menu,.skip,.scrollcue,.backdrop::before,body.nogl::before{display:none!important}.sec{display:block;min-height:0!important;padding:16pt 0!important}.fd,.ch{opacity:1!important;transform:none!important;filter:none!important;animation:none!important;transition:none!important}.h,.xl{font-size:24pt}.xl,.xl .ch{color:#111;background:none}main *,footer *{text-shadow:none!important}.card,.step{break-inside:avoid}.card,.code,.btn,.btn.ghost,.step a,.app{color:#111;background:#fff;border:1px solid #aaa;box-shadow:none;backdrop-filter:none}}
+@media (max-height:520px){.scrollcue{display:none}}
+@media (max-width:360px){html[lang=ja] .xl{font-size:27px}}
 </style>
 <noscript><style>.ch,.fd{opacity:1!important;transform:none!important;filter:none!important}#bLang,#bSnd,#menuB,#dots,.grid:empty,.steps:empty{display:none}</style></noscript>
 </head>
@@ -307,7 +311,7 @@ a.tile{position:relative}a.tile .lb{padding-right:18px}a.tile::after{content:"�
   </nav>
   <div class="tools">
     <a class="btn sm" href="#how" data-t="startS">Get started</a>
-    <span class="lw"><button class="ib" id="bLang" aria-haspopup="true" aria-expanded="false" aria-controls="langs" aria-label="Language">EN</button><div id="langs" hidden><a href="?lang=en" lang="en" hreflang="en" data-l="en">English</a><a href="?lang=zh" lang="zh-CN" hreflang="zh-Hans" data-l="zh">简体中文</a><a href="?lang=zh-tw" lang="zh-TW" hreflang="zh-Hant" data-l="zh-tw">繁體中文</a><a href="?lang=ja" lang="ja" hreflang="ja" data-l="ja">日本語</a><a href="?lang=ko" lang="ko" hreflang="ko" data-l="ko">한국어</a></div></span>
+    <span class="lw"><button class="ib" id="bLang" aria-expanded="false" aria-controls="langs" aria-label="Language">EN</button><div id="langs" hidden><a href="?lang=en" lang="en" hreflang="en" data-l="en">English</a><a href="?lang=zh" lang="zh-CN" hreflang="zh-Hans" data-l="zh">简体中文</a><a href="?lang=zh-tw" lang="zh-TW" hreflang="zh-Hant" data-l="zh-tw">繁體中文</a><a href="?lang=ja" lang="ja" hreflang="ja" data-l="ja">日本語</a><a href="?lang=ko" lang="ko" hreflang="ko" data-l="ko">한국어</a></div></span>
     <button class="ib" id="bSnd" aria-label="Sound" title="Sound" aria-pressed="false">♪</button>
     <button class="ib" id="menuB" aria-label="Menu" aria-controls="menu" aria-expanded="false">☰</button>
   </div>
@@ -321,7 +325,7 @@ a.tile{position:relative}a.tile .lb{padding-right:18px}a.tile::after{content:"�
   <a href="https://mempool.opcatlabs.io" data-t="explorer">Explorer ↗</a>
   <a href="https://opcatlabs.io/intro/" data-t="nIntro">All Chains Lead to One ↗</a>
   <p class="msoc"><a href="https://t.me/opcat_layer">Telegram</a><a href="https://x.com/op_catlayer">X</a><a href="https://github.com/OPCAT-Labs">GitHub</a></p>
-  <button class="msnd" id="bSnd2" aria-pressed="false">♪ <span data-t="sndL">Piano sound</span></button>
+  <button class="msnd" id="bSnd2" aria-pressed="false"><span aria-hidden="true">♪</span> <span data-t="sndL">Piano sound</span></button>
 </div>
 
 <main id="main" tabindex="-1">
@@ -332,7 +336,7 @@ a.tile{position:relative}a.tile .lb{padding-right:18px}a.tile::after{content:"�
       <p class="s fd" style="--d:900ms" data-t="heroS"><b>The smart contract network secured by Bitcoin miners.</b> Native tokens, apps and AI agents, with fees paid in BTC.</p>
       <div class="cta fd" style="--d:1200ms"><a class="btn" href="#how" data-t="startDn">Get started ↓</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Developer Docs ↗</a></div>
     </div></div>
-    <div class="scrollcue" data-t="scroll">SCROLL</div>
+    <div class="scrollcue" aria-hidden="true" data-t="scroll">SCROLL</div>
   </section>
 
   <section class="sec" id="origin" data-shape="cat" data-vo="-.36,0" data-vom="0,.33" data-zm="2.1" data-cam="0,0,214">
@@ -362,7 +366,7 @@ a.tile{position:relative}a.tile .lb{padding-right:18px}a.tile::after{content:"�
         <h2 class="h sp" data-t="aH">Same miners.<br>Two chains.</h2>
         <p class="s fd" style="--d:900ms" data-t="aS">While mining Bitcoin, miners also produce OP_CAT Layer blocks with the same work. BTC moves between the two chains over the bridge.</p>
       </div>
-      <figure class="arch fd" style="--d:500ms">
+      <figure class="arch fd" style="--d:500ms" aria-label="">
         <div class="an"><svg viewBox="0 0 32 32" aria-hidden="true" data-ico="pick"></svg><b data-t="aMi">Bitcoin miners</b></div>
         <p class="mm"><span data-t="aMM">Merged mining · one proof of work</span><a class="hrs" href="https://mempool.opcatlabs.io/mining" data-hrs hidden></a></p>
         <svg class="fork" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><path d="M200 0V18H70V48M200 18H330V48"/><path class="fx" d="M200 0V18H70V48M200 18H330V48"/></svg>
@@ -388,7 +392,7 @@ a.tile{position:relative}a.tile .lb{padding-right:18px}a.tile::after{content:"�
         <a class="tile fd" style="--d:540ms" id="nt4" href="https://mempool.opcatlabs.io"><span class="lb" data-t="nL4">Last block</span><b class="v" id="nv4">—</b><span class="sb" id="ns4"></span></a>
       </div>
       <div class="rbs fd" style="--d:620ms" id="rbs" hidden><span class="lb" data-t="nR">Recent blocks</span><div id="rb"></div></div>
-      <p class="nsrc fd" style="--d:700ms"><span id="nst" role="status"></span><a href="https://mempool.opcatlabs.io" data-t="nSrc">Live data from the OP_CAT Layer explorer&nbsp;↗</a></p>
+      <p class="nsrc fd" style="--d:700ms"><span id="nst"></span><a href="https://mempool.opcatlabs.io" data-t="nSrc">Live data from the OP_CAT Layer explorer&nbsp;↗</a></p>
     </div>
   </section>
 
@@ -438,8 +442,8 @@ a.tile{position:relative}a.tile .lb{padding-right:18px}a.tile::after{content:"�
 <footer>
   <div class="fgrid">
     <div><a class="logo" href="#hero"><img src="logo.svg" alt="OP_CAT Layer" width="168" height="20"></a><p data-t="fTag">The smart contract network secured by Bitcoin miners. Quantum-ready and built for AI agents.</p></div>
-    <div><h4 data-t="nEco">Ecosystem</h4><ul id="fApps"></ul></div>
-    <div><h4 data-t="fRes">Resources</h4><ul>
+    <div><h3 data-t="nEco">Ecosystem</h3><ul id="fApps"></ul></div>
+    <div><h3 data-t="fRes">Resources</h3><ul>
       <li><a class="lnk" href="https://docs.opcatlabs.io/" data-t="fDocs">Documentation</a></li>
       <li><a class="lnk" href="https://github.com/OPCAT-Labs">GitHub</a></li>
       <li><a class="lnk" href="https://openapi.opcatlabs.io">Open API</a></li>
@@ -447,7 +451,7 @@ a.tile{position:relative}a.tile .lb{padding-right:18px}a.tile::after{content:"�
       <li><a class="lnk" href="https://testnet.opcatlabs.io" data-t="fTest">Testnet Explorer</a></li>
       <li><a class="lnk" href="https://opcatlabs.io/intro/" data-t="fIntro">All Chains Lead to One</a></li>
     </ul></div>
-    <div><h4 data-t="fCom">Community</h4><ul>
+    <div><h3 data-t="fCom">Community</h3><ul>
       <li><a class="lnk" href="https://x.com/op_catlayer">X (Twitter)</a></li>
       <li><a class="lnk" href="https://t.me/opcat_layer">Telegram</a></li>
       <li><a class="lnk" href="https://medium.com/@opcatlabs" data-t="fBlog">Blog</a></li>
@@ -614,25 +618,25 @@ ko:{
 };
 /* interface strings for every language */
 const UI={
-  en:{html:'en',name:'English',short:'EN',langA:'Language',title:'OP_CAT Layer · Bitcoin, now programmable',off:'Official',snd:'Piano sound',nav:'Main',secs:'Sections',menu:'Menu',
+  en:{html:'en',name:'English',short:'EN',langA:'Language',title:'OP_CAT Layer · Bitcoin, now programmable',off:'Official',snd:'Piano sound',nav:'Main',secs:'Sections',desc:'Bitcoin, now programmable. OP_CAT Layer is the smart contract network secured by Bitcoin miners, with fees paid in BTC. Mainnet is live.',archL:'Merged mining: Bitcoin miners secure Bitcoin and OP_CAT Layer with the same work; BTC moves between the two chains over the bridge.',menu:'Menu',
       run:'Mainnet live · ',sh:'Live · ',blk:'Block #',stale:'Mainnet live · See latest blocks',ago:['s ago',' min ago',' h ago'],hr:['Live hashpower: about ',''],hrV:'View hashpower ↗',
       every1:'A new block about every minute',every:'A new block about every {n} min',feeSub:'Recent average · paid in BTC',hashP:'Hash',netWait:'Connecting to the explorer…',netDown:'Live data is unavailable right now.',netOld:'No new block in the last 30 minutes.',satU:'sat',dots:{hero:'Home',origin:'Origin',layer:'Features',ecosystem:'Ecosystem',how:'Start',thesis:'Belief',start:'Build',arch:'How it works',net:'Live'}},
-  zh:{html:'zh-CN',name:'简体中文',short:'简',langA:'语言',title:'OP_CAT Layer · 比特币，从此可编程',off:'官方',snd:'钢琴音效',nav:'主导航',secs:'页面章节',menu:'菜单',
+  zh:{html:'zh-CN',name:'简体中文',short:'简',langA:'语言',title:'OP_CAT Layer · 比特币，从此可编程',off:'官方',snd:'钢琴音效',nav:'主导航',secs:'页面章节',desc:'比特币，从此可编程。OP_CAT Layer 是比特币矿工守护的智能合约网络，原生代币、应用与 AI 智能体全程用 BTC 付手续费，主网已上线。',archL:'合并挖矿示意图：比特币矿工用同一份工作量证明同时守护比特币和 OP_CAT Layer，BTC 通过跨链桥在两条链之间转移。',menu:'菜单',
       run:'主网运行中 · ',sh:'主网 · ',blk:'区块 #',stale:'主网已上线 · 查看最新区块',ago:[' 秒前',' 分钟前',' 小时前'],hr:['当前算力约 ',''],hrV:'查看守护算力 ↗',
       every1:'约每分钟出一个块',every:'约每 {n} 分钟出一个块',feeSub:'最近平均 · 用 BTC 支付',hashP:'哈希',netWait:'正在连接区块浏览器…',netDown:'实时数据暂时连不上。',netOld:'已超过 30 分钟没有新区块。',satU:'聪',dots:{hero:'首页',origin:'起源',layer:'能力',ecosystem:'生态',how:'上手',thesis:'信念',start:'构建',arch:'原理',net:'实况'}},
-  'zh-tw':{html:'zh-TW',name:'繁體中文',short:'繁',langA:'語言',title:'OP_CAT Layer · 比特幣，從此可編程',off:'官方',snd:'鋼琴音效',nav:'主導覽',secs:'頁面章節',menu:'選單',
+  'zh-tw':{html:'zh-TW',name:'繁體中文',short:'繁',langA:'語言',title:'OP_CAT Layer · 比特幣，從此可編程',off:'官方',snd:'鋼琴音效',nav:'主導覽',secs:'頁面章節',desc:'比特幣，從此可編程。OP_CAT Layer 是比特幣礦工守護的智慧合約網路，原生代幣、應用與 AI 代理全程用 BTC 支付手續費，主網已上線。',archL:'合併挖礦示意圖：比特幣礦工用同一份工作量證明同時守護比特幣與 OP_CAT Layer，BTC 透過跨鏈橋在兩條鏈之間轉移。',menu:'選單',
       run:'主網運作中 · ',sh:'主網 · ',blk:'區塊 #',stale:'主網已上線 · 查看最新區塊',ago:[' 秒前',' 分鐘前',' 小時前'],hr:['目前算力約 ',''],hrV:'查看算力 ↗',
       every1:'約每分鐘出一個區塊',every:'約每 {n} 分鐘出一個區塊',feeSub:'最近平均 · 以 BTC 支付',hashP:'雜湊',netWait:'正在連線區塊瀏覽器…',netDown:'即時資料暫時無法連線。',netOld:'已超過 30 分鐘沒有新區塊。',satU:'聰',dots:{hero:'首頁',origin:'起源',layer:'能力',ecosystem:'生態',how:'開始',thesis:'信念',start:'打造',arch:'原理',net:'實況'}},
-  ja:{html:'ja',name:'日本語',short:'日',langA:'言語',title:'OP_CAT Layer · ビットコインを、プログラマブルに',off:'公式',snd:'ピアノの音',nav:'メインメニュー',secs:'ページのセクション',menu:'メニュー',
+  ja:{html:'ja',name:'日本語',short:'日',langA:'言語',title:'OP_CAT Layer · ビットコインを、プログラマブルに',off:'公式',snd:'ピアノの音',nav:'メインメニュー',secs:'ページのセクション',desc:'ビットコインを、プログラマブルに。OP_CAT Layer はビットコインのマイナーが守るスマートコントラクトのネットワーク。手数料はすべて BTC、メインネット稼働中。',archL:'マージマイニングの図：ビットコインのマイナーが同じ計算でビットコインと OP_CAT Layer の両方を守り、BTC はブリッジで2つのチェーンを行き来します。',menu:'メニュー',
       run:'メインネット稼働中 · ',sh:'稼働中 · ',blk:'ブロック #',stale:'メインネット稼働中 · 最新ブロックを見る',ago:['秒前','分前','時間前'],hr:['現在のハッシュレート 約 ',''],hrV:'ハッシュレートを見る ↗',
       every1:'約 1 分ごとにブロック生成',every:'約 {n} 分ごとにブロック生成',feeSub:'直近平均 · BTC で支払い',hashP:'ハッシュ',netWait:'エクスプローラーに接続中…',netDown:'リアルタイムデータを取得できません。',netOld:'30 分以上、新しいブロックがありません。',satU:'sat',dots:{hero:'ホーム',origin:'起源',layer:'機能',ecosystem:'エコシステム',how:'はじめる',thesis:'信念',start:'構築',arch:'仕組み',net:'稼働状況'}},
-  ko:{html:'ko',name:'한국어',short:'한',langA:'언어',title:'OP_CAT Layer · 비트코인, 이제 프로그래밍 가능',off:'공식',snd:'피아노 사운드',nav:'주 메뉴',secs:'페이지 섹션',menu:'메뉴',
+  ko:{html:'ko',name:'한국어',short:'한',langA:'언어',title:'OP_CAT Layer · 비트코인, 이제 프로그래밍 가능',off:'공식',snd:'피아노 사운드',nav:'주 메뉴',secs:'페이지 섹션',desc:'비트코인, 이제 프로그래밍 가능. OP_CAT Layer는 비트코인 채굴자가 지키는 스마트 컨트랙트 네트워크로, 수수료는 모두 BTC로 냅니다. 메인넷 가동 중.',archL:'병합 채굴 도식: 비트코인 채굴자가 같은 작업으로 비트코인과 OP_CAT Layer를 함께 지키고, BTC는 브리지를 통해 두 체인 사이를 오갑니다.',menu:'메뉴',
       run:'메인넷 가동 중 · ',sh:'메인넷 · ',blk:'블록 #',stale:'메인넷 가동 중 · 최신 블록 보기',ago:['초 전','분 전','시간 전'],hr:['현재 해시레이트 약 ',''],hrV:'해시레이트 보기 ↗',
       every1:'약 1분마다 새 블록',every:'약 {n}분마다 새 블록',feeSub:'최근 평균 · BTC로 결제',hashP:'해시',netWait:'익스플로러에 연결 중…',netDown:'실시간 데이터를 불러오지 못했습니다.',netOld:'30분 넘게 새 블록이 없습니다.',satU:'sat',dots:{hero:'홈',origin:'기원',layer:'기능',ecosystem:'생태계',how:'시작',thesis:'신념',start:'구축',arch:'원리',net:'실시간'}}
 };
 const LANGS=Object.keys(UI);
 {const keep=v=>typeof v==='string'?v.replace(/OP_CAT Layer/g,'OP_CAT\u00a0Layer').replace(/AI (?=[^\x00-\x7f])/g,'AI\u00a0'):Array.isArray(v)?v.map(keep):v;for(const l in LX){const o=LX[l];for(const k in o.t)o.t[k]=keep(o.t[k]);o.f=keep(o.f);o.a=keep(o.a);o.s=keep(o.s)}}
-const FONTQ={'zh-tw':'Noto+Serif+TC:wght@900&family=Noto+Sans+TC:wght@400;500',ja:'Noto+Serif+JP:wght@900&family=Noto+Sans+JP:wght@400;500',ko:'Noto+Serif+KR:wght@900&family=Noto+Sans+KR:wght@400;500'};
+const FONTQ={zh:'Noto+Serif+SC:wght@900&family=Noto+Sans+SC:wght@400;500','zh-tw':'Noto+Serif+TC:wght@900&family=Noto+Sans+TC:wght@400;500',ja:'Noto+Serif+JP:wght@900&family=Noto+Sans+JP:wght@400;500',ko:'Noto+Serif+KR:wght@900&family=Noto+Sans+KR:wght@400;500'};
 let LANG='en';
 function browserLang(){for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''])){if(/^zh-(tw|hk|mo|hant)/i.test(l))return 'zh-tw';if(/^zh/i.test(l))return 'zh';if(/^ja/i.test(l))return 'ja';if(/^ko/i.test(l))return 'ko';if(/^en/i.test(l))return 'en'}return 'en'}
 function pickLang(){let q=null,sv=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}try{sv=localStorage.getItem('opcat-lang')}catch(e){}const ok=v=>{v=v&&String(v).toLowerCase();return LANGS.includes(v)?v:null};return ok(q)||ok(sv)||browserLang()}
@@ -649,7 +653,7 @@ function splitEl(el){const cl=el.cloneNode(true);cl.querySelectorAll('br').forEa
 
 function render(){
   const lx=LX[LANG],F=(f,i)=>lx?lx.f[i]:LANG==='zh'?[f[3],f[4]]:[f[1],f[2]],A=(a,i)=>lx?lx.a[i]:LANG==='zh'?[a[4],a[7]]:[a[3],a[6]],S=(s,i)=>lx?[lx.s[i][0],lx.s[i][1],s[2].map((l,k)=>[lx.s[i][2][k],l[1]])]:LANG==='zh'?[s[3],s[4],s[5]]:[s[0],s[1],s[2]];
-  $('#feats').innerHTML=FEATS.map((f,i)=>`<div class="card fd" style="--d:${300+i*110}ms"><span class="num">0${i+1}</span><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[f[0]]}</svg></div><h3>${F(f,i)[0]}</h3><p>${F(f,i)[1]}</p>${f[0]==='pick'?'<a class="stat" data-hr hidden href="https://mempool.opcatlabs.io/mining"></a>':''}</div>`).join('');
+  $('#feats').innerHTML=FEATS.map((f,i)=>`<div class="card fd" style="--d:${300+i*110}ms"><span class="num" aria-hidden="true">0${i+1}</span><div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[f[0]]}</svg></div><h3>${F(f,i)[0]}</h3><p>${F(f,i)[1]}</p>${f[0]==='pick'?'<a class="stat" data-hr hidden href="https://mempool.opcatlabs.io/mining"></a>':''}</div>`).join('');
   $('#apps').innerHTML=APPS.map((a,i)=>`<a class="card app fd${a[8]?' offi':''}" style="--d:${300+i*80}ms" href="${a[5]}" target="_blank" rel="noopener"><div class="top">${a[1]?`<img class="ai" src="apps/${a[1]}.png" alt="" width="42" height="42" loading="lazy">`:`<span class="mono" aria-hidden="true">${a[2]}</span>`}<span class="tag">${A(a,i)[0]}</span>${a[8]?`<span class="tag off">${U().off}</span>`:''}</div><h3>${a[0]}</h3><p>${A(a,i)[1]}</p><span class="go">${a[5].replace(/^https:\/\//,'').replace(/\/$/,'').split('/')[0]}</span></a>`).join('');
   $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="step fd" style="--d:${200+i*150}ms"><div class="dot">0${i+1}</div><h3>${S(s,i)[0]}</h3><p>${S(s,i)[1]}</p><div class="slinks">${S(s,i)[2].map(l=>`<a href="${l[1]}">${l[0]}</a>`).join('')}</div></div>`).join('');
   $$('[data-ico]').forEach(e=>{e.innerHTML=ICON[e.dataset.ico]||''});
@@ -662,7 +666,7 @@ function applyLang(){
   const u=U(),T=LX[LANG]?LX[LANG].t:LANG==='zh'?ZH:EN;document.documentElement.lang=u.html;fontFor(LANG);
   $$('[data-t]').forEach(e=>{const k=e.dataset.t,v=k in T?T[k]:EN[k];if(v!=null){e.innerHTML=v;if(e.classList.contains('sp'))splitEl(e)}});
   document.title=u.title;
-  const b=$('#bLang');b.textContent=u.short;b.lang=u.html;b.setAttribute('aria-label',u.langA+' · '+u.name);$$('#langs a').forEach(a=>{if(a.dataset.l===LANG)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});const sb=$('#bSnd');sb.title=u.snd;sb.setAttribute('aria-label',u.snd);$('header nav').setAttribute('aria-label',u.nav);$('#dots').setAttribute('aria-label',u.secs);$('#menuB').setAttribute('aria-label',u.menu);
+  const b=$('#bLang');b.textContent=u.short;b.lang=u.html;b.setAttribute('aria-label',u.langA+' · '+u.name);$$('#langs a').forEach(a=>{if(a.dataset.l===LANG)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});const sb=$('#bSnd');sb.title=u.snd;sb.setAttribute('aria-label',u.snd);$('header nav').setAttribute('aria-label',u.nav);$('#dots').setAttribute('aria-label',u.secs);$('#menuB').setAttribute('aria-label',u.menu);$('.arch').setAttribute('aria-label',u.archL);{const md=$('meta[name=description]');md&&md.setAttribute('content',u.desc)}
   {const c=document.querySelector('link[rel=canonical]');if(c){let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}q=q&&LANGS.includes(q.toLowerCase())&&q.toLowerCase()===LANG;c.href='https://chanxinzaiwo.github.io/opcatlabs-site/'+(q?'?lang='+LANG:'')}}
   render();ext();paintHR();NETK=null;paintNet();
 }
@@ -686,12 +690,12 @@ function agoT(raw,u){const sec=Math.max(0,Math.round(raw));return sec<60?sec+u.a
 function paintNet(){if(!NET||!$('#net')||document.hidden)return;const u=U(),now=Date.now()/1000,b=NET.b;
   if(b.length&&NET.seen!==null&&b[0].height>NET.seen)NET.newAt=Date.now();if(b.length)NET.seen=b[0].height;
   const hrOk=HR&&Date.now()-HRT<1800000,e=HR/1e18,hv=e<10?e.toFixed(1):Math.round(e);
-  let v3='—',s3='';{let fs=0,tx=0;b.forEach(x=>{const e=x.extras;if(e&&Number.isFinite(e.totalFees)&&e.totalFees>=0&&Number.isSafeInteger(x.tx_count)&&x.tx_count>1){fs+=e.totalFees;tx+=x.tx_count-1}});if(tx>=10)v3='≈'+Math.max(1,Math.round(fs/tx))+'<small>'+u.satU+'</small>'}if(v3!=='—')s3=u.feeSub;
+  let v3='—',s3='';{let fs=0,tx=0;b.forEach(x=>{const e=x.extras;if(e&&Number.isFinite(e.totalFees)&&e.totalFees>=0&&Number.isSafeInteger(x.tx_count)&&x.tx_count>1){fs+=e.totalFees;tx+=x.tx_count-1}});if(tx>=10){const a=fs/tx;v3='≈'+(a>=1?Math.round(a):a>=.05?a.toFixed(1):a>0?'<0.1':'0')+'<small>'+u.satU+'</small>'}}if(v3!=='—')s3=u.feeSub;
   const stale=!b.length||now-b[0].timestamp>1800||Date.now()-NET.okAt>600000,st=!stale?'':!b.length?(NET.fail?u.netDown:u.netWait):Date.now()-NET.okAt>600000?u.netDown:u.netOld,hs=b.length?b[0].id.slice(0,6)+'…'+b[0].id.slice(-4):'';$('#net').classList.toggle('stale',stale);$('#rbs').hidden=!b.length;
   const k=[b.length?b[0].id:'',NET.avg?(Math.round(NET.avg/60000)<=1?u.every1:u.every.replace('{n}',Math.round(NET.avg/60000))):'',hrOk?hv:'',v3,s3,b.length?agoT(now-b[0].timestamp,u):'',st,hs,LANG].join('|');
   if(k!==NETK){NETK=k;$('#nv1').textContent=b.length?'#'+b[0].height.toLocaleString('en-US'):'—';$('#ns1').textContent=NET.avg?(Math.round(NET.avg/60000)<=1?u.every1:u.every.replace('{n}',Math.round(NET.avg/60000))):'';
     $('#nv2').innerHTML=hrOk?hv+'<small>EH/s</small>':'—';$$('[data-hrs]').forEach(x=>{x.textContent=hrOk?hv+' EH/s':'';x.hidden=!hrOk});$('#nt1').href=b.length?EXP+'/block/'+b[0].id:EXP;$('#nv3').innerHTML=v3;$('#ns3').textContent=s3;
-    $('#nv4').textContent=b.length?agoT(now-b[0].timestamp,u):'—';$('#nt4').href=b.length?EXP+'/block/'+b[0].id:EXP;{const n4=$('#ns4');n4.textContent=hs?u.hashP+' ':'';if(hs){const h=document.createElement('span');h.className='nw';h.textContent=hs;n4.appendChild(h)}}{const ns=$('#nst');if(ns.textContent!==st)ns.textContent=st}}
+    $('#nv4').textContent=b.length?agoT(now-b[0].timestamp,u):'—';$('#nt4').href=b.length?EXP+'/block/'+b[0].id:EXP;{const n4=$('#ns4');n4.textContent=hs?u.hashP+' ':'';if(hs){const h=document.createElement('span');h.className='nw';h.textContent=hs;n4.appendChild(h)}}}{const ns=$('#nst'),on=secs[cur]&&secs[cur].id==='net';if(on!==(ns.getAttribute('role')==='status')){if(on)ns.setAttribute('role','status');else ns.removeAttribute('role')}if(ns.textContent!==st)ns.textContent=st}
   const rk=b.map(x=>x.id).join();if(rk!==RBK){RBK=rk;const fresh=Date.now()-NET.newAt<1500;$('#rb').innerHTML=b.map((x,i)=>`<a class="rbk${i===0&&fresh?' new':''}" href="${EXP}/block/${x.id}" target="_blank" rel="noopener"><b>#${x.height.toLocaleString('en-US')}</b><span></span></a>`).join('')}
   $$('#rb .rbk span').forEach((x,i)=>{if(b[i]){const t=agoT(now-b[i].timestamp,u);if(x.textContent!==t)x.textContent=t}})}
 var NETB=false,NETT=0;async function pullNet(){if(document.hidden||NETB)return;NETB=true;try{if(Date.now()-NETT<600000)return;const[d]=await Promise.allSettled([getJ('/api/v1/difficulty-adjustment')]);
@@ -705,7 +709,7 @@ pullTip();setInterval(pullTip,30000);pullNet();setInterval(pullNet,60000);setInt
 /* menu + header */
 const menu=$('#menu'),mb=$('#menuB');
 const behind=()=>[$('.skip'),$('main'),$('footer'),$('#dots')].filter(Boolean);
-function setMenu(v,to){if(menu.hidden===!v)return;menu.hidden=!v;document.documentElement.classList.toggle('menu-open',v);mb.setAttribute('aria-expanded',v);mb.textContent=v?'✕':'☰';behind().forEach(el=>{if(v)el.setAttribute('inert','');else el.removeAttribute('inert')});
+function setMenu(v,to){if(menu.hidden===!v)return;if(v){const lp=$('#langs');if(lp&&!lp.hidden){lp.hidden=true;$('#bLang').setAttribute('aria-expanded','false')}}menu.hidden=!v;document.documentElement.classList.toggle('menu-open',v);mb.setAttribute('aria-expanded',v);mb.textContent=v?'✕':'☰';behind().forEach(el=>{if(v)el.setAttribute('inert','');else el.removeAttribute('inert')});
   if(v){const f=menu.querySelector('a');f&&f.focus({preventScroll:true})}else if(to){to.setAttribute('tabindex','-1');to.focus({preventScroll:true})}else mb.focus({preventScroll:true})}
 mb.onclick=()=>setMenu(menu.hidden);menu.addEventListener('click',e=>{const a=e.target.closest('a');if(a||e.target===menu){const h=a&&a.getAttribute('href');setMenu(false,h&&h[0]==='#'?$(h):null)}});
 addEventListener('keydown',e=>{if(menu.hidden)return;if(e.key==='Escape'){setMenu(false);return}if(e.key!=='Tab')return;const it=$$('#hd a[href],#hd button,#menu a[href],#menu button').filter(el=>!el.disabled&&el.getClientRects().length&&getComputedStyle(el).visibility==='visible');if(!it.length)return;const f=it[0],l=it[it.length-1],ae=document.activeElement;if(!it.includes(ae)||ae===(e.shiftKey?f:l)){e.preventDefault();(e.shiftKey?l:f).focus()}});
@@ -729,7 +733,7 @@ const snd=(function(){let AC=null,master=null,rev=null,on=false,tg=0,want=false;
     const now=AC.currentTime;for(let k=VOX.length-1;k>=0;k--)if(VOX[k].end<now)VOX.splice(k,1);VOX.push({out,osc,end:t+dec});while(VOX.length>24){const o=VOX.shift();try{o.out.gain.setTargetAtTime(0,now,.03);o.osc.forEach(x=>x.stop(now+.2))}catch(e){}}}
   const play=(m,v,w)=>{if(on&&AC)key(m,v,AC.currentTime+(w||0))};
   return{
-    async toggle(){const id=++tg;want=!want;try{if(want){if(!AC)init();await AC.resume();if(AC.state!=='running')throw 0}if(id!==tg)return null;on=want;const t=AC.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(on?.95:0,t+.6);if(on){const c=CH[cur];play(c[0],.24,.1);play(c[1],.2,.16);play(c[2],.22,.22);play(SCN.btc[1],.5,.4)}}catch(e){if(id!==tg)return null;want=on=false}return on},
+    async toggle(){const id=++tg;want=!want;try{if(want){if(!AC)init();await AC.resume();if(AC.state!=='running')throw 0}if(id!==tg)return null;on=want;const t=AC.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(on?.95:0,t+.6);clearTimeout(snd.zz);if(!on)snd.zz=setTimeout(()=>{if(!want&&AC&&AC.state==='running')AC.suspend()},4500);if(on){const c=CH[cur];play(c[0],.24,.1);play(c[1],.2,.16);play(c[2],.22,.22);play(SCN.btc[1],.5,.4)}}catch(e){if(id!==tg)return null;want=on=false}return on},
     scene(sh){const S=SCN[sh];if(!S)return;cur=S[0];if(!on)return;const c=CH[S[0]],now=AC.currentTime,busy=now-last<.4;last=now;if(!busy){play(c[0],.24,0);play(c[1],.2,.05);play(c[2],.22,.1)}play(S[1],.55,busy?0:.16)},
     hover(i){if(!on)return;const c=CH[cur],ns=[c[1]+12,c[2]+12,c[3]+12,c[1]+24,c[2]+24,c[3]+24,c[1]+36,c[2]+36].map(m=>m<60?m+12:m).sort((a,b)=>a-b);play(ns[i%ns.length],.12,0)}
   }})();
@@ -751,14 +755,14 @@ addEventListener('scroll',()=>{if(!refresh.busy)keepPlace()},{passive:true});
 function track(){const y=scrollY+innerHeight*.5;let best=0;TOPS.forEach((t,i)=>{if(t<=y)best=i});
   if(JUMP){if(best===JUMP.i||performance.now()>JUMP.until)JUMP=null;else return}
   if(best!==cur){const first=cur<0;cur=best;mark();GL&&GL.go(secs[cur],first);if(!first)snd.scene(secs[cur].dataset.shape)}if(!ANCHOR&&!refresh.busy)keepPlace()}
-measure();addEventListener('scroll',track,{passive:true});dots();
+measure();addEventListener('scroll',track,{passive:true});dots();track();
 {let rq=0;const later=()=>{refresh.busy=true;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;refresh.busy=true;refresh();requestAnimationFrame(()=>{refresh.busy=false})})};addEventListener('resize',later,{passive:true});if('ResizeObserver' in window){const ro=new ResizeObserver(later);ro.observe($('main'));secs.forEach(x=>ro.observe(x))}document.fonts&&document.fonts.ready.then(later)}
 /* clicking an in-page link: go straight to the target shape, skip the ones flown past */
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="#"]');if(!a)return;const i=secs.findIndex(s=>'#'+s.id===a.getAttribute('href'));if(i>=0&&(i!==cur||JUMP)){ANCHOR=null;JUMP={i,until:performance.now()+1800};setTimeout(()=>{if(JUMP&&performance.now()>=JUMP.until){JUMP=null;track()}},1850)}if(i>=0&&e.detail===0&&!a.closest('#menu')){const h=secs[i].querySelector('.h');if(h){h.tabIndex=-1;requestAnimationFrame(()=>h.focus({preventScroll:true}))}}});
 ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{JUMP=null},{passive:true}));
 
 /* ---------- particle universe ---------- */
-let GL=null;
+var GL=null;
 function startGL(){
   if(!window.THREE)throw 0;
   const MOBILE=Math.min(innerWidth,innerHeight)<700,N=MOBILE?24000:56000,R=Math.random,TAU=Math.PI*2;
@@ -818,7 +822,7 @@ function startGL(){
   const idle=window.requestIdleCallback||(f=>setTimeout(f,120));setTimeout(()=>{const q=Object.keys(B);(function nx(){const n=q.shift();if(!n)return;need(n);idle(nx)})()},1800);
   const renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:false,powerPreference:'high-performance'});
   const basePR=()=>Math.min(MOBILE?1.5:2,devicePixelRatio||1);renderer.setPixelRatio(basePR());renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0x030205,1);
-  let lost=false,fresh=false;renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;document.body.classList.add('nogl')});renderer.domElement.addEventListener('webglcontextrestored',()=>{lost=false;fresh=true;renderer.setClearColor(0x030205,1)});
+  let lost=false,fresh=false,drawn=false;renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;document.body.classList.add('nogl')});renderer.domElement.addEventListener('webglcontextrestored',()=>{lost=false;fresh=true;renderer.setClearColor(0x030205,1)});
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,5000);camera.position.set(0,0,600);
   const geo=new THREE.BufferGeometry(),rnd=new Float32Array(N);for(let i=0;i<N;i++)rnd[i]=R();
   geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));['aFrom','aTo','cFrom','cTo'].forEach(k=>geo.setAttribute(k,new THREE.BufferAttribute(new Float32Array(N*3),3)));geo.setAttribute('aR',new THREE.BufferAttribute(rnd,1));
@@ -891,7 +895,7 @@ function startGL(){
   {let dq=null;const wd=()=>{const first=!dq;if(dq){if(dq.removeEventListener)dq.removeEventListener('change',wd);else dq.removeListener(wd)}dq=matchMedia('(resolution:'+(devicePixelRatio||1)+'dppx)');if(dq.addEventListener)dq.addEventListener('change',wd);else dq.addListener(wd);if(!first)onRsz()};wd()}
   let last=performance.now(),fpsN=0,fpsAcc=0,qual=2,pf=last,ema=1000/60,fc=0;const FMS=1000/60;
   function frame(now){requestAnimationFrame(frame);{const iv=now-pf;pf=now;if(iv>0&&iv<50)ema+=(iv-ema)*.05}if(document.hidden||lost||(++fc%Math.max(1,Math.floor(FMS/ema+.25))))return;if(fresh)sizeAll();const raw=now-last,dt=Math.min(.05,raw/1000);last=now;const t=now/1000;
-    if(now>2500&&qual>0&&raw<250){fpsAcc+=raw;if(++fpsN>=90){const avg=fpsAcc/fpsN;fpsN=0;fpsAcc=0;if(avg>40){qual--;if(qual===1){if(after){composer.removePass(after);after.textureComp.dispose();after.textureOld.dispose();after.shaderMaterial.dispose();after.copyFsQuad.material.dispose();after=null}}else if(film)film.enabled=false;sizeAll()}}}
+    if(now>2500&&qual>0&&raw<1000){fpsAcc+=raw;if(++fpsN>=90){const avg=fpsAcc/fpsN;fpsN=0;fpsAcc=0;if(avg>40){qual--;if(qual===1){if(after){composer.removePass(after);after.textureComp.dispose();after.textureOld.dispose();after.shaderMaterial.dispose();after.copyFsQuad.material.dispose();after=null}}else{if(film)film.enabled=false;if(bloom)bloom.enabled=false}sizeAll()}}}
     const dy=scrollY-lastSY;lastSY=scrollY;sv+=(Math.max(-60,Math.min(60,dy))-sv)*.1;
     mat.uniforms.uTime.value=t;mouse.push*=.96;mat.uniforms.uPush.value+=((RM?0:Math.min(1,mouse.push))-mat.uniforms.uPush.value)*.08;mat.uniforms.uMouse.value.set(mouse.x*2,-mouse.y*2);
     if(hole){const u=hole.uniforms;u.uS.value+=((RM?0:Math.min(1,mouse.push*1.2))-u.uS.value)*.12;hole.enabled=u.uS.value>=.002;u.uC.value.set(mouse.x+.5,.5-mouse.y);u.uA.value=innerWidth/innerHeight;u.uT.value=t}
@@ -904,21 +908,21 @@ function startGL(){
     camPos.lerp(tgt,.045);const mp=Math.min(1,(now-morphT0)/morphDur),punch=RM?0:Math.sin(mp*Math.PI);
     camera.position.set(camPos.x+mouse.x*14+Math.sin(t*.21)*6,camPos.y-mouse.y*10+Math.cos(t*.17)*4+par*14,camPos.z+Math.sin(t*.13)*8+punch*20);
     camera.fov=50+punch*5;vo[0]+=(tvo[0]-vo[0])*.05;vo[1]+=(tvo[1]-vo[1])*.05;
-    const vy=vo[1]+(narrow()&&shape==='steps'?Math.max(0,par)*.9:0);if(Math.abs(vo[0])>.002||Math.abs(vy)>.002)camera.setViewOffset(innerWidth,innerHeight,-vo[0]*innerWidth,vy*innerHeight,innerWidth,innerHeight);else camera.clearViewOffset();
+    const vy=vo[1]+(narrow()&&shape==='steps'?Math.max(0,par)*.9:0);if(Math.abs(vo[0])>.002||Math.abs(vy)>.002)camera.setViewOffset(innerWidth,innerHeight,-vo[0]*Math.min(innerWidth,1900),vy*innerHeight,innerWidth,innerHeight);else camera.clearViewOffset();
     camera.updateProjectionMatrix();camera.lookAt(look);
     stars.rotation.y=t*.003+scrollY*.00005;
     const M=MOOD[shape]||MOOD.btc;neb.forEach((n,i)=>{n.t.setRGB(M[i][0]*.55,M[i][1]*.55,M[i][2]*.55);n.c.lerp(n.t,.025);n.sp.material.color.copy(n.c)});
     mat.uniforms.uFocus.value+=(camPos.length()-mat.uniforms.uFocus.value)*.08;
     if(film)film.uniforms.uAmt.value=.004+punch*.018+Math.abs(sv)*.0006;
     if(bloom)bloom.strength=1.1+Math.sin(t*.6)*.08;
-    if(composer)composer.render();else renderer.render(scene,camera);if(fresh){fresh=false;document.body.classList.remove('nogl')}}
+    if(composer)composer.render();else renderer.render(scene,camera);if(fresh||!drawn){fresh=false;drawn=true;if(!lost)document.body.classList.remove('nogl')}}
   sizeAll();requestAnimationFrame(frame);
   return{go}
 }
 const boot=()=>{if(canGL){try{GL=startGL()}catch(e){document.body.classList.add('nogl')}}cur=-1;track()};
 /* reduced motion or no WebGL: keep the static starfield and skip the 3D library entirely */
 const canGL=(()=>{if(RM)return false;try{const c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl');if(!g)return false;const x=g.getExtension('WEBGL_lose_context');x&&x.loseContext();return true}catch(e){return false}})();
-if(!canGL)document.body.classList.add('nogl');
+document.body.classList.add('nogl');
 const lib=canGL?new Promise(r=>{const sc=document.createElement('script');sc.src='vendor/three-r128-bundle.js';sc.onload=r;sc.onerror=r;document.head.appendChild(sc)}):Promise.resolve();
 const sheet=()=>{const l=$('#site-fonts');return !l||l.media==='all'?Promise.resolve():new Promise(r=>{l.addEventListener('load',r,{once:true});l.addEventListener('error',r,{once:true})})};
 const fonts=canGL&&document.fonts&&document.fonts.load?Promise.race([sheet().then(()=>Promise.all([document.fonts.load('700 100px "Space Grotesk"','B'),document.fonts.load('700 100px "JetBrains Mono"','OP_CAT')])).catch(()=>{}),new Promise(r=>setTimeout(r,500))]):Promise.resolve();
