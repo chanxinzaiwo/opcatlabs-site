@@ -103,7 +103,7 @@ main{position:relative;z-index:3}
 .sec{position:relative;min-height:100vh;min-height:100svh;padding:max(14vh,110px) var(--pad);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
 .wrap{width:100%;max-width:var(--wmax);margin:0 auto;position:relative}
 .k{font:400 clamp(11px,.9vw,13px) var(--mono);letter-spacing:.42em;color:var(--btc);text-transform:uppercase;margin:0 0 22px;text-shadow:0 1px 12px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9)}
-#layer .k,#ecosystem .k,#thesis .k{display:inline-block;padding:5px 8px 5px 13px;border-radius:999px;background:rgba(3,2,5,.62);backdrop-filter:blur(4px)}
+#layer .k,#ecosystem .k,#thesis .k,#net .k{display:inline-block;padding:5px 8px 5px 13px;border-radius:999px;background:rgba(3,2,5,.62);backdrop-filter:blur(4px)}
 @media (max-width:380px){html[lang=en] #hero .h{font-size:min(38px,calc((100vw - 2 * var(--pad)) / 8.4))}}
 .h{font-family:var(--serif);font-weight:900;font-size:clamp(38px,5.6vw,96px);line-height:1.08;letter-spacing:.005em;margin:0;text-wrap:balance;text-shadow:0 2px 40px rgba(0,0,0,.95),0 0 90px rgba(0,0,0,.6)}
 .h .o{color:var(--btc)}
@@ -112,7 +112,7 @@ main{position:relative;z-index:3}
 @media (forced-colors:active){.xl,.xl .ch{color:CanvasText;background:none;filter:none}}
 .s{font-size:clamp(16px,1.35vw,21px);line-height:1.65;color:var(--mute);margin:26px 0 0;max-width:36em;font-weight:400;text-wrap:pretty}
 .s b{color:var(--paper);font-weight:500}
-.m{font:400 12px var(--mono);letter-spacing:.28em;color:var(--mute);margin:22px 0 0}.m a,.nw{white-space:nowrap}
+.m{font:400 12px var(--mono);letter-spacing:.16em;color:var(--mute);margin:22px 0 0}.m a,.nw{white-space:nowrap}
 .left{max-width:min(640px,100%)}#net .left{max-width:min(820px,100%)}
 .right{margin-left:auto;max-width:min(max(640px,40vw),720px,100%)}
 .ctr{text-align:center;margin:0 auto}.ctr .s{margin-left:auto;margin-right:auto}
@@ -185,7 +185,7 @@ main:focus,.sec .h[tabindex="-1"]:focus{outline:none}
 .tag.off{color:var(--btc);border-color:rgba(247,147,26,.45)}
 .tag{font:400 10px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ice);border:1px solid rgba(143,216,232,.3);border-radius:999px;padding:4px 9px}
 .app h3{margin-top:20px}
-.app .go{margin-top:auto;padding-top:20px;font:400 12px var(--mono);letter-spacing:.12em;white-space:nowrap;color:var(--dim);transition:color .3s}
+.app .go{margin-top:auto;padding-top:20px;font:400 12px var(--mono);letter-spacing:.03em;white-space:nowrap;color:var(--dim);transition:color .3s}
 .app:hover .go{color:var(--ember)}
 .app .go::after{content:" ↗";content:" ↗"/""}
 
@@ -219,7 +219,7 @@ footer{position:relative;z-index:3;border-top:1px solid var(--line);background:l
 .fgrid p{font-size:14px;line-height:1.7;color:var(--mute);margin:18px 0 0;max-width:24em}
 .fbot{max-width:var(--wmax);margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 12px var(--mono);letter-spacing:.12em;color:var(--dim)}
 @media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
-@media (max-width:860px){.sec{padding-top:max(12vh,96px);padding-bottom:max(8vh,64px)}.right{margin-left:0}#how .wrap{padding-top:16vh}#origin .wrap{padding-top:14vh}}
+@media (max-width:860px){.sec{padding-top:max(12vh,96px);padding-bottom:max(5vh,40px)}.right{margin-left:0}#how .wrap{padding-top:16vh}#origin .wrap{padding-top:14vh}}
 #layer .grid{margin-top:clamp(56px,8vh,100px)}
 #ecosystem .grid{margin-top:40px}
 /* an incomplete last row of apps sits centred */
@@ -228,7 +228,7 @@ footer{position:relative;z-index:3;border-top:1px solid var(--line);background:l
 @media (min-width:1101px){#ecosystem{padding-top:max(11vh,96px);padding-bottom:max(9vh,72px)}#ecosystem .grid{margin-top:clamp(24px,3.5vh,36px)}#apps .app{min-height:0}#apps .app .go{padding-top:16px}}
 @media (max-width:860px){#hero{justify-content:flex-end;padding-bottom:max(10vh,70px)}}
 #start .s{max-width:28em}
-.wnote{display:none;margin:22px auto 0;font-size:13px;line-height:1.7;color:var(--paper);opacity:.82;padding:8px 14px;border-radius:12px;background:rgba(3,2,5,.6);box-sizing:border-box;max-width:24em;text-wrap:balance}.wnote a{color:var(--ember);text-decoration:underline;text-decoration-color:rgba(255,181,77,.4);text-underline-offset:4px;white-space:nowrap}
+.wnote{display:none;margin:14px auto 0;font-size:12px;line-height:1.7;color:var(--paper);opacity:.7;padding:0;text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9);box-sizing:border-box;max-width:24em;text-wrap:balance}.wnote a{color:var(--ember);text-decoration:underline;text-decoration-color:rgba(255,181,77,.4);text-underline-offset:4px;white-space:nowrap}
 @media (max-width:860px),(hover:none) and (pointer:coarse){.wnote{display:block}}
 
 @media (max-width:860px){.card{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,rgba(14,10,6,.8),rgba(6,4,3,.72))}}
@@ -249,13 +249,13 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
 #feats .card p,#feats .card .stat{grid-column:1/-1}#feats .card .stat{justify-self:start}#feats .card p{margin-top:10px}
 }
 /* how it works: one set of miners, two chains */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:clamp(32px,5vw,72px);align-items:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(600px,40vw));gap:clamp(32px,5vw,72px);align-items:center}
 @media (min-width:1800px){:root{--wmax:1400px}#thesis .left{max-width:min(980px,100%)}}
 @media (min-width:2300px){:root{--wmax:1560px}}
 @media (max-width:960px){.split{grid-template-columns:minmax(0,1fr)}}
 .arch{margin:0;display:grid;justify-items:center;padding:26px 22px 22px;border-radius:20px;background:linear-gradient(180deg,rgba(12,8,5,.74),rgba(5,4,3,.64));border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .arch .an{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:1px solid rgba(247,147,26,.55);background:rgba(247,147,26,.09);box-shadow:0 0 30px -8px rgba(247,147,26,.5)}
-.arch .an svg{width:22px;height:22px;fill:none;stroke:var(--btc);stroke-width:1.6}.arch .an b{font:500 15px var(--sans)}.arch .mm .hrs{color:var(--ember);text-decoration:underline;text-decoration-color:rgba(255,181,77,.4);text-underline-offset:4px;white-space:nowrap}.arch .mm .hrs::after{content:" ↗";content:" ↗"/"";font-size:.9em}.arch .mm .hrs::before{content:" · "}.arch .mm .hrs:hover{text-decoration:underline}
+.arch .an svg{width:22px;height:22px;fill:none;stroke:var(--btc);stroke-width:1.6}.arch .an b{font:500 15px var(--sans)}.arch .mm .hrs{color:var(--ember);text-decoration:underline;text-decoration-color:rgba(255,181,77,.4);text-underline-offset:4px;white-space:nowrap}.arch .mm .hrs::after{content:" ↗";content:" ↗"/"";font-size:.9em}.arch .mm:has(.hrs[hidden]) .sep{display:none}.arch .mm .hrs:hover{text-decoration:underline}
 .arch .mm{margin:12px 0 0;font:400 12.5px var(--mono);letter-spacing:.08em;color:var(--mute);text-align:center}
 .fork{width:64%;height:44px;overflow:visible}.fork path{fill:none;stroke:rgba(247,147,26,.45);stroke-width:1.5;vector-effect:non-scaling-stroke}.fork .fx{stroke:var(--ember);stroke-width:2.5;stroke-dasharray:3 22;animation:flow 1.6s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-25}}
@@ -271,7 +271,7 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
 .br{align-self:center;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:150px;text-align:center}
 .br .arr{font-size:22px;line-height:1;color:var(--btc);animation:brp 2.4s ease-in-out infinite}@keyframes brp{50%{opacity:.4}}
 .br b{font:500 14px var(--sans)}.br small{font-size:11.5px;line-height:1.5;color:var(--mute)}
-@media (max-width:600px){.arch{padding:20px 12px 16px}.chains{gap:8px}.chain{padding:12px 8px}.chain h3{font-size:14px;min-height:2.5em;display:flex;align-items:center;justify-content:center}.chain small{font-size:11px}.br{max-width:92px}.br small{font-size:10.5px}.arch .an{padding:9px 14px}.arch .an b{font-size:14px}.fork{width:70%}}
+@media (max-width:600px){.arch{padding:20px 12px 16px}.chains{gap:8px}.chain{padding:12px 8px}.chain h3{font-size:14px;min-height:2.5em;display:flex;align-items:center;justify-content:center}.chain small{font-size:11px}.br{max-width:78px}.br small{font-size:10.5px}.arch .an{padding:9px 14px}.arch .an b{font-size:14px}.fork{width:70%}}
 /* live network panel */
 .ldot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7CF0A0;box-shadow:0 0 10px #7CF0A0;margin-right:10px;vertical-align:.12em;animation:pulse 2s ease-in-out infinite}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:48px}
@@ -294,6 +294,20 @@ a.tile{position:relative}a.tile .lb{padding-right:18px}a.tile::after{content:"�
 @media print{:root{--void:#fff;--paper:#111;--mute:#333;--dim:#444;--btc:#8a4500;--ember:#8a4500;--ice:#20566a;--line:#aaa}html,body,footer{background:#fff!important;color:#111}#hd,#gl,#flash,#dots,#menu,.skip,.scrollcue,.backdrop::before,body.nogl::before{display:none!important}.sec{display:block;min-height:0!important;padding:16pt 0!important}.fd,.ch{opacity:1!important;transform:none!important;filter:none!important;animation:none!important;transition:none!important}.h,.xl{font-size:24pt}.xl,.xl .ch{color:#111;background:none}main *,footer *{text-shadow:none!important}.card,.step{break-inside:avoid}.card,.code,.btn,.btn.ghost,.step a,.app{color:#111;background:#fff;border:1px solid #aaa;box-shadow:none;backdrop-filter:none}}
 @media (max-height:520px){.scrollcue{display:none}}
 @media (max-width:360px){html[lang=ja] .xl{font-size:27px}}
+
+/* hero: the bold claim stands on its own line */
+#hero .s b{display:block;margin-bottom:.2em}
+/* CJK kickers: tighter tracking so words do not fall apart into single characters */
+:is(html[lang^=zh],html[lang=ja],html[lang=ko]) .k{letter-spacing:.18em}
+/* feature cards are not links: no lift, no spotlight */
+div.card:hover{transform:none;box-shadow:none;border-color:rgba(246,239,226,.22)}div.card:hover::before{opacity:0}
+/* touch: no sticky hover lift; a short press response instead */
+.btn,.step a,a.card,a.tile,.rbk,.live,.ib{-webkit-tap-highlight-color:transparent}
+@media (hover:none){.btn:hover,a.card:hover,a.tile:hover{transform:none}}
+.btn:active,.step a:active,a.card:active,a.tile:active,.rbk:active,.live:active,.ib:active{transform:scale(.97);transition-duration:.08s}
+@media (max-width:600px){.arch .mm .sep{display:none}.arch .mm .hrs:not([hidden]){display:block;margin-top:4px}}
+#nv4 small{font-size:.42em;font-weight:400;color:var(--mute);margin-left:2px;letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){.btn:active,.step a:active,a.card:active,a.tile:active,.rbk:active,.live:active,.ib:active{transform:none}}
 </style>
 <noscript><style>.ch,.fd{opacity:1!important;transform:none!important;filter:none!important}#bLang,#bSnd,#menuB,#dots,.grid:empty,.steps:empty{display:none}</style></noscript>
 </head>
@@ -516,8 +530,8 @@ function startGL(){
   const NMQ=matchMedia('(max-width:860px)'),narrow=()=>NMQ.matches;
   if(document.fonts&&document.fonts.load){const ok=f=>document.fonts.check(f);const fb='700 100px "Space Grotesk"',fc='700 100px "JetBrains Mono"';const pending=[!ok(fb)&&'btc',!ok(fc)&&'cat'].filter(Boolean);
     if(pending.length)Promise.all([document.fonts.load(fb,'B'),document.fonts.load(fc,'OP_CAT')]).then(()=>{if(!ok(fb)&&!ok(fc))return;pending.forEach(n=>{if(!SH[n])return;delete SH[n];if(n!==shape)return;const S=need(n);if(mat.uniforms.uT.value<1){geo.attributes.aTo.array.set(S.p);geo.attributes.cTo.array.set(S.c);geo.attributes.aTo.needsUpdate=geo.attributes.cTo.needsUpdate=true}})},()=>{})}
-  let began=false;function go(sec,first,quiet){if(first&&began&&sec.dataset.shape===shape)first=quiet=true;began=true;const sh=sec.dataset.shape;if(sh!==shape||first)morphTo(sh,first);const c=(sec.dataset.cam||'0,0,200').split(',').map(Number);const port=innerWidth/innerHeight<.8;tgt.set(c[0],c[1],c[2]*(narrow()?(port?parseFloat(sec.dataset.zm||1.35):1.35):1));
-    {const n=narrow(),pt=innerWidth<innerHeight*1.25;tvo=((n&&pt)?sec.dataset.vom:sec.dataset.vo||'0,0').split(',').map(Number);if(n&&!pt&&tvo[0])tvo[0]=Math.max(.34,Math.abs(tvo[0]))}if(!first&&!quiet){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;if(!RM)f.classList.add('go')}}
+  let began=false;function go(sec,first,quiet){if(first&&began&&sec.dataset.shape===shape)first=quiet=true;began=true;const sh=sec.dataset.shape;if(sh!==shape||first)morphTo(sh,first);const c=(sec.dataset.cam||'0,0,200').split(',').map(Number);const port=innerWidth/innerHeight<.8;const fit=!narrow()&&sec.dataset.fit?(()=>{const P=sec.dataset.fit.split(',').map(x=>x.split(':').map(Number)),W=innerWidth;let a=P[0],b=P[P.length-1];if(W<=a[0])return[a[1],a[2]];if(W>=b[0])return[b[1],b[2]];for(let i=1;i<P.length;i++)if(W<=P[i][0]){a=P[i-1];b=P[i];break}const t=(W-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]})():null;tgt.set(c[0],c[1],c[2]*(narrow()?(port?parseFloat(sec.dataset.zm||1.35):1.35):fit?fit[1]:1));
+    {const n=narrow(),pt=innerWidth<innerHeight*1.25;tvo=((n&&pt)?sec.dataset.vom:sec.dataset.vo||'0,0').split(',').map(Number);if(fit)tvo[0]=fit[0];if(n&&!pt&&tvo[0])tvo[0]=Math.max(.34,Math.abs(tvo[0]))}if(!first&&!quiet){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;if(!RM)f.classList.add('go')}}
   const SPIN={btc:.0,cat:0,knot:.12,orbit:.07,steps:0,vortex:.1,end:0};
   const mouse={x:0,y:0,push:0,lx:null,ly:null};
   addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5;if(e.pointerType!=='mouse')return;if(mouse.lx!=null){const sp=Math.hypot(e.clientX-mouse.lx,e.clientY-mouse.ly);mouse.push=Math.min(1.4,mouse.push+sp/260)}mouse.lx=e.clientX;mouse.ly=e.clientY},{passive:true});
@@ -562,7 +576,7 @@ if(canGL)requestAnimationFrame(()=>setTimeout(()=>{try{const G=startGL();window.
 </script>
 
 
-  <section class="sec" id="origin" data-shape="cat" data-vo="-.36,0" data-vom="0,.33" data-zm="2.1" data-cam="0,0,214">
+  <section class="sec" id="origin" data-shape="cat" data-vo="-.27,0" data-fit="860:-.405:2.35,1024:-.33:1.45,1440:-.27:1" data-vom="0,.33" data-zm="1.94" data-cam="0,0,232">
     <div class="wrap"><div class="right backdrop">
       <p class="k fd" style="--d:150ms" data-t="oK">2010 · Disabled</p>
       <h2 class="h sp" data-t="oH">Satoshi closed a door.</h2>
@@ -591,7 +605,7 @@ if(canGL)requestAnimationFrame(()=>setTimeout(()=>{try{const G=startGL();window.
       </div>
       <figure class="arch fd" style="--d:500ms" aria-label="">
         <div class="an"><svg viewBox="0 0 32 32" aria-hidden="true" data-ico="pick"></svg><b data-t="aMi">Bitcoin miners</b></div>
-        <p class="mm"><span data-t="aMM">Merged mining · one proof of work</span><a class="hrs" href="https://mempool.opcatlabs.io/mining" data-hrs hidden></a></p>
+        <p class="mm"><span data-t="aMM">Merged mining · one proof of work</span><span class="sep" aria-hidden="true"> · </span><a class="hrs" href="https://mempool.opcatlabs.io/mining" data-hrs hidden></a></p>
         <svg class="fork" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><path d="M200 0V18H70V48M200 18H330V48"/><path class="fx" d="M200 0V18H70V48M200 18H330V48"/></svg>
         <div class="chains">
           <div class="chain c1"><h3 data-t="aBtc">Bitcoin</h3><div class="blks" aria-hidden="true"><i></i><i></i><i></i></div><small data-t="aBtcS">Proof of work<br>BTC</small></div>
@@ -723,7 +737,7 @@ const STEPS=[
 const ZH={
   nEco:'生态',nBridge:'跨链桥 ↗',nDocs:'文档 ↗',nIntro:'万链归一 ↗',docs:'开发文档 ↗',startDn:'开始上手 ↓',startS:'开始上手',skip:'跳到正文',sndL:'钢琴音效',explorer:'区块浏览器 ↗',getW:'安装 Catena Wallet ↗',official:'官方',live:'主网已上线 · 区块浏览器',scroll:'向下滚动',
   heroH:'比特币，<br>从此<span class="o">可编程。</span>',
-  heroS:'<b>比特币矿工守护的智能合约网络。</b>原生代币、应用与 AI 智能体，全程用 BTC 付手续费。',
+  heroS:'<b>比特币矿工守护的智能合约网络。</b>原生代币、<span class=\'nw\'>应用</span>与 AI 智能体，全程用 BTC 付手续费。',
   oK:'2010 · 尘封',oH:'中本聪，<br>关上了一扇门。',
   oS:'门后是一个叫 <b>OP_CAT</b> 的比特币指令，它只做一件事：<b>把两段数据<span class="nw">拼在一起。</span></b>看似简单，却是实现链上合约的基石。沉睡十几年后，它在 OP_CAT Layer 上重新启用。',
   film:'体验完整故事&nbsp;↗',oM:'0x7e · <a href="https://github.com/bitcoin/bitcoin/commit/4bd188c4383d6e614e18f79dc337fbabe8464c82">代码提交 4bd188c ↗</a> · <span class="nw">2010.08.15</span>',
@@ -742,7 +756,7 @@ const LX={
 'zh-tw':{
   t:{nEco:'生態',nBridge:'跨鏈橋 ↗',nDocs:'開發文件 ↗',nIntro:'萬鏈歸一 ↗',docs:'開發文件 ↗',startDn:'開始上手 ↓',startS:'開始上手',skip:'跳到主要內容',sndL:'鋼琴音效',explorer:'區塊瀏覽器 ↗',getW:'安裝 Catena Wallet ↗',live:'主網已上線 · 區塊瀏覽器',scroll:'向下捲動',
     heroH:'比特幣，<br>從此<span class="o">可編程。</span>',
-    heroS:'<b>比特幣礦工守護的智慧合約網路。</b>原生代幣、應用與 AI 代理，全程用 BTC 支付手續費。',
+    heroS:'<b>比特幣礦工守護的智慧合約網路。</b>原生代幣、<span class=\'nw\'>應用</span>與 AI 代理，全程用 BTC 支付手續費。',
     oK:'2010 · 塵封',oH:'中本聰，<br>關上了一扇門。',
     oS:'門後是一個叫 <b>OP_CAT</b> 的比特幣指令，它只做一件事：<b>把兩段資料<span class="nw">拼接在一起。</span></b>看似簡單，卻是實現鏈上合約的基石。沉睡十多年後，它在 OP_CAT Layer 上重新啟用。',
     film:'體驗完整故事&nbsp;↗',oM:'0x7e · <a href="https://github.com/bitcoin/bitcoin/commit/4bd188c4383d6e614e18f79dc337fbabe8464c82">提交紀錄 4bd188c ↗</a> · <span class="nw">2010.08.15</span>',
@@ -786,7 +800,7 @@ ja:{
     m0:'マシン同士が、ビットコインで支払い合う。',m1:'あらゆる証明を、ビットコインが検証する。',m2:'あらゆるチェーンが、ビットコインで決済する。',m3:'ビットコインが、新たな重力の中心になる。',
     cH:'<span class="nw">今日から使おう。</span><br><span class="nw">ビットコイン上で</span><span class="nw">つくろう。</span>',cN:'Catena Wallet は PC 版 Chrome 専用です。',join:'Telegram に参加 ↗',
     fTag:'ビットコインのマイナーが守る、スマートコントラクトのネットワーク。量子時代に備え、AI エージェントのために設計されています。',
-    aK:'仕組み',aH:'<span class=\'nw\'>同じマイナー、</span><br><span class=\'nw\'>2つのチェーン。</span>',aS:'マイナーはビットコインをマイニングしながら、同じ計算力で OP_CAT Layer のブロックも生成します。BTC はブリッジで2つのチェーンを行き来します。',aMi:'ビットコインマイナー',aMM:'マージマイニング · 同じプルーフ・オブ・ワーク',aBtc:'ビットコイン',aBtcS:'プルーフ・オブ・ワーク<br>BTC',aBr:'BTC ブリッジ',aCatS:'スマートコントラクト<br>CAT20 / CAT721<br>手数料は BTC',nK:'ネットワークの今',nH:'<span class=\'nw\'>いま稼働中。</span><br><span class=\'nw\'>全ブロックを</span><span class=\'nw\'>確認できる。</span>',nL1:'ブロック高',nL2:'ハッシュレート',nL2s:'ビットコインとマージマイニング',nL3:'1取引あたりの手数料',nL4:'最新ブロック',nR:'最近のブロック',nSrc:'OP_CAT Layer エクスプローラーのリアルタイムデータ&nbsp;↗',
+    aK:'仕組み',aH:'<span class=\'nw\'>同じマイナー、</span><br><span class=\'nw\'>2つのチェーン。</span>',aS:'マイナーはビットコインをマイニングしながら、同じ計算力で OP_CAT Layer のブロックも生成します。BTC はブリッジで2つのチェーンを行き来します。',aMi:'ビットコインマイナー',aMM:'マージマイニング · 同じプルーフ・オブ・ワーク',aBtc:'ビットコイン',aBtcS:'<span class=\'nw\'>プルーフ・</span><span class=\'nw\'>オブ・ワーク</span><br>BTC',aBr:'BTC ブリッジ',aCatS:'<span class=\'nw\'>スマート</span><span class=\'nw\'>コントラクト</span><br>CAT20 / CAT721<br>手数料は BTC',nK:'ネットワークの今',nH:'<span class=\'nw\'>いま稼働中。</span><br><span class=\'nw\'>全ブロックを</span><span class=\'nw\'>確認できる。</span>',nL1:'ブロック高',nL2:'ハッシュレート',nL2s:'ビットコインとマージマイニング',nL3:'1取引あたりの手数料',nL4:'最新ブロック',nR:'最近のブロック',nSrc:'OP_CAT Layer エクスプローラーのリアルタイムデータ&nbsp;↗',
     fRes:'リソース',fIntro:'すべてのチェーンはひとつへ',fDocs:'ドキュメント',fExp:'エクスプローラー',fTest:'テストネット・エクスプローラー',fCom:'コミュニティ',fBlog:'ブログ',fBot:'ビットコインの未来をつくる。'},
   f:[['スマートコントラクト','ボールト、スワップ、レンディング、ゲームが、オンチェーンで自動的に動きます。'],
      ['ネイティブ BTC ブリッジ','ビットコインと OP_CAT Layer の間で、ネイティブ BTC を双方向に移動できます。'],
@@ -906,7 +920,7 @@ let TIPH=null;function paintTip(){if(!TIP)return;const raw=Date.now()/1000-TIP.t
   html='<span class="lp">'+u.run+'</span><span class="ls">'+u.sh+'</span>'+u.blk+TIP.h.toLocaleString('en-US')+(raw<-120?'':' · '+ago)}if(html===TIPH&&!blk.hidden)return;TIPH=html;live.classList.toggle('stale',old);blk.innerHTML=html;blk.hidden=false;st.hidden=true}
 async function getJ(path){const c=new AbortController(),tm=setTimeout(()=>c.abort(),8000);try{const r=await fetch('https://mempool.opcatlabs.io'+path,{cache:'no-store',signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(tm)}}
 async function pullTip(){if(document.hidden||BUSY)return;BUSY=true;try{const d=await getJ('/api/v1/blocks'),b=Array.isArray(d)?d[0]:null;
-  if(!b||!Number.isSafeInteger(b.height)||b.height<0||!Number.isSafeInteger(b.timestamp)||b.timestamp<=0)throw 0;if(TIP&&b.height<TIP.h)return;if(TIP&&b.height>TIP.h){dot.classList.remove('new');void dot.offsetWidth;dot.classList.add('new')}TIP={h:b.height,t:b.timestamp};NET.okAt=Date.now();NET.fail=0;NET.b=d.filter(x=>x&&Number.isSafeInteger(x.height)&&Number.isSafeInteger(x.timestamp)&&typeof x.id==='string'&&/^[0-9a-f]{64}$/.test(x.id)).slice(0,6);paintTip();paintNet()}catch(e){NET.fail=(NET.fail||0)+1;paintNet();if(!TIP&&!RETRY)RETRY=setTimeout(()=>{RETRY=0;pullTip()},8000)}finally{BUSY=false}}
+  if(!b||!Number.isSafeInteger(b.height)||b.height<0||!Number.isSafeInteger(b.timestamp)||b.timestamp<=0)throw 0;if(TIP&&b.height<TIP.h)return;if(TIP&&b.height>TIP.h){dot.classList.remove('new');void dot.offsetWidth;dot.classList.add('new')}TIP={h:b.height,t:b.timestamp};NET.okAt=Date.now();NET.fail=0;NET.b=d.filter(x=>x&&Number.isSafeInteger(x.height)&&Number.isSafeInteger(x.timestamp)&&typeof x.id==='string'&&/^[0-9a-f]{64}$/.test(x.id)).slice(0,6);paintTip();paintNet()}catch(e){NET.fail=(NET.fail||0)+1;if(!TIP)live.classList.add('stale');paintNet();if(!TIP&&!RETRY)RETRY=setTimeout(()=>{RETRY=0;pullTip()},8000)}finally{BUSY=false}}
 /* live network panel: blocks, block time, fee */
 var NET={b:[],avg:null,seen:null,newAt:0,okAt:0,fail:0},EXP='https://mempool.opcatlabs.io',NETK=null,RBK=null;
 function agoT(raw,u){const sec=Math.max(0,Math.round(raw));return sec<60?sec+u.ago[0]:sec<3600?Math.floor(sec/60)+u.ago[1]:Math.floor(sec/3600)+u.ago[2]}
@@ -918,7 +932,7 @@ function paintNet(){if(!NET||!$('#net')||document.hidden)return;const u=U(),now=
   const k=[b.length?b[0].id:'',NET.avg?(Math.round(NET.avg/60000)<=1?u.every1:u.every.replace('{n}',Math.round(NET.avg/60000))):'',hrOk?hv:'',v3,s3,b.length?agoT(now-b[0].timestamp,u):'',st,hs,LANG].join('|');
   if(k!==NETK){NETK=k;$('#nv1').textContent=b.length?'#'+b[0].height.toLocaleString('en-US'):'—';$('#ns1').textContent=NET.avg?(Math.round(NET.avg/60000)<=1?u.every1:u.every.replace('{n}',Math.round(NET.avg/60000))):'';
     $('#nv2').innerHTML=hrOk?hv+'<small>EH/s</small>':'—';$$('[data-hrs]').forEach(x=>{x.textContent=hrOk?hv+' EH/s':'';x.hidden=!hrOk});$('#nt1').href=b.length?EXP+'/block/'+b[0].id:EXP;$('#nv3').innerHTML=v3;$('#ns3').textContent=s3;
-    $('#nv4').textContent=b.length?agoT(now-b[0].timestamp,u):'—';$('#nt4').href=b.length?EXP+'/block/'+b[0].id:EXP;{const n4=$('#ns4');n4.textContent=hs?u.hashP+' ':'';if(hs){const h=document.createElement('span');h.className='nw';h.textContent=hs;n4.appendChild(h)}}}{const ns=$('#nst'),on=secs[cur]&&secs[cur].id==='net';if(on!==(ns.getAttribute('role')==='status')){if(on)ns.setAttribute('role','status');else ns.removeAttribute('role')}if(ns.textContent!==st)ns.textContent=st}
+    {const n4=$('#nv4');if(!b.length)n4.textContent='—';else{const t=agoT(now-b[0].timestamp,u),m=t.match(/^(\d+)\s*(.*)$/);if(m){n4.textContent=m[1];const sm=document.createElement('small');sm.textContent=' '+m[2];n4.appendChild(sm)}else n4.textContent=t}}$('#nt4').href=b.length?EXP+'/block/'+b[0].id:EXP;{const n4=$('#ns4');n4.textContent=hs?u.hashP+' ':'';if(hs){const h=document.createElement('span');h.className='nw';h.textContent=hs;n4.appendChild(h)}}}{const ns=$('#nst'),on=secs[cur]&&secs[cur].id==='net';if(on!==(ns.getAttribute('role')==='status')){if(on)ns.setAttribute('role','status');else ns.removeAttribute('role')}if(ns.textContent!==st)ns.textContent=st}
   const rk=b.map(x=>x.id).join();if(rk!==RBK){RBK=rk;const fresh=Date.now()-NET.newAt<1500;$('#rb').innerHTML=b.map((x,i)=>`<a class="rbk${i===0&&fresh?' new':''}" href="${EXP}/block/${x.id}" target="_blank" rel="noopener"><b>#${x.height.toLocaleString('en-US')}</b><span></span></a>`).join('')}
   $$('#rb .rbk span').forEach((x,i)=>{if(b[i]){const t=agoT(now-b[i].timestamp,u);if(x.textContent!==t)x.textContent=t}})}
 var NETB=false,NETT=0;async function pullNet(){if(document.hidden||NETB)return;NETB=true;try{if(Date.now()-NETT<600000)return;const[d]=await Promise.allSettled([getJ('/api/v1/difficulty-adjustment')]);
