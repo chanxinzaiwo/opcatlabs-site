@@ -257,7 +257,7 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
 .arch .an{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:1px solid rgba(247,147,26,.55);background:rgba(247,147,26,.09);box-shadow:0 0 30px -8px rgba(247,147,26,.5)}
 .arch .an svg{width:22px;height:22px;fill:none;stroke:var(--btc);stroke-width:1.6}.arch .an b{font:500 15px var(--sans)}.arch .mm .hrs{color:var(--ember);text-decoration:underline;text-decoration-color:rgba(255,181,77,.4);text-underline-offset:4px;white-space:nowrap}.arch .mm .hrs::after{content:" ↗";content:" ↗"/"";font-size:.9em}.arch .mm:has(.hrs[hidden]) .sep{display:none}.arch .mm .hrs:hover{text-decoration:underline}
 .arch .mm{margin:12px 0 0;font:400 12.5px var(--mono);letter-spacing:.08em;color:var(--mute);text-align:center}
-.fork{width:64%;height:44px;overflow:visible}.fork path{fill:none;stroke:rgba(247,147,26,.45);stroke-width:1.5;vector-effect:non-scaling-stroke}.fork .fx{stroke:var(--ember);stroke-width:2.5;stroke-dasharray:3 22;animation:flow 1.6s linear infinite}
+.fork{width:100%;height:44px;overflow:visible}.fork path{fill:none;stroke:rgba(247,147,26,.45);stroke-width:1.5;vector-effect:non-scaling-stroke}.fork .fx{stroke:var(--ember);stroke-width:2.5;stroke-dasharray:3 22;animation:flow 1.6s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-25}}
 .chains{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;width:100%;align-items:stretch}
 .chain{min-width:0;border:1px solid var(--line);border-radius:14px;padding:16px 12px 14px;text-align:center;background:rgba(3,2,5,.55);display:flex;flex-direction:column;align-items:center}
@@ -271,7 +271,7 @@ body.nogl::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:non
 .br{align-self:center;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:150px;text-align:center}
 .br .arr{font-size:22px;line-height:1;color:var(--btc);animation:brp 2.4s ease-in-out infinite}@keyframes brp{50%{opacity:.4}}
 .br b{font:500 14px var(--sans)}.br small{font-size:11.5px;line-height:1.5;color:var(--mute)}
-@media (max-width:600px){.arch{padding:20px 12px 16px}.chains{gap:8px}.chain{padding:12px 8px}.chain h3{font-size:14px;min-height:2.5em;display:flex;align-items:center;justify-content:center}.chain small{font-size:11px}.br{max-width:78px}.br small{font-size:10.5px}.arch .an{padding:9px 14px}.arch .an b{font-size:14px}.fork{width:70%}}
+@media (max-width:600px){.arch{padding:20px 12px 16px}.chains{gap:8px}.chain{padding:12px 8px}.chain h3{font-size:14px;min-height:2.5em;display:flex;align-items:center;justify-content:center}.chain small{font-size:11px}.br{max-width:78px}.br small{font-size:10.5px}.arch .an{padding:9px 14px}.arch .an b{font-size:14px}.fork{width:100%}}
 /* live network panel */
 .ldot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7CF0A0;box-shadow:0 0 10px #7CF0A0;margin-right:10px;vertical-align:.12em;animation:pulse 2s ease-in-out infinite}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:48px}
@@ -308,6 +308,20 @@ div.card:hover{transform:none;box-shadow:none;border-color:rgba(246,239,226,.22)
 @media (max-width:600px){.arch .mm .sep{display:none}.arch .mm .hrs:not([hidden]){display:block;margin-top:4px}}
 #nv4 small{font-size:.42em;font-weight:400;color:var(--mute);margin-left:2px;letter-spacing:.04em}
 @media (prefers-reduced-motion:reduce){.btn:active,.step a:active,a.card:active,a.tile:active,.rbk:active,.live:active,.ib:active{transform:none}}
+
+/* CJK text in labels uses the sans face: the mono face has no CJK glyphs, so its wide spaces pulled words apart */
+:is(html[lang^=zh],html[lang=ja],html[lang=ko]) :is(.k,.tag,.tile .lb,.arch .mm,.fbot){font-family:var(--sans);letter-spacing:.08em}
+:is(html[lang^=zh],html[lang=ja],html[lang=ko]) .arch .mm .hrs{font-family:var(--mono);letter-spacing:.04em}
+/* ecosystem tags fit on one line on laptops */
+.tag{letter-spacing:.12em;padding:4px 8px}
+/* live tiles: labels reserve two lines on phones so the numbers line up */
+@media (max-width:600px){.tile .lb{min-height:2.6em}}
+/* kickers on a dark pill: text lines up with the headline below */
+#ecosystem .k,#thesis .k,#net .k{margin-left:-13px}
+/* tablets in portrait: short sections are not stretched to a full screen */
+@media (min-width:601px) and (max-width:1100px) and (orientation:portrait){.sec:not(#hero){min-height:60vh;min-height:60svh}}
+/* tablets: footer columns side by side */
+@media (min-width:700px) and (max-width:900px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <noscript><style>.ch,.fd{opacity:1!important;transform:none!important;filter:none!important}#bLang,#bSnd,#menuB,#dots,.grid:empty,.steps:empty{display:none}</style></noscript>
 </head>
@@ -348,7 +362,7 @@ div.card:hover{transform:none;box-shadow:none;border-color:rgba(246,239,226,.22)
       <a class="live fd" style="--d:200ms" href="https://mempool.opcatlabs.io"><i></i><span data-t="live">Mainnet live · Explorer</span><span class="blk" hidden></span></a>
       <h1 class="h sp" data-t="heroH">Bitcoin, now <span class="o">programmable.</span></h1>
       <p class="s fd" style="--d:900ms" data-t="heroS"><b>The smart contract network secured by Bitcoin miners.</b> Native tokens, apps and AI agents, with fees paid in BTC.</p>
-      <div class="cta fd" style="--d:1200ms"><a class="btn" href="#how" data-t="startDn">Get started ↓</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Developer Docs ↗</a></div>
+      <div class="cta fd" style="--d:1200ms"><a class="btn" href="#how" data-t="startDn">Get started ↓</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Developer docs ↗</a></div>
     </div></div>
     <div class="scrollcue" aria-hidden="true" data-t="scroll">SCROLL</div>
   </section>
@@ -624,8 +638,8 @@ if(canGL)requestAnimationFrame(()=>setTimeout(()=>{try{const G=startGL();window.
       </div>
       <div class="tiles">
         <a class="tile fd" style="--d:300ms" id="nt1" href="https://mempool.opcatlabs.io"><span class="lb" data-t="nL1">Block height</span><b class="v" id="nv1">—</b><span class="sb" id="ns1"></span></a>
-        <a class="tile fd" style="--d:380ms" href="https://mempool.opcatlabs.io/mining"><span class="lb" data-t="nL2">Merged hashpower</span><b class="v" id="nv2">—</b><span class="sb" data-t="nL2s">Merge-mined with Bitcoin</span></a>
-        <a class="tile fd" style="--d:460ms" href="https://mempool.opcatlabs.io"><span class="lb" data-t="nL3">Fee per transaction</span><b class="v" id="nv3">—</b><span class="sb" id="ns3"></span></a>
+        <a class="tile fd" style="--d:380ms" href="https://mempool.opcatlabs.io/mining"><span class="lb" data-t="nL2">Hashpower</span><b class="v" id="nv2">—</b><span class="sb" data-t="nL2s">Merge-mined with Bitcoin</span></a>
+        <a class="tile fd" style="--d:460ms" href="https://mempool.opcatlabs.io"><span class="lb" data-t="nL3">Average fee</span><b class="v" id="nv3">—</b><span class="sb" id="ns3"></span></a>
         <a class="tile fd" style="--d:540ms" id="nt4" href="https://mempool.opcatlabs.io"><span class="lb" data-t="nL4">Latest block</span><b class="v" id="nv4">—</b><span class="sb" id="ns4"></span></a>
       </div>
       <div class="rbs fd" style="--d:620ms" id="rbs" hidden><span class="lb" data-t="nR">Recent blocks</span><div id="rb"></div></div>
@@ -670,7 +684,7 @@ if(canGL)requestAnimationFrame(()=>setTimeout(()=>{try{const G=startGL();window.
   <section class="sec" id="start" data-shape="end" data-vo="0,0" data-vom="0,0" data-zm="1.7" data-cam="0,0,215">
     <div class="wrap ctr backdrop" style="max-width:860px">
       <h2 class="h sp" data-t="cH">Use it today.<br>Build on Bitcoin.</h2>
-      <div class="cta fd" style="--d:1100ms"><a class="btn" href="https://catenawallet.xyz/" data-t="getW">Install Catena Wallet ↗</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Developer Docs ↗</a><a class="btn ghost" href="https://t.me/opcat_layer" data-t="join">Join Telegram ↗</a></div>
+      <div class="cta fd" style="--d:1100ms"><a class="btn" href="https://catenawallet.xyz/" data-t="getW">Install Catena Wallet ↗</a><a class="btn ghost" href="https://docs.opcatlabs.io" data-t="docs">Developer docs ↗</a><a class="btn ghost" href="https://t.me/opcat_layer" data-t="join">Join Telegram ↗</a></div>
       <p class="wnote fd" style="--d:1300ms" data-t="cN">Catena Wallet requires desktop Chrome.</p>
     </div>
   </section>
@@ -686,7 +700,7 @@ if(canGL)requestAnimationFrame(()=>setTimeout(()=>{try{const G=startGL();window.
       <li><a class="lnk" href="https://openapi.opcatlabs.io">Open API</a></li>
       <li><a class="lnk" href="https://mempool.opcatlabs.io" data-t="fExp">Explorer</a></li>
       <li><a class="lnk" href="https://testnet.opcatlabs.io" data-t="fTest">Testnet Explorer</a></li>
-      <li><a class="lnk" href="https://opcatlabs.io/intro/" data-t="fIntro">All Chains Lead to One</a></li>
+      <li><a class="lnk" href="https://opcatlabs.io/intro/" data-t="fIntro">All Chains Lead&nbsp;to&nbsp;One</a></li>
     </ul></div>
     <div><h3 data-t="fCom">Community</h3><ul>
       <li><a class="lnk" href="https://x.com/op_catlayer">X (Twitter)</a></li>
@@ -714,15 +728,15 @@ const ICON={
 };
 const FEATS=[
   ['code','Smart contracts','Vaults, swaps, lending and games that run on-chain automatically.','智能合约','金库、兑换、借贷、游戏，都能在链上自动运行。'],
-  ['bridge','Native BTC bridge','Move native BTC both ways between Bitcoin and OP_CAT Layer.','原生 BTC 跨链桥','原生 BTC 在比特币和 OP_CAT Layer 之间双向转移。'],
-  ['coin','Miner-verified assets','Every token (CAT20) and NFT (CAT721) transfer is checked directly by miners, with no third-party ledger.','矿工直接核验的资产','代币（CAT20）和 NFT（CAT721）的每一笔交易，都由矿工直接核验，不靠第三方记账。'],
+  ['bridge','Native BTC bridge','Move native BTC both ways between Bitcoin and OP_CAT Layer.','原生 BTC 跨链桥','原生 BTC 在比特币和 OP_CAT Layer <span class=nw>之间双向转移。</span>'],
+  ['coin','Miner-verified assets','Every token (CAT20) and NFT (CAT721) transfer is checked directly by miners, with no third-party ledger.','矿工直接核验的资产','代币（CAT20）和 NFT（CAT721）的<span class=nw>每一笔交易</span>，都由矿工直接核验，不靠第三方记账。'],
   ['pick','Secured by Bitcoin miners','Merge-mined with Bitcoin: the same miner work that secures Bitcoin also secures OP_CAT Layer.','比特币矿工守护','与比特币合并挖矿：矿工用挖比特币的同一份算力，同时守护 OP_CAT Layer。'],
   ['shield','Quantum-ready','OP_CAT lets scripts verify post-quantum signatures, so assets can be protected against future quantum computers.','面向未来的抗量子','OP_CAT 让脚本能验证抗量子签名，为资产提前应对未来的量子计算机做好准备。'],
   ['agent','Built for AI agents','AI agents can hold their own wallets, pay each other in BTC and call contracts without a human in the loop.','为 AI 智能体而生','AI 智能体可以自己持有钱包、用 BTC 互相付款、调用合约，无需人工介入。']
 ];
 const APPS=[
   ['Catena Wallet','catena','C','Wallet','钱包','https://catenawallet.xyz/','Desktop Chrome extension for managing your OP_CAT Layer assets.','电脑版 Chrome 插件钱包，管理你在 OP_CAT Layer 上的资产。',1],
-  ['OP_CAT Layer Bridge','bridge','B','Bridge','跨链桥','https://bridge.opcatlabs.io','Move native BTC both ways between Bitcoin and OP_CAT Layer.','在比特币与 OP_CAT Layer 之间双向转移原生 BTC。',1],
+  ['OP_CAT Layer Bridge','bridge','B','Bridge','跨链桥','https://bridge.opcatlabs.io','Move native BTC both ways between Bitcoin and OP_CAT Layer.','在比特币与 OP_CAT Layer 之间双向转移<span class=nw>原生 BTC。</span>',1],
   ['SatSwap','satswap','S','Exchange','交易所','https://satswap.app','Swap between BTC and CAT20 tokens. Provide liquidity to earn fees in BTC.','BTC 与 CAT20 代币互相兑换。提供流动性可以赚取 BTC 手续费。',1],
   ['CatGo','catgo','G','Launchpad','发行平台','https://catgo.app','Launch a token in one click, with automatic pricing and instant trading.','一键发币，自动定价，即刻交易。',1],
   ['Catmint','catmint','M','NFT','NFT','https://catmint.market/','Mint, collect and trade Bitcoin-native CAT721 NFTs.','铸造、收藏、交易比特币原生的 CAT721 NFT。'],
@@ -739,7 +753,7 @@ const ZH={
   heroH:'比特币，<br>从此<span class="o">可编程。</span>',
   heroS:'<b>比特币矿工守护的智能合约网络。</b>原生代币、<span class=\'nw\'>应用</span>与 AI 智能体，全程用 BTC 付手续费。',
   oK:'2010 · 尘封',oH:'中本聪，<br>关上了一扇门。',
-  oS:'门后是一个叫 <b>OP_CAT</b> 的比特币指令，它只做一件事：<b>把两段数据<span class="nw">拼在一起。</span></b>看似简单，却是实现链上合约的基石。沉睡十几年后，它在 OP_CAT Layer 上重新启用。',
+  oS:'门后是一个叫 <b>OP_CAT</b> 的比特币指令，它只做一件事：<b>把两段数据<span class="nw">拼在一起。</span></b>看似简单，却是实现链上合约的基石。沉睡十几年后，它在 OP_CAT Layer 上<span class=nw>重新启用。</span>',
   film:'体验完整故事&nbsp;↗',oM:'0x7e · <a href="https://github.com/bitcoin/bitcoin/commit/4bd188c4383d6e614e18f79dc337fbabe8464c82">代码提交 4bd188c ↗</a> · <span class="nw">2010.08.15</span>',
   lK:'核心能力',lH:'拼接，<br>就能拼出<span class="o">一切。</span>',
   eK:'生态',eH:'主网上，<br>现在就能用。',
@@ -758,7 +772,7 @@ const LX={
     heroH:'比特幣，<br>從此<span class="o">可編程。</span>',
     heroS:'<b>比特幣礦工守護的智慧合約網路。</b>原生代幣、<span class=\'nw\'>應用</span>與 AI 代理，全程用 BTC 支付手續費。',
     oK:'2010 · 塵封',oH:'中本聰，<br>關上了一扇門。',
-    oS:'門後是一個叫 <b>OP_CAT</b> 的比特幣指令，它只做一件事：<b>把兩段資料<span class="nw">拼接在一起。</span></b>看似簡單，卻是實現鏈上合約的基石。沉睡十多年後，它在 OP_CAT Layer 上重新啟用。',
+    oS:'門後是一個叫 <b>OP_CAT</b> 的比特幣指令，它只做一件事：<b>把兩段資料<span class="nw">拼接在一起。</span></b>看似簡單，卻是實現鏈上合約的基石。沉睡十多年後，它在 OP_CAT Layer 上<span class=nw>重新啟用。</span>',
     film:'體驗完整故事&nbsp;↗',oM:'0x7e · <a href="https://github.com/bitcoin/bitcoin/commit/4bd188c4383d6e614e18f79dc337fbabe8464c82">提交紀錄 4bd188c ↗</a> · <span class="nw">2010.08.15</span>',
     lK:'核心能力',lH:'拼接，<br>就能拼出<span class="o">一切。</span>',
     eK:'生態',eH:'主網上，<br>現在就能用。',
@@ -770,13 +784,13 @@ const LX={
     aK:'運作原理',aH:'同一批礦工，<br>守護兩條鏈。',aS:'礦工挖比特幣時，用同一份算力同時為 OP_CAT Layer 出塊；BTC 透過跨鏈橋在兩條鏈之間轉移。',aMi:'比特幣礦工',aMM:'合併挖礦 · 同一份工作量證明',aBtc:'比特幣',aBtcS:'工作量證明<br>BTC',aBr:'BTC 跨鏈橋',aCatS:'智慧合約<br>CAT20 / CAT721<br>用 BTC 付手續費',nK:'網路實況',nH:'此刻正在運作，<br>每一塊都能查。',nL1:'區塊高度',nL2:'合併算力',nL2s:'與比特幣合併挖礦',nL3:'每筆手續費',nL4:'最新出塊',nR:'最近區塊',nSrc:'即時資料來自 OP_CAT Layer 區塊瀏覽器&nbsp;↗',
     fRes:'資源',fIntro:'萬鏈歸一',fDocs:'開發文件',fExp:'區塊瀏覽器',fTest:'測試網區塊瀏覽器',fCom:'社群',fBlog:'部落格',fBot:'打造比特幣的未來。'},
   f:[['智慧合約','金庫、兌換、借貸、遊戲，都能在鏈上自動執行。'],
-     ['原生 BTC 跨鏈橋','原生 BTC 在比特幣與 OP_CAT Layer 之間雙向轉移。'],
-     ['礦工直接驗證的資產','代幣（CAT20）與 NFT（CAT721）的每一筆交易，都由礦工直接驗證，不靠第三方記帳。'],
+     ['原生 BTC 跨鏈橋','原生 BTC 在比特幣與 OP_CAT Layer <span class=nw>之間雙向轉移。</span>'],
+     ['礦工直接驗證的資產','代幣（CAT20）與 NFT（CAT721）的<span class=nw>每一筆交易</span>，都由礦工直接驗證，不靠第三方記帳。'],
      ['比特幣礦工守護','與比特幣合併挖礦：礦工用挖比特幣的同一份算力，同時守護 OP_CAT Layer。'],
      ['面向未來的抗量子','OP_CAT 讓腳本能驗證抗量子簽章，讓資產提前因應未來的量子電腦。'],
      ['為 AI 代理而生','AI 代理可以自己持有錢包、用 BTC 互相付款、呼叫合約，無需人工介入。']],
   a:[['錢包','電腦版 Chrome 擴充功能錢包，管理你在 OP_CAT Layer 上的資產。'],
-     ['跨鏈橋','在比特幣與 OP_CAT Layer 之間雙向轉移原生 BTC。'],
+     ['跨鏈橋','在比特幣與 OP_CAT Layer 之間雙向轉移<span class=nw>原生 BTC。</span>'],
      ['交易所','BTC 與 CAT20 代幣互相兌換。提供流動性可以賺取 BTC 手續費。'],
      ['發行平台','一鍵發幣，自動定價，即時交易。'],
      ['NFT','鑄造、收藏、交易比特幣原生的 CAT721 NFT。'],
@@ -800,7 +814,7 @@ ja:{
     m0:'マシン同士が、ビットコインで支払い合う。',m1:'あらゆる証明を、ビットコインが検証する。',m2:'あらゆるチェーンが、ビットコインで決済する。',m3:'ビットコインが、新たな重力の中心になる。',
     cH:'<span class="nw">今日から使おう。</span><br><span class="nw">ビットコイン上で</span><span class="nw">つくろう。</span>',cN:'Catena Wallet は PC 版 Chrome 専用です。',join:'Telegram に参加 ↗',
     fTag:'ビットコインのマイナーが守る、スマートコントラクトのネットワーク。量子時代に備え、AI エージェントのために設計されています。',
-    aK:'仕組み',aH:'<span class=\'nw\'>同じマイナー、</span><br><span class=\'nw\'>2つのチェーン。</span>',aS:'マイナーはビットコインをマイニングしながら、同じ計算力で OP_CAT Layer のブロックも生成します。BTC はブリッジで2つのチェーンを行き来します。',aMi:'ビットコインマイナー',aMM:'マージマイニング · 同じプルーフ・オブ・ワーク',aBtc:'ビットコイン',aBtcS:'<span class=\'nw\'>プルーフ・</span><span class=\'nw\'>オブ・ワーク</span><br>BTC',aBr:'BTC ブリッジ',aCatS:'<span class=\'nw\'>スマート</span><span class=\'nw\'>コントラクト</span><br>CAT20 / CAT721<br>手数料は BTC',nK:'ネットワークの今',nH:'<span class=\'nw\'>いま稼働中。</span><br><span class=\'nw\'>全ブロックを</span><span class=\'nw\'>確認できる。</span>',nL1:'ブロック高',nL2:'ハッシュレート',nL2s:'ビットコインとマージマイニング',nL3:'1取引あたりの手数料',nL4:'最新ブロック',nR:'最近のブロック',nSrc:'OP_CAT Layer エクスプローラーのリアルタイムデータ&nbsp;↗',
+    aK:'仕組み',aH:'<span class=\'nw\'>同じマイナー、</span><br><span class=\'nw\'>2つのチェーン。</span>',aS:'マイナーはビットコインをマイニングしながら、同じ計算力で OP_CAT Layer のブロックも生成します。BTC はブリッジで2つのチェーンを行き来します。',aMi:'ビットコインマイナー',aMM:'マージマイニング · 同じプルーフ・オブ・ワーク',aBtc:'ビットコイン',aBtcS:'<span class=\'nw\'>プルーフ・</span><span class=\'nw\'>オブ・ワーク</span><br>BTC',aBr:'BTC ブリッジ',aCatS:'<span class=\'nw\'>スマート</span><span class=\'nw\'>コントラクト</span><br>CAT20 / CAT721<br>手数料は BTC',nK:'ネットワークの今',nH:'<span class=\'nw\'>いま稼働中。</span><br><span class=\'nw\'>全ブロックを</span><span class=\'nw\'>確認できる。</span>',nL1:'ブロック高',nL2:'ハッシュレート',nL2s:'ビットコインとマージマイニング',nL3:'平均手数料',nL4:'最新ブロック',nR:'最近のブロック',nSrc:'OP_CAT Layer エクスプローラーのリアルタイムデータ&nbsp;↗',
     fRes:'リソース',fIntro:'すべてのチェーンはひとつへ',fDocs:'ドキュメント',fExp:'エクスプローラー',fTest:'テストネット・エクスプローラー',fCom:'コミュニティ',fBlog:'ブログ',fBot:'ビットコインの未来をつくる。'},
   f:[['スマートコントラクト','ボールト、スワップ、レンディング、ゲームが、オンチェーンで自動的に動きます。'],
      ['ネイティブ BTC ブリッジ','ビットコインと OP_CAT Layer の間で、ネイティブ BTC を双方向に移動できます。'],
@@ -822,7 +836,7 @@ ja:{
 ko:{
   t:{nEco:'생태계',nBridge:'브리지 ↗',nDocs:'개발자 문서 ↗',nIntro:'모든 체인은 하나로 ↗',docs:'개발자 문서 ↗',startDn:'시작하기 ↓',startS:'시작하기',skip:'본문으로 건너뛰기',sndL:'피아노 사운드',explorer:'익스플로러 ↗',getW:'Catena Wallet 설치 ↗',live:'메인넷 가동 중 · 익스플로러',scroll:'스크롤',
     heroH:'비트코인,<br>이제 <span class="o">프로그래밍 가능.</span>',
-    heroS:'<b>비트코인 채굴자가 보호하는 스마트 컨트랙트 네트워크.</b> 네이티브 토큰, 앱, AI 에이전트까지 모든 수수료를 BTC로 결제합니다.',
+    heroS:'<b>비트코인 채굴자가 보호하는 <span class=nw>스마트 컨트랙트</span> 네트워크.</b> 네이티브 토큰, 앱, AI 에이전트까지 모든 수수료를 BTC로 결제합니다.',
     oK:'2010 · 비활성화',oH:'사토시는<br>문 하나를 닫았다.',
     oS:'그 문 뒤에는 <b>OP_CAT</b>이라는 비트코인 명령어가 있었습니다. 하는 일은 단 하나, <b>두 데이터를 <span class="nw">이어 붙이는 것.</span></b> 단순해 보이지만 온체인 컨트랙트의 토대가 됩니다. 십여 년의 잠에서 깨어나, OP_CAT Layer에서 다시 활성화되었습니다.',
     film:'전체 이야기 보기&nbsp;↗',oM:'0x7e · <a href="https://github.com/bitcoin/bitcoin/commit/4bd188c4383d6e614e18f79dc337fbabe8464c82">커밋 4bd188c ↗</a> · <span class="nw">2010.08.15</span>',
@@ -832,15 +846,15 @@ ko:{
     tK:'우리의 믿음',tH:'모든 체인은<br>하나로',
     m0:'기계와 기계가 비트코인으로 결제한다.',m1:'모든 증명은 비트코인이 검증한다.',m2:'모든 체인은 비트코인으로 정산한다.',m3:'비트코인, 새로운 중력의 중심.',
     cH:'지금 바로 사용하고,<br>비트코인 위에 구축하세요.',cN:'Catena Wallet은 데스크톱 Chrome 전용입니다.',join:'Telegram 참여 ↗',
-    fTag:'비트코인 채굴자가 보호하는 스마트 컨트랙트 네트워크. 양자 시대에 대비하고, AI 에이전트를 위해 만들었습니다.',
+    fTag:'비트코인 채굴자가 보호하는 <span class=nw>스마트 컨트랙트</span> 네트워크. 양자 시대에 대비하고, AI 에이전트를 위해 만들었습니다.',
     aK:'작동 원리',aH:'같은 채굴자가<br>두 체인을 지킨다.',aS:'채굴자는 비트코인을 채굴하면서 같은 해시레이트로 OP_CAT Layer 블록도 만듭니다. BTC는 브리지를 통해 두 체인 사이를 오갑니다.',aMi:'비트코인 채굴자',aMM:'병합 채굴 · 같은 작업 증명',aBtc:'비트코인',aBtcS:'작업 증명<br>BTC',aBr:'BTC 브리지',aCatS:'스마트 컨트랙트<br>CAT20 / CAT721<br>수수료는 BTC',nK:'실시간 네트워크',nH:'지금 가동 중.<br>블록을 직접 확인하세요.',nL1:'블록 높이',nL2:'해시레이트',nL2s:'비트코인과 병합 채굴',nL3:'거래당 수수료',nL4:'최신 블록',nR:'최근 블록',nSrc:'OP_CAT Layer 익스플로러 실시간 데이터&nbsp;↗',
     fRes:'리소스',fIntro:'모든 체인은 하나로',fDocs:'개발자 문서',fExp:'익스플로러',fTest:'테스트넷 익스플로러',fCom:'커뮤니티',fBlog:'블로그',fBot:'비트코인의 미래를 만듭니다.'},
   f:[['스마트 컨트랙트','볼트, 스왑, 대출, 게임이 온체인에서 자동으로 실행됩니다.'],
      ['네이티브 BTC 브리지','비트코인과 OP_CAT Layer 간 네이티브 BTC를 양방향으로 전송합니다.'],
      ['채굴자가 직접 검증하는 자산','토큰(CAT20)과 NFT(CAT721)의 모든 거래를 채굴자가 직접 검증합니다. 제3자 장부에 의존하지 않습니다.'],
-     ['비트코인 채굴자가 보호','비트코인과 병합 채굴합니다. 비트코인을 지키는 동일한 해시레이트가 OP_CAT Layer도 함께 보호합니다.'],
+     ['비트코인 채굴자가 지키는 네트워크','비트코인과 병합 채굴합니다. 비트코인을 지키는 동일한 해시레이트가 OP_CAT Layer도 함께 보호합니다.'],
      ['미래를 위한 양자 내성','OP_CAT을 통해 스크립트가 양자 내성 서명을 검증할 수 있어, 미래의 양자 컴퓨터 위협에 미리 대비합니다.'],
-     ['AI 에이전트를 위해','AI 에이전트가 자체 지갑을 보유하고, BTC로 서로 결제하며, 사람 개입 없이 컨트랙트를 호출합니다.']],
+     ['AI 에이전트를 위한 설계','AI 에이전트가 자체 지갑을 보유하고, BTC로 서로 결제하며, 사람 개입 없이 컨트랙트를 호출합니다.']],
   a:[['지갑','데스크톱 Chrome 확장 프로그램 지갑. OP_CAT Layer 자산을 관리합니다.'],
      ['브리지','비트코인과 OP_CAT Layer 사이에서 네이티브 BTC를 양방향으로 옮깁니다.'],
      ['DEX','BTC와 CAT20 토큰을 교환합니다. 유동성을 공급하면 BTC로 수수료를 받습니다.'],
@@ -849,7 +863,7 @@ ko:{
      ['게임','세상에 하나뿐인 온체인 NFT 영웅을 만들어 전투에 보낼 수 있습니다.'],
      ['소셜','암호화 채팅과 소셜 피드. 온체인 ID와 커뮤니티 보상을 지원합니다.']],
   s:[['지갑 설치','데스크톱 Chrome에 Catena Wallet을 설치하고, 새 지갑을 만들거나 기존 지갑을 가져오세요. 개인 키는 오직 본인만 보관합니다.',['Catena Wallet 설치 ↗']],
-     ['BTC 브리지','공식 브리지로 소량의 BTC를 전송해 앱을 사용하고 수수료를 결제하세요. 비트코인 메인넷으로 다시 보낼 수도 있습니다.',['브리지 열기 ↗']],
+     ['BTC 옮기기','공식 브리지로 소량의 BTC를 전송해 앱을 사용하고 수수료를 결제하세요. 비트코인 메인넷으로 다시 보낼 수도 있습니다.',['브리지 열기 ↗']],
      ['체험 또는 개발','토큰을 교환하고, NFT를 모으고, 운영 중인 앱을 써 보거나 직접 개발하세요.',['앱 둘러보기 ↓','개발자 문서 ↗']]]
 }
 };
@@ -857,7 +871,7 @@ ko:{
 const UI={
   en:{html:'en',name:'English',short:'EN',langA:'Language',title:'OP_CAT Layer · Bitcoin, now programmable',off:'Official',snd:'Piano sound',nav:'Main',secs:'Sections',desc:'Bitcoin, now programmable. OP_CAT Layer is the smart contract network secured by Bitcoin miners, with fees paid in BTC. Mainnet is live.',archL:'Merged mining: Bitcoin miners secure Bitcoin and OP_CAT Layer with the same work; BTC moves between the two chains over the bridge.',menu:'Menu',
       run:'Mainnet live · ',sh:'Live · ',blk:'Block #',stale:'Mainnet live · See latest blocks',ago:['s ago',' min ago',' h ago'],hr:['Live hashpower: about ',''],hrV:'View hashpower ↗',
-      every1:'A new block about every minute',every:'A new block about every {n} min',feeSub:'Recent average · paid in BTC',feeFew:'Too few recent transactions to average',hashP:'Hash',netWait:'Connecting to the explorer…',netDown:'Live data is unavailable right now.',netOld:'No new block in the last 30 minutes.',satU:'sat',dots:{hero:'Home',origin:'Origin',layer:'Features',ecosystem:'Ecosystem',how:'Start',thesis:'Belief',start:'Build',arch:'How it works',net:'Live'}},
+      every1:'A new block about every minute',every:'A new block about every {n} min',feeSub:'Per transaction, recent blocks',feeFew:'Too few recent transactions to average',hashP:'Hash',netWait:'Connecting to the explorer…',netDown:'Live data is unavailable right now.',netOld:'No new block in the last 30 minutes.',satU:'sat',dots:{hero:'Home',origin:'Origin',layer:'Features',ecosystem:'Ecosystem',how:'Start',thesis:'Belief',start:'Build',arch:'How it works',net:'Live'}},
   zh:{html:'zh-CN',name:'简体中文',short:'简',langA:'语言',title:'OP_CAT Layer · 比特币，从此可编程',off:'官方',snd:'钢琴音效',nav:'主导航',secs:'页面章节',desc:'比特币，从此可编程。OP_CAT Layer 是比特币矿工守护的智能合约网络，原生代币、应用与 AI 智能体全程用 BTC 付手续费，主网已上线。',archL:'合并挖矿示意图：比特币矿工用同一份工作量证明同时守护比特币和 OP_CAT Layer，BTC 通过跨链桥在两条链之间转移。',menu:'菜单',
       run:'主网运行中 · ',sh:'主网 · ',blk:'区块 #',stale:'主网已上线 · 查看最新区块',ago:[' 秒前',' 分钟前',' 小时前'],hr:['当前算力约 ',''],hrV:'查看合并算力 ↗',
       every1:'约每分钟出一个块',every:'约每 {n} 分钟出一个块',feeSub:'最近平均 · 用 BTC 支付',feeFew:'最近交易太少，暂不计算平均',hashP:'哈希',netWait:'正在连接区块浏览器…',netDown:'暂时无法获取实时数据。',netOld:'已超过 30 分钟没有新区块。',satU:'聪',dots:{hero:'首页',origin:'起源',layer:'能力',ecosystem:'生态',how:'上手',thesis:'信念',start:'构建',arch:'原理',net:'实况'}},
@@ -866,7 +880,7 @@ const UI={
       every1:'約每分鐘出一個區塊',every:'約每 {n} 分鐘出一個區塊',feeSub:'最近平均 · 以 BTC 支付',feeFew:'近期交易太少，暫不計算平均',hashP:'雜湊',netWait:'正在連線至區塊瀏覽器…',netDown:'暫時無法取得即時資料。',netOld:'已超過 30 分鐘沒有新區塊。',satU:'聰',dots:{hero:'首頁',origin:'起源',layer:'能力',ecosystem:'生態',how:'開始',thesis:'信念',start:'打造',arch:'原理',net:'實況'}},
   ja:{html:'ja',name:'日本語',short:'日',langA:'言語',title:'OP_CAT Layer · ビットコインを、プログラマブルに',off:'公式',snd:'ピアノの音',nav:'メインメニュー',secs:'ページのセクション',desc:'ビットコインを、プログラマブルに。OP_CAT Layer はビットコインのマイナーが守るスマートコントラクトのネットワーク。手数料はすべて BTC、メインネット稼働中。',archL:'マージマイニングの図：ビットコインのマイナーが同じ計算力でビットコインと OP_CAT Layer の両方を守り、BTC はブリッジで2つのチェーンを行き来します。',menu:'メニュー',
       run:'メインネット稼働中 · ',sh:'稼働中 · ',blk:'ブロック #',stale:'メインネット稼働中 · 最新ブロックを見る',ago:['秒前','分前','時間前'],hr:['現在のハッシュレート 約',''],hrV:'ハッシュレートを見る ↗',
-      every1:'約1分ごとにブロック生成',every:'約{n}分ごとにブロック生成',feeSub:'直近平均 · BTC で支払い',feeFew:'直近の取引が少なく、平均を出せません',hashP:'ハッシュ',netWait:'エクスプローラーに接続中…',netDown:'リアルタイムデータを取得できません。',netOld:'30分以上、新しいブロックがありません。',satU:'sat',dots:{hero:'ホーム',origin:'起源',layer:'機能',ecosystem:'エコシステム',how:'はじめる',thesis:'信念',start:'構築',arch:'仕組み',net:'稼働状況'}},
+      every1:'約1分ごとにブロック生成',every:'約{n}分ごとにブロック生成',feeSub:'直近ブロックの1取引あたり',feeFew:'直近の取引が少なく、平均を出せません',hashP:'ハッシュ',netWait:'エクスプローラーに接続中…',netDown:'リアルタイムデータを取得できません。',netOld:'30分以上、新しいブロックがありません。',satU:'sat',dots:{hero:'ホーム',origin:'起源',layer:'機能',ecosystem:'エコシステム',how:'はじめる',thesis:'信念',start:'構築',arch:'仕組み',net:'稼働状況'}},
   ko:{html:'ko',name:'한국어',short:'한',langA:'언어',title:'OP_CAT Layer · 비트코인, 이제 프로그래밍 가능',off:'공식',snd:'피아노 사운드',nav:'주 메뉴',secs:'페이지 섹션',desc:'비트코인, 이제 프로그래밍 가능. OP_CAT Layer는 비트코인 채굴자가 보호하는 스마트 컨트랙트 네트워크로, 수수료는 모두 BTC로 결제합니다. 메인넷 가동 중.',archL:'병합 채굴 도식: 비트코인 채굴자가 같은 작업 증명으로 비트코인과 OP_CAT Layer를 함께 보호하고, BTC는 브리지를 통해 두 체인 사이를 오갑니다.',menu:'메뉴',
       run:'메인넷 가동 중 · ',sh:'메인넷 · ',blk:'블록 #',stale:'메인넷 가동 중 · 최신 블록 보기',ago:['초 전','분 전','시간 전'],hr:['현재 해시레이트 약 ',''],hrV:'해시레이트 보기 ↗',
       every1:'약 1분마다 새 블록',every:'약 {n}분마다 새 블록',feeSub:'최근 평균 · BTC로 결제',feeFew:'최근 거래가 적어 평균을 내지 않습니다',hashP:'해시',netWait:'익스플로러에 연결 중…',netDown:'실시간 데이터를 불러오지 못했습니다.',netOld:'30분 넘게 새 블록이 없습니다.',satU:'sat',dots:{hero:'홈',origin:'기원',layer:'기능',ecosystem:'생태계',how:'시작',thesis:'신념',start:'구축',arch:'원리',net:'실시간'}}
@@ -993,6 +1007,7 @@ function track(){const y=scrollY+innerHeight*.5;let best=0;TOPS.forEach((t,i)=>{
   if(JUMP){if(best===JUMP.i||performance.now()>JUMP.until)JUMP=null;else return}
   if(best!==cur){const first=cur<0;cur=best;if(window.__ps)window.__ps.cur=cur;mark();window.__gl&&window.__gl.go(secs[cur],first);if(!first)snd.scene(secs[cur].dataset.shape)}if(!ANCHOR&&!refresh.busy)keepPlace()}
 measure();addEventListener('scroll',track,{passive:true});dots();track();
+{const fk=$('.fork'),cs=$$('.chain');if(fk&&cs.length===2){const fit=()=>{const r=fk.getBoundingClientRect();if(!r.width)return;const x=c=>{const b=c.getBoundingClientRect();return Math.round((b.left+b.width/2-r.left)/r.width*400)},a=x(cs[0]),b=x(cs[1]),d='M200 0V18H'+a+'V48M200 18H'+b+'V48';fk.querySelectorAll('path').forEach(p=>p.setAttribute('d',d))};fit();if('ResizeObserver' in window){const ro=new ResizeObserver(fit);ro.observe($('.chains'));cs.forEach(c=>ro.observe(c))}}}
 {let rq=0,pend=false,vs=innerWidth+'x'+innerHeight;const later=hard=>{const v=innerWidth+'x'+innerHeight;if(hard===true||v!==vs){vs=v;pend=true;refresh.busy=true}if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const h=pend;pend=false;refresh.hard=h;refresh();refresh.hard=false;if(h)requestAnimationFrame(()=>{if(!pend)refresh.busy=false})})};addEventListener('resize',()=>later(true),{passive:true});if('ResizeObserver' in window){const ro=new ResizeObserver(()=>later());ro.observe($('main'));secs.forEach(x=>ro.observe(x))}document.fonts&&document.fonts.ready.then(()=>later(true))}
 /* clicking an in-page link: go straight to the target shape, skip the ones flown past */
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="#"]');if(!a)return;const i=secs.findIndex(s=>'#'+s.id===a.getAttribute('href'));if(i>=0&&(i!==cur||JUMP)){ANCHOR=null;JUMP={i,until:performance.now()+1800};setTimeout(()=>{if(JUMP&&performance.now()>=JUMP.until){JUMP=null;track()}},1850)}if(i>=0&&e.detail===0&&!a.closest('#menu')){const h=secs[i].querySelector('.h');if(h){h.tabIndex=-1;requestAnimationFrame(()=>h.focus({preventScroll:true}))}}});
