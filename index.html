@@ -1012,7 +1012,15 @@ window.__snd=snd;
 {let le=null,lk=-1,lt=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!snd.on)return;const h=e.target.closest&&e.target.closest('.h,.xl');if(!h){le=null;return}const r=h.getBoundingClientRect(),K=Math.max(4,Math.round(r.width/38)),k=Math.max(0,Math.min(K-1,Math.floor((e.clientX-r.left)/r.width*K))),now=performance.now();if(h===le&&k===lk)return;if(now-lt<60)return;le=h;lk=k;lt=now;snd.text(k/(K-1))},{passive:true});
  addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||!snd.on)return;const b=e.target.closest&&e.target.closest('.btn,header nav a,.step a,.rbk');if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget)))snd.tick()},{passive:true})}
 const ptip=(()=>{let shown=false;return()=>{if(shown||!window.__gl||document.body.classList.contains('nogl')||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;shown=true;const t=document.createElement('div');t.id='ptip';t.setAttribute('role','status');t.textContent=U().playT;document.body.appendChild(t);setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),600)},5200)}})();
-const sndT=async()=>{const v=await snd.toggle();if(v===null)return;if(v)ptip();['#bSnd','#bSnd2'].forEach(q=>{const b=$(q);b.classList.toggle('act',v);b.setAttribute('aria-pressed',v)})};$('#bSnd').onclick=sndT;$('#bSnd2').onclick=e=>{e.stopPropagation();sndT()};
+/* piano is on by default: the button shows it on, and sound starts with the visitor's first click, tap or key (browsers allow audio only after that); turning it off is remembered */
+const sndB=v=>['#bSnd','#bSnd2'].forEach(q=>{const b=$(q);b.classList.toggle('act',v);b.setAttribute('aria-pressed',v)}),sndK=v=>{try{localStorage.setItem('opcat-snd',v?'1':'0')}catch(e){}};
+let AUTO=(()=>{try{return localStorage.getItem('opcat-snd')!=='0'}catch(e){return true}})(),busy=false,DES=AUTO;
+const sndT=async()=>{if(busy){DES=!DES;sndK(DES);sndB(DES);return}if(AUTO&&!snd.on){AUTO=DES=false;sndK(0);sndB(false);return}AUTO=false;const v=await snd.toggle();if(v===null)return;sndK(v);if(v)ptip();sndB(v)};
+if(AUTO){sndB(true);const EV=['pointerdown','keydown','click'],off=()=>EV.forEach(t=>removeEventListener(t,kick,true)),
+ kick=e=>{if(!AUTO)return off();if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;if(busy||snd.on||(e.target&&e.target.closest&&e.target.closest('#bSnd,#bSnd2,#menuB')))return;busy=true;
+  snd.toggle().then(v=>{busy=false;if(v===null)return;if(v||!DES){AUTO=false;off();if(v!==DES)snd.toggle();else if(v)ptip();sndB(DES)}})};
+ EV.forEach(t=>addEventListener(t,kick,true))}
+$('#bSnd').onclick=sndT;$('#bSnd2').onclick=e=>{e.stopPropagation();sndT()};
 
 /* ---------- reveal + section tracking ---------- */
 const secs=$$('.sec');
