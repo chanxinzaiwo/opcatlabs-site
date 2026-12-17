@@ -66,7 +66,7 @@ header.solid{background:rgba(3,2,5,.72);backdrop-filter:blur(14px);-webkit-backd
 header nav{display:flex;gap:26px;margin-right:auto}
 header nav a,.lnk{font-size:14px;color:var(--mute);text-decoration:none;transition:color .25s;letter-spacing:.01em}
 header nav a:hover,.lnk:hover{color:var(--paper)}
-header nav a.cur{color:var(--ember)}
+header nav a.cur{color:var(--ember)}header nav a{white-space:nowrap}@media (max-width:1279px){html:not([lang^=zh]) header nav a[data-intro]{display:none}}@media (max-width:959px){header nav a[data-intro]{display:none}}@media (max-width:1439px){html[lang=ja] header nav a[data-intro]{display:none}}
 #dots{position:fixed;right:13px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:0}
 #dots a{width:24px;height:24px;display:grid;place-items:center;position:relative;border-radius:50%}
 #dots a::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(246,239,226,.45);transition:background .3s,transform .3s,box-shadow .3s}
@@ -336,6 +336,7 @@ div.card:hover{transform:none;box-shadow:none;border-color:rgba(246,239,226,.22)
     <a href="https://bridge.opcatlabs.io" data-t="nBridge">Bridge ↗</a>
     <a href="https://docs.opcatlabs.io" data-t="nDocs">Docs ↗</a>
     <a href="https://mempool.opcatlabs.io" data-t="explorer">Explorer ↗</a>
+    <a href="https://chanxinzaiwo.github.io/wanlian-guiyi/en/" data-intro data-t="nIntro">All Chains Lead to One ↗</a>
   </nav>
   <div class="tools">
     <a class="btn sm" href="#how" data-t="startS">Get started</a>
@@ -351,7 +352,7 @@ div.card:hover{transform:none;box-shadow:none;border-color:rgba(246,239,226,.22)
   <a href="https://bridge.opcatlabs.io" data-t="nBridge">Bridge ↗</a>
   <a href="https://docs.opcatlabs.io" data-t="nDocs">Docs ↗</a>
   <a href="https://mempool.opcatlabs.io" data-t="explorer">Explorer ↗</a>
-  <a href="https://opcatlabs.io/intro/" data-t="nIntro">All Chains Lead to One ↗</a>
+  <a href="https://chanxinzaiwo.github.io/wanlian-guiyi/en/" data-intro data-t="nIntro">All Chains Lead to One ↗</a>
   <p class="msoc"><a href="https://t.me/opcat_layer">Telegram</a><a href="https://x.com/op_catlayer">X</a><a href="https://github.com/OPCAT-Labs">GitHub</a></p>
   <button class="msnd" id="bSnd2" aria-pressed="false"><span aria-hidden="true">♪</span> <span data-t="sndL">Piano sound</span></button>
 </div>
@@ -677,7 +678,7 @@ if(canGL)requestAnimationFrame(()=>setTimeout(()=>{try{const G=startGL();window.
         <li class="fd" style="--d:1000ms" data-n="03" data-t="m2">Every chain, settling to Bitcoin.</li>
         <li class="fd" style="--d:1150ms" data-n="04" data-t="m3">Bitcoin, the new center of gravity.</li>
       </ol>
-      <a class="film fd" style="--d:1350ms" href="https://opcatlabs.io/intro/"><i>▶</i><span data-t="film">Experience the full story&nbsp;↗</span></a>
+      <a class="film fd" style="--d:1350ms" href="https://chanxinzaiwo.github.io/wanlian-guiyi/en/" data-intro><i>▶</i><span data-t="film">Experience the full story&nbsp;↗</span></a>
     </div></div>
   </section>
 
@@ -700,7 +701,7 @@ if(canGL)requestAnimationFrame(()=>setTimeout(()=>{try{const G=startGL();window.
       <li><a class="lnk" href="https://openapi.opcatlabs.io">Open API</a></li>
       <li><a class="lnk" href="https://mempool.opcatlabs.io" data-t="fExp">Explorer</a></li>
       <li><a class="lnk" href="https://testnet.opcatlabs.io" data-t="fTest">Testnet Explorer</a></li>
-      <li><a class="lnk" href="https://opcatlabs.io/intro/" data-t="fIntro">All Chains Lead&nbsp;to&nbsp;One</a></li>
+      <li><a class="lnk" href="https://chanxinzaiwo.github.io/wanlian-guiyi/en/" data-intro data-t="fIntro">All Chains Lead&nbsp;to&nbsp;One</a></li>
     </ul></div>
     <div><h3 data-t="fCom">Community</h3><ul>
       <li><a class="lnk" href="https://x.com/op_catlayer">X (Twitter)</a></li>
@@ -914,7 +915,7 @@ function render(){
 }
 function ext(){$$('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'})}
 function applyLang(){
-  const u=U(),T=LX[LANG]?LX[LANG].t:LANG==='zh'?ZH:EN;document.documentElement.lang=u.html;fontFor(LANG);
+  $$('[data-intro]').forEach(a=>a.href=LANG==='zh'||LANG==='zh-tw'?'https://chanxinzaiwo.github.io/wanlian-guiyi/?lang=zh':'https://chanxinzaiwo.github.io/wanlian-guiyi/en/');const u=U(),T=LX[LANG]?LX[LANG].t:LANG==='zh'?ZH:EN;document.documentElement.lang=u.html;fontFor(LANG);
   $$('[data-t]').forEach(e=>{const k=e.dataset.t,v=k in T?T[k]:EN[k];if(v!=null){e.innerHTML=v;if(e.classList.contains('sp'))splitEl(e)}});
   document.title=u.title;
   const b=$('#bLang');b.textContent=u.short;b.lang=u.html;b.setAttribute('aria-label',u.langA+' · '+u.name);$$('#langs a').forEach(a=>{if(a.dataset.l===LANG)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});const sb=$('#bSnd');sb.title=u.snd;sb.setAttribute('aria-label',u.snd);$('header nav').setAttribute('aria-label',u.nav);$('#dots').setAttribute('aria-label',u.secs);$('#menuB').setAttribute('aria-label',u.menu);$('.arch').setAttribute('aria-label',u.archL);{const md=$('meta[name=description]');md&&md.setAttribute('content',u.desc)}
