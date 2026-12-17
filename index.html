@@ -51,7 +51,7 @@ html[lang=ko] body{--serif:'Noto Serif KR','AppleMyungjo',Georgia,serif;--sans:'
 a{color:inherit}
 ::selection{background:rgba(247,147,26,.45)}
 :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:6px}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}.spk{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FFE2B0;box-shadow:0 0 14px 5px rgba(247,147,26,.65);pointer-events:none;z-index:1;animation:spk .7s cubic-bezier(.2,.8,.2,1) forwards}@keyframes spk{from{opacity:1;transform:scale(1.2)}to{opacity:0;transform:scale(.2)}}#ptip{position:fixed;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;font:400 13px var(--sans);letter-spacing:.02em;color:var(--paper);background:rgba(10,7,4,.82);border:1px solid rgba(247,147,26,.45);border-radius:999px;padding:9px 18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100vw - 32px);box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;transition:opacity .5s}#ptip.out{opacity:0}#ptip[hidden]{display:none}
 .vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 110% 85% at 50% 50%,transparent 40%,rgba(0,0,0,.82) 100%)}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.06;mix-blend-mode:overlay;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");}
@@ -549,7 +549,17 @@ function startGL(){
     {const n=narrow(),pt=innerWidth<innerHeight*1.25;tvo=((n&&pt)?(innerWidth>600&&sec.dataset.vomt||sec.dataset.vom):sec.dataset.vo||'0,0').split(',').map(Number);if(fit)tvo[0]=fit[0];if(n&&!pt&&tvo[0])tvo[0]=Math.max(.34,Math.abs(tvo[0]))}if(!first&&!quiet){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;if(!RM)f.classList.add('go')}}
   const SPIN={btc:.0,cat:0,knot:.12,orbit:.07,steps:0,vortex:.1,end:0};
   const mouse={x:0,y:0,push:0,lx:null,ly:null};
-  addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5;if(e.pointerType!=='mouse')return;if(mouse.lx!=null){const sp=Math.hypot(e.clientX-mouse.lx,e.clientY-mouse.ly);mouse.push=Math.min(1.4,mouse.push+sp/260)}mouse.lx=e.clientX;mouse.ly=e.clientY},{passive:true});
+  /* the shape is an instrument: with the piano on, sweeping the mouse across it plays its strings, left to right low to high */
+  const HP={px:-1,py:-1,mv:0,free:false,last:-1,idx:null},PM=M4(),HPX='a,button,input,.left,.card,.tile,.arch,.step,.app,.mont,.cta,header,footer,#dots,#menu,#ptip';
+  function spark(x,y){const d=document.createElement('i');d.className='spk';d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),800)}
+  function harp(now){const S=window.__snd,P=SH[shape];if(!S||!S.on||!P||!HP.free||now-HP.mv>150||mat.uniforms.uT.value<.97){HP.last=-1;return}
+    if(!HP.idx){HP.idx=new Uint32Array(360);for(let i=0;i<360;i++)HP.idx[i]=R()*N|0}
+    euler(MD,pts.rotation.x,pts.rotation.y,pts.rotation.z);mul(MV,camera.view,MD);mul(PM,camera.proj,MV);const W=innerWidth,H=innerHeight,p=P.p;let lo=1e9,hi=-1e9,near=1e9;
+    for(let i=0;i<360;i++){const j=HP.idx[i]*3,x=p[j],y=p[j+1],z=p[j+2],w=PM[3]*x+PM[7]*y+PM[11]*z+PM[15];if(w<=0)continue;const sx=((PM[0]*x+PM[4]*y+PM[8]*z+PM[12])/w+1)/2*W,sy=(1-(PM[1]*x+PM[5]*y+PM[9]*z+PM[13])/w)/2*H;
+      if(sx<lo)lo=sx;if(sx>hi)hi=sx;const d=Math.hypot(sx-HP.px,sy-HP.py);if(d<near)near=d}
+    if(near>52||hi-lo<40){HP.last=-1;return}const K=Math.max(6,Math.min(16,Math.round((hi-lo)/46))),k=Math.max(0,Math.min(K-1,Math.floor((HP.px-lo)/(hi-lo)*K)));
+    if(k!==HP.last){HP.last=k;S.harp(k,K);mouse.push=Math.min(1.4,mouse.push+.3);spark(HP.px,HP.py)}}
+  addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5;if(e.pointerType!=='mouse')return;HP.px=e.clientX;HP.py=e.clientY;HP.mv=performance.now();HP.free=!(e.target&&e.target.closest&&e.target.closest(HPX));if(mouse.lx!=null){const sp=Math.hypot(e.clientX-mouse.lx,e.clientY-mouse.ly);mouse.push=Math.min(1.4,mouse.push+sp/260)}mouse.lx=e.clientX;mouse.ly=e.clientY},{passive:true});
   {const calm=()=>{mouse.lx=mouse.ly=null;mouse.push=0};addEventListener('blur',calm);document.addEventListener('visibilitychange',()=>{if(document.hidden)calm()});addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&!e.relatedTarget)calm()},{passive:true})}
   let lastSY=scrollY,sv=0,par=0,tpar=0;
   /* renderer, effect chain and bloom always share one size and pixel ratio */
@@ -578,7 +588,7 @@ function startGL(){
     mat.uniforms.uFocus.value+=(camPos.length()-mat.uniforms.uFocus.value)*.08;
     if(film)film.uniforms.uAmt.value=.004+punch*.018+Math.abs(sv)*.0006;
     if(bloom)bloom.strength=1.1+Math.sin(t*.6)*.08;
-    render();if(fresh||!drawn){fresh=false;drawn=true;if(!lost)document.body.classList.remove('nogl')}}
+    harp(now);render();if(fresh||!drawn){fresh=false;drawn=true;if(!lost)document.body.classList.remove('nogl')}}
   sizeAll();requestAnimationFrame(frame);
   return{go}
 }
@@ -871,19 +881,19 @@ ko:{
 /* interface strings for every language */
 const UI={
   en:{html:'en',name:'English',short:'EN',langA:'Language',title:'OP_CAT Layer · Bitcoin, now programmable',off:'Official',snd:'Piano sound',nav:'Main',secs:'Sections',desc:'Bitcoin, now programmable. OP_CAT Layer is the smart contract network secured by Bitcoin miners, with fees paid in BTC. Mainnet is live.',archL:'Merged mining: Bitcoin miners secure Bitcoin and OP_CAT Layer with the same work; BTC moves between the two chains over the bridge.',menu:'Menu',
-      run:'Mainnet live · ',sh:'Live · ',blk:'Block #',stale:'Mainnet live · See latest blocks',ago:['s ago',' min ago',' h ago'],hr:['Live hashpower: about ',''],hrV:'View hashpower\u00a0↗',
+      run:'Mainnet live · ',sh:'Live · ',blk:'Block #',stale:'Mainnet live · See latest blocks',ago:['s ago',' min ago',' h ago'],hr:['Live hashpower: about ',''],hrV:'View hashpower\u00a0↗',playT:'Sweep your mouse across the glowing shapes to play them',
       every1:'A new block about every minute',every:'A new block about every {n} min',feeSub:'Per transaction, recent blocks',feeFew:'Too few recent transactions to average',hashP:'Hash',netWait:'Connecting to the explorer…',netDown:'Live data is unavailable right now.',netOld:'No new block in the last 30 minutes.',satU:'sat',dots:{hero:'Home',origin:'Origin',layer:'Features',ecosystem:'Ecosystem',how:'Start',thesis:'Belief',start:'Build',arch:'How it works',net:'Live'}},
   zh:{html:'zh-CN',name:'简体中文',short:'简',langA:'语言',title:'OP_CAT Layer · 比特币，从此可编程',off:'官方',snd:'钢琴音效',nav:'主导航',secs:'页面章节',desc:'比特币，从此可编程。OP_CAT Layer 是比特币矿工守护的智能合约网络，原生代币、应用与 AI 智能体全程用 BTC 付手续费，主网已上线。',archL:'合并挖矿示意图：比特币矿工用同一份工作量证明同时守护比特币和 OP_CAT Layer，BTC 通过跨链桥在两条链之间转移。',menu:'菜单',
-      run:'主网运行中 · ',sh:'主网 · ',blk:'区块 #',stale:'主网已上线 · 查看最新区块',ago:[' 秒前',' 分钟前',' 小时前'],hr:['当前算力约 ',''],hrV:'查看合并算力\u00a0↗',
+      run:'主网运行中 · ',sh:'主网 · ',blk:'区块 #',stale:'主网已上线 · 查看最新区块',ago:[' 秒前',' 分钟前',' 小时前'],hr:['当前算力约 ',''],hrV:'查看合并算力\u00a0↗',playT:'用鼠标扫过发光的图形，就能弹奏',
       every1:'约每分钟出一个块',every:'约每 {n} 分钟出一个块',feeSub:'最近平均 · 用 BTC 支\u2060付',feeFew:'最近交易太少，暂不计算平均',hashP:'哈希',netWait:'正在连接区块浏览器…',netDown:'暂时无法获取实时数据。',netOld:'已超过 30 分钟没有新区块。',satU:'聪',dots:{hero:'首页',origin:'起源',layer:'能力',ecosystem:'生态',how:'上手',thesis:'信念',start:'构建',arch:'原理',net:'实况'}},
   'zh-tw':{html:'zh-TW',name:'繁體中文',short:'繁',langA:'語言',title:'OP_CAT Layer · 比特幣，從此可編程',off:'官方',snd:'鋼琴音效',nav:'主導覽',secs:'頁面章節',desc:'比特幣，從此可編程。OP_CAT Layer 是比特幣礦工守護的智慧合約網路，原生代幣、應用與 AI 代理全程用 BTC 支付手續費，主網已上線。',archL:'合併挖礦示意圖：比特幣礦工用同一份工作量證明同時守護比特幣與 OP_CAT Layer，BTC 透過跨鏈橋在兩條鏈之間轉移。',menu:'選單',
-      run:'主網運作中 · ',sh:'主網 · ',blk:'區塊 #',stale:'主網已上線 · 查看最新區塊',ago:[' 秒前',' 分鐘前',' 小時前'],hr:['目前算力約 ',''],hrV:'查看算力\u00a0↗',
+      run:'主網運作中 · ',sh:'主網 · ',blk:'區塊 #',stale:'主網已上線 · 查看最新區塊',ago:[' 秒前',' 分鐘前',' 小時前'],hr:['目前算力約 ',''],hrV:'查看算力\u00a0↗',playT:'用滑鼠掃過發光的圖形，就能彈奏',
       every1:'約每分鐘出一個區塊',every:'約每 {n} 分鐘出一個區塊',feeSub:'最近平均 · 以 BTC 支\u2060付',feeFew:'近期交易太少，暫不計算平均',hashP:'雜湊',netWait:'正在連線至區塊瀏覽器…',netDown:'暫時無法取得即時資料。',netOld:'已超過 30 分鐘沒有新區塊。',satU:'聰',dots:{hero:'首頁',origin:'起源',layer:'能力',ecosystem:'生態',how:'開始',thesis:'信念',start:'打造',arch:'原理',net:'實況'}},
   ja:{html:'ja',name:'日本語',short:'日',langA:'言語',title:'OP_CAT Layer · ビットコインを、プログラマブルに',off:'公式',snd:'ピアノの音',nav:'メインメニュー',secs:'ページのセクション',desc:'ビットコインを、プログラマブルに。OP_CAT Layer はビットコインのマイナーが守るスマートコントラクトのネットワーク。手数料はすべて BTC、メインネット稼働中。',archL:'マージマイニングの図：ビットコインのマイナーが同じ計算力でビットコインと OP_CAT Layer の両方を守り、BTC はブリッジで2つのチェーンを行き来します。',menu:'メニュー',
-      run:'メインネット稼働中 · ',sh:'稼働中 · ',blk:'ブロック #',stale:'メインネット稼働中 · 最新ブロックを見る',ago:['秒前','分前','時間前'],hr:['現在のハッシュレート 約',''],hrV:'ハッシュレートを見る\u00a0↗',
+      run:'メインネット稼働中 · ',sh:'稼働中 · ',blk:'ブロック #',stale:'メインネット稼働中 · 最新ブロックを見る',ago:['秒前','分前','時間前'],hr:['現在のハッシュレート 約',''],hrV:'ハッシュレートを見る\u00a0↗',playT:'光る図形の上でマウスを動かすと、音を奏でられます',
       every1:'約1分ごとにブロック生成',every:'約{n}分ごとにブロック生成',feeSub:'直近ブロックの1取引あたり',feeFew:'直近の取引が少なく、平均を出せません',hashP:'ハッシュ',netWait:'エクスプローラーに接続中…',netDown:'リアルタイムデータを取得できません。',netOld:'30分以上、新しいブロックがありません。',satU:'sat',dots:{hero:'ホーム',origin:'起源',layer:'機能',ecosystem:'エコシステム',how:'はじめる',thesis:'信念',start:'構築',arch:'仕組み',net:'稼働状況'}},
   ko:{html:'ko',name:'한국어',short:'한',langA:'언어',title:'OP_CAT Layer · 비트코인, 이제 프로그래밍 가능',off:'공식',snd:'피아노 사운드',nav:'주 메뉴',secs:'페이지 섹션',desc:'비트코인, 이제 프로그래밍 가능. OP_CAT Layer는 비트코인 채굴자가 보호하는 스마트 컨트랙트 네트워크로, 수수료는 모두 BTC로 결제합니다. 메인넷 가동 중.',archL:'병합 채굴 도식: 비트코인 채굴자가 같은 작업 증명으로 비트코인과 OP_CAT Layer를 함께 보호하고, BTC는 브리지를 통해 두 체인 사이를 오갑니다.',menu:'메뉴',
-      run:'메인넷 가동 중 · ',sh:'메인넷 · ',blk:'블록 #',stale:'메인넷 가동 중 · 최신 블록 보기',ago:['초 전','분 전','시간 전'],hr:['현재 해시레이트 약 ',''],hrV:'해시레이트 보기\u00a0↗',
+      run:'메인넷 가동 중 · ',sh:'메인넷 · ',blk:'블록 #',stale:'메인넷 가동 중 · 최신 블록 보기',ago:['초 전','분 전','시간 전'],hr:['현재 해시레이트 약 ',''],hrV:'해시레이트 보기\u00a0↗',playT:'빛나는 도형 위로 마우스를 움직이면 연주할 수 있어요',
       every1:'약 1분마다 새 블록',every:'약 {n}분마다 새 블록',feeSub:'최근 평균 · BTC로 결제',feeFew:'최근 거래가 적어 평균을 내지 않습니다',hashP:'해시',netWait:'익스플로러에 연결 중…',netDown:'실시간 데이터를 불러오지 못했습니다.',netOld:'30분 넘게 새 블록이 없습니다.',satU:'sat',dots:{hero:'홈',origin:'기원',layer:'기능',ecosystem:'생태계',how:'시작',thesis:'신념',start:'구축',arch:'원리',net:'실시간'}}
 };
 const LANGS=Object.keys(UI);
@@ -989,10 +999,20 @@ const snd=(function(){let AC=null,master=null,rev=null,on=false,tg=0,want=false;
   return{
     async toggle(){const id=++tg;want=!want;try{if(want){if(!AC)init();await AC.resume();if(AC.state!=='running')throw 0}if(id!==tg)return null;on=want;const t=AC.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(on?.95:0,t+.6);clearTimeout(snd.zz);if(!on)snd.zz=setTimeout(()=>{if(!want&&AC&&AC.state==='running')AC.suspend()},4500);if(on){const c=CH[cur];play(c[0],.24,.1);play(c[1],.2,.16);play(c[2],.22,.22);play(SCN.btc[1],.5,.4)}}catch(e){if(id!==tg)return null;want=on=false}return on},
     scene(sh){const S=SCN[sh];if(!S)return;cur=S[0];if(!on)return;const c=CH[S[0]],now=AC.currentTime,busy=now-last<.4;last=now;if(!busy){play(c[0],.24,0);play(c[1],.2,.05);play(c[2],.22,.1)}play(S[1],.55,busy?0:.16)},
+    get on(){return on},
+    /* chord tones of the current section, low to high, so any sweep sounds in tune */
+    harp(k,K){if(!on)return;const c=CH[cur],H=[];for(let o=0;o<4;o++)[c[1],c[2],c[3]].forEach(m=>{const x=m+12*o;if(x>=52&&x<=96&&!H.includes(x))H.push(x)});H.sort((a,b)=>a-b);play(H[Math.round(k/Math.max(1,K-1)*(H.length-1))],.17,0)},
+    text(f){if(!on)return;const c=CH[cur],H=[c[1]+12,c[2]+12,c[3]+12,c[1]+24,c[2]+24,c[3]+24,c[1]+36,c[2]+36].map(m=>m<60?m+12:m).filter((m,i,a)=>a.indexOf(m)===i).sort((a,b)=>a-b);play(H[Math.max(0,Math.min(H.length-1,Math.round(f*(H.length-1))))],.13,0)},
+    tick(){if(!on)return;const c=CH[cur];play(c[3]+24>100?c[3]+12:c[3]+24,.06,0)},
     hover(i){if(!on)return;const c=CH[cur],ns=[c[1]+12,c[2]+12,c[3]+12,c[1]+24,c[2]+24,c[3]+24,c[1]+36,c[2]+36].map(m=>m<60?m+12:m).sort((a,b)=>a-b);play(ns[i%ns.length],.12,0)}
   }})();
 {const q=matchMedia('(hover:none) and (pointer:coarse)'),box=$('#start .cta'),w=box.querySelector('[data-t=getW]'),t=box.querySelector('[data-t=join]'),set=()=>{const m=q.matches;w.classList.toggle('ghost',m);t.classList.toggle('ghost',!m);if(m){box.prepend(t);box.append(w)}else{box.prepend(w);box.append(t)}};set();if(q.addEventListener)q.addEventListener('change',set);else q.addListener(set)}
-const sndT=async()=>{const v=await snd.toggle();if(v===null)return;['#bSnd','#bSnd2'].forEach(q=>{const b=$(q);b.classList.toggle('act',v);b.setAttribute('aria-pressed',v)})};$('#bSnd').onclick=sndT;$('#bSnd2').onclick=e=>{e.stopPropagation();sndT()};
+window.__snd=snd;
+/* text is a run of keys, buttons tick; mouse only */
+{let le=null,lk=-1,lt=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!snd.on)return;const h=e.target.closest&&e.target.closest('.h,.xl');if(!h){le=null;return}const r=h.getBoundingClientRect(),K=Math.max(4,Math.round(r.width/38)),k=Math.max(0,Math.min(K-1,Math.floor((e.clientX-r.left)/r.width*K))),now=performance.now();if(h===le&&k===lk)return;if(now-lt<60)return;le=h;lk=k;lt=now;snd.text(k/(K-1))},{passive:true});
+ addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||!snd.on)return;const b=e.target.closest&&e.target.closest('.btn,header nav a,.step a,.rbk');if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget)))snd.tick()},{passive:true})}
+const ptip=(()=>{let shown=false;return()=>{if(shown||!window.__gl||document.body.classList.contains('nogl')||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;shown=true;const t=document.createElement('div');t.id='ptip';t.setAttribute('role','status');t.textContent=U().playT;document.body.appendChild(t);setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),600)},5200)}})();
+const sndT=async()=>{const v=await snd.toggle();if(v===null)return;if(v)ptip();['#bSnd','#bSnd2'].forEach(q=>{const b=$(q);b.classList.toggle('act',v);b.setAttribute('aria-pressed',v)})};$('#bSnd').onclick=sndT;$('#bSnd2').onclick=e=>{e.stopPropagation();sndT()};
 
 /* ---------- reveal + section tracking ---------- */
 const secs=$$('.sec');
